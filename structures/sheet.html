@@ -11,6 +11,10 @@
 .page::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--sky),var(--blue),var(--purple),var(--pink),var(--sun))}
 .foot{position:absolute;left:40px;right:40px;bottom:16px;display:flex;justify-content:space-between;font:600 10.5px/1 Rubik;letter-spacing:.08em;text-transform:uppercase;color:#8a90ab}
 .foot b{color:var(--purple)}
+.tool{position:sticky;top:0;z-index:9;display:flex;gap:8px;align-items:center;max-width:816px;margin:0 auto;padding:10px 8px;background:#000000dd;backdrop-filter:blur(10px)}
+.tool .sp{flex:1}.tool a,.tool button{white-space:nowrap}@media (max-width:480px){.tool a,.tool button{padding:0 11px;font-size:13.5px}}.tool a,.tool button{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid #ffffff55;background:#111;color:#fff !important;font:600 14.5px Rubik;text-decoration:none;cursor:pointer}
+.tool button{background:linear-gradient(90deg,var(--pink),var(--purple));border:0}
+@media print{.tool{display:none}}
 /* header */
 .hd{display:flex;gap:18px;align-items:center}
 .num{flex:none;min-width:86px;height:86px;padding:0 10px;border-radius:22px;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 40px/1 cafeteria,Rubik;box-shadow:5px 5px 0 var(--pink)}
@@ -59,8 +63,8 @@ h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#d9ccff,
 .ho{margin-top:14px;padding:10px 14px;border-radius:14px;background:#fff8d9;border:1.5px solid #ffe07a;color:var(--navy);font:600 calc(11.5px*var(--s,1))/1.3 Rubik;color:var(--mute)}
 a{color:var(--blue)}
 @media print{html,body{background:#fff}.page{margin:0;border-radius:0;box-shadow:none;page-break-after:always}@page{size:letter;margin:0}}
-@media (max-width:840px){.page{transform-origin:top left;transform:scale(calc(100vw/816));margin:0 0 calc((100vw/816 - 1)*1056px + 10px)}}
-</style></head><body><div id="out"></div>
+@media screen and (max-width:840px){.page{margin:10px 0}}
+</style></head><body><div class="tool" id="tool"><a href="./">← All</a><span class="sp"></span><a id="prev">‹ Prev</a><a id="next">Next ›</a><button onclick="print()">🖨️ Print</button></div><div id="out"></div>
 <script>
 const md=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
 const COL=['#1d5bff','#7b3dff','#ff4f9a','#f0a500','#12a877','#3cc6ff','#0b1f5c','#d02a6f'];
@@ -90,6 +94,6 @@ function fit(){const lim=1056-44;
     p.dataset.ill=h;p.dataset.s=(sv+0.04).toFixed(2);p.dataset.over=ok?0:1});
   document.querySelectorAll('.p2').forEach(p=>{const kids=[...p.children].filter(c=>!c.classList.contains('foot'));const bottom=()=>{const l=kids[kids.length-1];return l.offsetTop+l.offsetHeight};let sv=1.55;p.style.setProperty('--s',sv);
     while(sv>0.8&&bottom()>lim){sv-=0.03;p.style.setProperty('--s',sv)}p.dataset.s=sv.toFixed(2);p.dataset.over=bottom()>lim?1:0})}
-fetch('data.json').then(r=>r.json()).then(d=>{const q=new URLSearchParams(location.search).get('n');const pick=q==='all'?d:d.filter(x=>(q||'191').split(',').includes(String(x.n)));
-  document.getElementById('out').innerHTML=pick.map(sheet).join('');document.title=pick.length==1?pick[0].name+' · BuildBelong Culture Kit':document.title;(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();window.DONE=1})});
+fetch('data.json').then(r=>r.json()).then(d=>{const q=new URLSearchParams(location.search).get('n');const pick=q==='all'?d:d.filter(x=>(q||'1').split(',').includes(String(x.n)));
+  document.getElementById('out').innerHTML=pick.map(sheet).join('');document.title=pick.length==1?pick[0].name+' · BuildBelong Culture Kit':document.title;if(pick.length==1){const n=pick[0].n,pv=document.getElementById('prev'),nx=document.getElementById('next');n>1?pv.href='?n='+(n-1):pv.style.visibility='hidden';n<d.length?nx.href='?n='+(n+1):nx.style.visibility='hidden'}(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();const z=()=>{const o=document.getElementById('out');o.style.zoom=innerWidth<840&&!matchMedia('print').matches?innerWidth/816:1};z();addEventListener('resize',z);addEventListener('beforeprint',()=>document.getElementById('out').style.zoom=1);addEventListener('afterprint',z);window.DONE=1})});
 </script></body></html>
