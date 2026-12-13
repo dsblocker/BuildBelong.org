@@ -25,3 +25,8 @@ Cooperative learning, SEL and classroom culture for grades 6–12.
 - `structures/index.html` is the Cooperative Learning tab: search plus filters over `structures/index.json` (251 structures in 9 categories, numbered 1-251; each item keeps its pre-merge number in `old`).
 - `structures/sheet.html?n=N` renders a 2-page letter-size sheet from `structures/data.json`: page 1 has the steps with an illustration slot per step, page 2 is the teacher side. Text auto-scales to fill each page. `?n=all` renders every sheet.
 - `handouts/handout-01..70.pdf` are the branded printables; each footer links to its structure sheet. `_layers.html` + `_an.json` are the build inputs for the header/shadow layers.
+
+## Cooperative Learning tab rebuild (2026-12-12)
+- `structures/index.html` is now the full hub (hash routes): #home overview, #library, #collections / #collection-N, #skills (Skill finder with hover-to-enlarge photo peek), #printables, #slide-decks / #deck-N, #s-N structure pages. It reads `data.json` (content) and `site.json` (categories, collection blurbs, skill columns, handout list, starters/hero/stack picks, `photos` = structure numbers that have a photo, `steps` = structures with step photos). `sheet.html` print sheets are unchanged.
+- Photos: Dan's photoreal Canva prompt (cinematic neon-lit teens, LANDSCAPE_4_3). Files `structures/img/s/NNN.webp` (1200x900) + `NNN-t.webp` (400x300), numbered by the NEW 1-251 numbers. A structure with no photo yet shows a branded numbered tile, so add a number to `site.json` `photos` only when its files exist.
+- Printables in this tab: `structures/img/h01..70.jpg` previews, `structures/img/mat_*.jpg`, `structures/print/team-mat-*.pdf`; handout buttons open `../handouts/handout-NN.pdf`.

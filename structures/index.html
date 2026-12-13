@@ -2,46 +2,292 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only"><meta name="theme-color" content="#000000">
 <title>Cooperative Learning · 251 structures · BuildBelong Culture Kit</title>
-<meta name="description" content="251 cooperative learning structures for grades 6–12, each with illustrated steps, teacher scripts and printable handouts.">
+<meta name="description" content="251 cooperative learning structures for grades 6–12, each with steps, teacher scripts, a skill finder and printable handouts.">
 <link rel="icon" href="../img/favicon.png">
 <link rel="stylesheet" href="https://use.typekit.net/tbd2qwc.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light only;--sky:#3cc6ff;--pink:#ff4f9a;--purple:#7b3dff;--sun:#ffd84d;--mint:#35e0a1;--navy:#0b1f5c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#000 !important;color:#fff !important;font-family:Rubik,sans-serif}
-a{color:inherit;text-decoration:none}
+/* Midnight Aurora: black stage, aurora glows, neon-lit photos, white cards with color-block shadows. Cafeteria headlines, Rubik body. */
+:root{color-scheme:light only;--sky:#3cc6ff;--pink:#ff4f9a;--purple:#7b3dff;--sun:#ffd84d;--mint:#35e0a1;--blue:#1d5bff;--navy:#0b1f5c;--soft:#d9dcf0;--dim:#b9bdd6;--panel:#0c0c14;--line:#ffffff26;--mh:73px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+html,body{background:#000 !important;color:#fff !important}
+html{overflow-x:clip}
+.wrap>:not(.hd){position:relative}
+body{margin:0;font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0;text-wrap:balance}p{text-wrap:pretty}
+a{color:var(--sky);text-decoration:none}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+[hidden]{display:none !important}
+.cf{font-family:cafeteria,Rubik,sans-serif;font-weight:800}
+
+/* site tabs (same as home) */
 .tabs{position:sticky;top:0;z-index:20;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:10px 16px;background:#000000cc;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid #ffffff22;box-shadow:0 1px 0 #3cc6ff44}
 .tab{--c:var(--sky);display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:5px 16px 5px 5px;border-radius:999px;font-weight:700;font-size:14.5px;color:#fff !important;background:linear-gradient(#0b0b12,#0b0b12) padding-box,linear-gradient(120deg,var(--c),#ffffff55 60%,var(--c)) border-box;border:2px solid transparent}
 .tab .e{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#f4f1ea;border:2px solid var(--c)}
 .tab .e img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)}
 .tab.on{background:linear-gradient(#2a0a1c,#2a0a1c) padding-box,linear-gradient(120deg,var(--c),var(--c)) border-box;box-shadow:0 0 18px -2px var(--c)}
-.tab.home{padding:5px 14px}.tab.home img{height:30px;display:block}
+.tab.home{padding:5px 14px}.tab.home img{height:30px}
 .t1{--c:#3cc6ff}.t2{--c:#ff4f9a}.t3{--c:#9b6bff}.t4{--c:#ffc83d}.t5{--c:#35e0a1}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-.hd{position:relative;padding:44px 0 18px;text-align:center}
-.hd::before{content:"";position:absolute;inset:-40px 0 auto;height:320px;z-index:-1;background:radial-gradient(50% 60% at 30% 30%,#7b3dff55,transparent 70%),radial-gradient(45% 60% at 72% 20%,#ff4f9a44,transparent 70%),radial-gradient(40% 50% at 50% 70%,#3cc6ff33,transparent 70%);filter:blur(30px)}
-.hd h1{margin:0;font:800 clamp(40px,7vw,76px)/.95 cafeteria,Rubik;color:#fff !important}
-.hd p{margin:12px auto 0;max-width:46ch;font:500 clamp(16px,1.6vw,19px)/1.45 Rubik;color:#d9dcf0 !important}
-.bar{position:sticky;top:73px;z-index:15;margin:18px 0 0;padding:12px;border-radius:20px;background:#0c0c14ee;border:1px solid #ffffff22;backdrop-filter:blur(12px);display:grid;gap:10px}
-.bar input{width:100%;min-height:50px;border-radius:14px;border:2px solid #ffffff33;background:#fff;color:#0b1f5c;font:600 17px Rubik;padding:0 16px}
-.bar input:focus{outline:3px solid var(--sky)}
-.sel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.sel select{min-height:44px;border-radius:12px;border:1.5px solid #ffffff33;background:#16161f;color:#fff;font:600 14.5px Rubik;padding:0 10px;width:100%}
-.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.cat{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff44;background:transparent;color:#fff;font:600 14px Rubik;cursor:pointer}
-.cat.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 16px -2px var(--pink)}
-.count{margin:16px 2px 0;font:600 14px Rubik;color:#b9bdd6}
-h2{display:flex;align-items:center;gap:12px;margin:30px 0 12px;font:800 30px/1 cafeteria,Rubik;color:#fff !important}
-h2 small{font:700 12px Rubik;letter-spacing:.1em;color:var(--sun)}h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#ffffff44,transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.c{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;color:#0b1f5c !important;border:2px solid transparent;box-shadow:4px 4px 0 var(--k,#7b3dff);transition:transform .15s}
-.c:hover,.c:focus-visible{transform:translate(-2px,-2px);outline:none;border-color:var(--k)}
-.c b{grid-row:span 2;min-width:46px;height:46px;padding:0 6px;border-radius:13px;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 20px/1 cafeteria,Rubik}
-.c strong{font:700 16.5px/1.2 Rubik;color:#0b1f5c}
-.c span{font:500 12.5px/1.3 Rubik;color:#5b6485}
-.none{padding:40px 0;text-align:center;font:500 17px Rubik;color:#d9dcf0}
-footer{margin:50px 0 0;padding:26px 18px;text-align:center;border-top:1px solid #ffffff22;font:500 13.5px Rubik;color:#b9bdd6}
-@media (max-width:700px){.tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tab{flex:none}.sel{grid-template-columns:1fr 1fr}.bar{top:63px}.hd{padding-top:28px}}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+/* section sub-navigation */
+.sub{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px 16px 0}
+.sub a{min-height:42px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff44;color:#fff !important;font:700 15px Rubik}
+.sub a:hover{border-color:#fff}
+.sub a[aria-current]{background:linear-gradient(90deg,var(--pink),var(--purple));border-color:transparent;box-shadow:0 8px 24px -8px var(--pink)}
+
+/* page headers with aurora */
+.hd{position:relative;padding:40px 0 26px;isolation:isolate}
+.hd::before{content:"";position:absolute;inset:-60px -10% auto;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(42% 60% at 22% 30%,#7b3dff66,transparent 70%),radial-gradient(40% 60% at 76% 22%,#ff4f9a55,transparent 70%),radial-gradient(40% 50% at 50% 80%,#1d5bff55,transparent 70%);filter:blur(34px)}
+.eyebrow{font:800 13px/1 Rubik;letter-spacing:.16em;text-transform:uppercase;color:var(--sun) !important;margin-bottom:10px}
+.hd h1{font:800 clamp(44px,7vw,88px)/.92 cafeteria,Rubik,sans-serif;color:#fff !important}
+.hd h1 em{font-style:normal;background:linear-gradient(90deg,var(--pink),#b46bff 55%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent !important}
+.lede{margin-top:14px;max-width:38em;font-size:19px;color:var(--soft) !important}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.search{display:flex;gap:8px;margin-top:24px;max-width:540px}
+.search input,.field{flex:1;min-height:52px;border-radius:14px;border:2px solid #ffffff33;background:#fff !important;color:var(--navy) !important;font:600 17px Rubik;padding:0 16px;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:0;border-radius:999px;font:800 16px Rubik;color:#fff !important;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 10px 28px -10px var(--pink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px -8px var(--pink)}
+.btn.line{background:transparent;border:2px solid #ffffff66;box-shadow:none}
+.btn.sun{background:var(--sun);color:var(--navy) !important;box-shadow:0 10px 28px -12px var(--sun)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14.5px}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:26px}
+.stats div{font:700 13px Rubik;letter-spacing:.1em;text-transform:uppercase;color:var(--dim) !important}
+.stats b{display:block;font:800 46px/1 cafeteria,Rubik;color:#fff !important;letter-spacing:0}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(-2.5deg)}
+.mosaic a{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:2px solid #ffffff55;box-shadow:0 0 26px -6px var(--k,var(--pink));animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*70ms)}
+.mosaic a:nth-child(3n+2){transform:translateY(16px)}
+.mosaic a:hover{z-index:2;scale:1.07;transition:scale .2s}
+@keyframes pop{from{opacity:0;scale:.7;rotate:-6deg}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+
+/* photo + placeholder */
+.ph{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#12121c}
+.ph img{width:100%;height:100%;object-fit:cover;transition:scale .4s cubic-bezier(.2,.8,.2,1)}
+.noph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(80% 90% at 20% 15%,var(--k,#7b3dff),transparent 70%),radial-gradient(70% 80% at 85% 90%,#ff4f9a99,transparent 70%),#0b1030}
+.noph b{font:800 clamp(28px,5vw,54px)/1 cafeteria,Rubik;color:#ffffffd9 !important;text-shadow:0 2px 18px #000}
+
+.band{padding:48px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.head h2,.h2{font:800 clamp(32px,4.4vw,52px)/1 cafeteria,Rubik;color:#fff !important}
+.head p{color:var(--dim) !important}
+.more{font-weight:800;color:var(--sky) !important;white-space:nowrap}
+
+/* structure cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff !important;color:var(--navy) !important;box-shadow:5px 5px 0 var(--k,var(--purple));transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--k,var(--purple))}
+.card .pic{aspect-ratio:4/3}
+.card:hover .ph img{scale:1.07}
+.card .body{padding:13px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .num{font:800 12.5px Rubik;letter-spacing:.1em;color:#c2185b !important}
+.card h3{font:700 18px/1.2 Rubik;color:var(--navy) !important}
+.card .meta{margin-top:auto;font:500 14px/1.3 Rubik;color:#56608a !important}
+
+/* collections */
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.col{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff !important;color:var(--navy) !important;box-shadow:6px 6px 0 var(--k);transition:transform .15s,box-shadow .15s}
+.col:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--k)}
+.stack{position:relative;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:16/9;background:#000}
+.stack>span:first-of-type{grid-row:1/3}
+.col:hover .ph img{scale:1.06}
+.big{position:absolute;left:12px;top:12px;z-index:2;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--k);color:#000 !important;font:800 28px/1 cafeteria,Rubik;box-shadow:0 0 0 3px #000}
+.col .txt{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.col h3{font:800 26px/1.05 cafeteria,Rubik;color:var(--navy) !important}
+.col p{font-size:15.5px;line-height:1.45;color:#46507a !important}
+.col .count{margin-top:auto;padding-top:6px;font:800 13px Rubik;letter-spacing:.08em;text-transform:uppercase;color:#c2185b !important}
+
+/* chips + panels */
+.panel{border-radius:24px;padding:28px;background:var(--panel);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff55;color:#fff !important;font:700 15px Rubik;transition:transform .15s,background .15s}
+.chip:hover{transform:translateY(-3px);background:#ffffff18}
+.chip i{width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}.chip.ac i{background:var(--sky);box-shadow:0 0 10px var(--sky)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.cta{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:24px;border-radius:20px;background:var(--panel);border:1.5px dashed #ffffff55}
+.cta b{font:800 28px/1 cafeteria,Rubik;color:#fff !important}.cta p{color:var(--soft) !important;font-size:16px}
+
+/* filters */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:16px;border-radius:20px;background:#0c0c14ee;border:1px solid var(--line);margin-bottom:20px}
+.filters label{display:flex;flex-direction:column;gap:5px;font:800 12px Rubik;letter-spacing:.1em;text-transform:uppercase;color:var(--dim) !important}
+.filters .wide{grid-column:1/-1}
+.filters select{min-height:46px;border-radius:12px;border:1.5px solid #ffffff33;background:#16161f !important;color:#fff !important;font:600 15.5px Rubik;padding:0 10px;width:100%}
+.resultbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-weight:700;color:var(--dim) !important}
+.linkb{font:800 15.5px Rubik;color:var(--sky) !important;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.empty{padding:40px 20px;text-align:center;border-radius:18px;background:var(--panel);color:var(--soft) !important;font-weight:600}
+
+/* structure page */
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;font:700 14px Rubik;color:var(--dim) !important;margin-bottom:12px}
+.crumbs a{color:var(--dim) !important}.crumbs a:hover{color:#fff !important;text-decoration:underline}
+.s-title{font:800 clamp(42px,6.4vw,80px)/.94 cafeteria,Rubik;color:#fff !important;animation:rise .5s both}
+.s-sub{margin-top:8px;color:var(--dim) !important}
+.s-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;margin-top:28px;align-items:start}
+.s-main{display:flex;flex-direction:column;gap:22px}
+.s-side{display:flex;flex-direction:column;gap:18px;position:sticky;top:calc(var(--mh) + 14px)}
+.s-pic{aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:2px solid #ffffff66;box-shadow:0 0 44px -8px var(--k),8px 8px 0 var(--k)}
+.block{border-radius:20px;padding:22px 24px;background:#fff !important;color:var(--navy) !important;box-shadow:5px 5px 0 var(--k)}
+.block *{color:inherit}
+.block h2{display:flex;align-items:center;gap:10px;margin-bottom:10px;font:800 28px/1 cafeteria,Rubik;color:var(--navy) !important}
+.block h2::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;background:var(--k)}
+.block p,.block li{max-width:70ch;font-size:17px}
+.block a{color:#1d5bff !important;text-decoration:underline}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.fit div{padding:12px 14px;border-radius:14px;background:#f6f0ff;font-size:16px}
+.fit b{display:block;font:800 12px Rubik;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.fit .yes b{color:#0a7d5a !important}.fit .no b{color:#c2185b !important}
+.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.script{border-radius:20px;padding:22px 24px;background:linear-gradient(#0f0f1c,#0f0f1c) padding-box,linear-gradient(120deg,var(--pink),var(--purple),var(--sky)) border-box;border:2px solid transparent}
+.script .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.script h2{font:800 28px/1 cafeteria,Rubik;color:#fff !important}
+.script small{display:block;margin:6px 0 14px;font-size:14.5px;color:var(--dim) !important}
+.script ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.script li{padding-left:16px;border-left:4px solid var(--pink);font:italic 500 18px/1.45 Rubik;color:#fff !important}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid #0b1f5c22;max-width:none}
+.steps li:last-child{border:0}
+.steps li::before{content:counter(st);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 20px/1 cafeteria,Rubik}
+.tm{margin-top:5px;padding:4px 11px;border-radius:999px;background:var(--sun);color:var(--navy) !important;font:800 13px Rubik;white-space:nowrap}
+.board{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.board li{counter-increment:st;position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--navy);display:flex;flex-direction:column;max-width:none;background:#fff}
+.board li::before{content:counter(st);position:absolute;left:10px;top:10px;z-index:1;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sun);color:var(--navy);font:800 20px/1 cafeteria,Rubik;box-shadow:0 0 0 2px var(--navy)}
+.board .pp{aspect-ratio:4/3}
+.board .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:16px}
+.note{border-radius:20px;padding:20px 22px;background:var(--sun) !important;color:var(--navy) !important;box-shadow:5px 5px 0 #fff}
+.note *{color:var(--navy) !important}.note b.lab{display:block;margin-bottom:6px;font:800 24px/1 cafeteria,Rubik}
+.glance{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.glance div{padding:12px 14px;border-bottom:1px solid var(--line);font:700 15.5px/1.3 Rubik;color:#fff !important}
+.glance div:nth-child(odd){border-right:1px solid var(--line)}
+.glance .full{grid-column:1/-1;border-right:0 !important;border-bottom:0}
+.glance small{display:block;margin-bottom:2px;font:800 11.5px Rubik;letter-spacing:.12em;text-transform:uppercase;color:var(--sun) !important}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid #ffffff44;background:#ffffff12;color:#fff !important;font:600 13.5px Rubik}
+a.tag:hover{border-color:#fff}
+.sideh{font:800 12.5px Rubik;letter-spacing:.14em;text-transform:uppercase;color:var(--sun) !important;margin-bottom:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.pager a{max-width:46%;font-weight:800;color:#fff !important}
+.pager small{display:block;font:700 12.5px Rubik;letter-spacing:.1em;text-transform:uppercase;color:var(--dim) !important}
+.prints{display:grid;gap:12px}
+.ho{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border-radius:14px;background:#f6f0ff}
+.ho img{border:1.5px solid var(--navy);border-radius:6px}
+.ho b{display:block;font-size:16.5px}.ho small{display:block;margin:2px 0 8px;font-size:14px;color:#56608a !important}
+.ho .btn{color:#fff !important;text-decoration:none}
+
+/* skill finder */
+.how{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:how}
+.how li{counter-increment:how;display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:#0c0c14cc;border:1px solid var(--line);font-size:15.5px;line-height:1.4;color:var(--soft) !important;animation:rise .6s both;animation-delay:calc(var(--i)*90ms + .1s)}
+.how li::before{content:counter(how);flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sun);color:var(--navy);font:800 20px/1 cafeteria,Rubik}
+.how b{display:block;font-size:16.5px;color:#fff !important}
+.sk-group{margin-top:30px}.sk-group:first-child{margin-top:0}
+.sk-gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sk-gh h2{display:flex;align-items:center;gap:10px;font:800 34px/1 cafeteria,Rubik;color:#fff !important}
+.sk-gh h2::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--g);box-shadow:0 0 14px var(--g)}
+.sk-gh p{color:var(--dim) !important}
+.sk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.sk-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border:2px solid transparent;border-radius:18px;background:#fff !important;color:var(--navy) !important;font:inherit;text-align:left;cursor:pointer;box-shadow:5px 5px 0 var(--g);transition:transform .15s,box-shadow .15s}
+.sk-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--g)}
+.sk-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--g);color:#000 !important;transition:rotate .2s,scale .2s}
+.sk-card:hover .ic{rotate:-8deg;scale:1.08}
+.sk-card svg,.sk-colh svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sk-card h3{font:700 18.5px/1.15 Rubik;color:var(--navy) !important}
+.sk-card p{font-size:15px;line-height:1.4;color:#46507a !important}
+.sk-card .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.sk-card .ct{font:800 12.5px Rubik;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--navy) !important}
+.faces{display:flex}.faces span{position:relative;width:32px;height:32px;margin-left:-10px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--navy)}.faces span:first-child{margin-left:0}
+.faces .noph b{font-size:0}
+.ck{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid #d5d8ea;color:transparent !important;font-weight:800}
+.sk-card[aria-pressed=true]{background:#14142a !important;border-color:var(--g);box-shadow:0 0 26px -4px var(--g),5px 5px 0 var(--g)}
+.sk-card[aria-pressed=true] h3,.sk-card[aria-pressed=true] .ct{color:#fff !important}.sk-card[aria-pressed=true] p{color:var(--soft) !important}
+.sk-card[aria-pressed=true] .ck{background:var(--sun);border-color:var(--sun);color:var(--navy) !important;animation:pop .3s}
+.sk-stick{padding-top:14px;background:#000 !important;border-bottom:2px solid #ffffff66}
+.sk-bar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding-bottom:12px}
+.sk-status{margin-right:auto;font:700 18px/1.3 Rubik;color:#fff !important}.sk-status b{color:var(--sun) !important}
+.sk-bar input{min-height:44px;width:230px;max-width:100%;border-radius:999px;border:2px solid #ffffff33;background:#fff !important;color:var(--navy) !important;font:600 16px Rubik;padding:0 16px}
+.seg{display:inline-flex;border:1.5px solid #ffffff66;border-radius:999px;overflow:hidden}
+.seg button{min-height:42px;padding:0 14px;border:0;background:transparent;color:#fff !important;font:800 14.5px Rubik;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy) !important}
+.jump{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:12px}
+.jump button{min-width:32px;height:32px;padding:0 8px;border-radius:9px;border:1.5px solid #ffffff44;background:transparent;color:#fff !important;font:800 14px Rubik;cursor:pointer}
+.jump button:hover{background:var(--sun);color:var(--navy) !important;border-color:var(--sun)}
+.sk-row,.sk-colh{display:grid;grid-template-columns:minmax(0,1fr) repeat(9,60px);align-items:center}
+.sk-colh{align-items:end}
+.sk-colh .gl{grid-column:span 4;margin-inline:2px;padding:4px 0;border-radius:8px 8px 0 0;text-align:center;background:var(--pink);color:#000 !important;font:800 12px Rubik;letter-spacing:.12em;text-transform:uppercase}
+.sk-colh .gl.ac{grid-column:span 5;background:var(--sky)}
+.sk-colh button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;border:0;background:none;color:#fff !important;font:800 11.5px/1.1 Rubik;cursor:pointer}
+.sk-colh button:hover{background:#ffffff1c}
+.sk-colh button[aria-pressed=true]{background:var(--sun);color:var(--navy) !important}
+.sk-colh .lbl{padding:0 0 9px 4px;font:800 12px Rubik;letter-spacing:.1em;text-transform:uppercase;color:var(--dim) !important}
+.sk-div{display:flex;align-items:baseline;gap:10px;padding:22px 0 6px 4px;font:800 28px/1 cafeteria,Rubik;color:#fff !important;scroll-margin-top:calc(var(--mh) + 200px)}
+.sk-div small{font:800 13px Rubik;letter-spacing:.08em;color:var(--dim) !important}
+.sk-row{border-bottom:1px solid #ffffff1f;border-radius:12px;transition:background .12s}
+.sk-row:hover{background:#ffffff12}
+.who{display:flex;align-items:center;gap:12px;padding:7px 8px 7px 4px}
+.th{position:relative;flex:none;width:64px;height:48px;padding:0;border-radius:10px;overflow:hidden;border:2px solid #ffffff88;background:#12121c;cursor:zoom-in;transition:rotate .15s,scale .15s,box-shadow .15s}
+.th:hover,.th:focus-visible{rotate:-4deg;scale:1.1;box-shadow:0 0 18px var(--pink)}
+.th .noph b{font-size:18px}
+.who a{display:block;color:#fff !important;font:700 17px/1.2 Rubik}.who a:hover{text-decoration:underline}
+.who small{display:block;margin-top:2px;font-size:13.5px;color:var(--dim) !important}
+.sk-c{display:flex;align-items:center;justify-content:center;align-self:stretch}
+.sk-c.on{background:#ffd84d24}
+.sk-c i{width:7px;height:7px;border-radius:50%;background:#ffffff2e}
+.sk-c i.y{width:22px;height:22px;background:var(--pink);box-shadow:0 0 12px var(--pink)}.sk-c i.y.b{background:var(--sky);box-shadow:0 0 12px var(--sky)}
+.pills{display:none}
+/* picture peek */
+.peek{position:fixed;z-index:30;width:320px;max-width:calc(100vw - 24px);border-radius:18px;overflow:hidden;background:#fff !important;color:var(--navy) !important;border:2px solid #fff;box-shadow:0 0 50px -6px var(--pink),8px 8px 0 var(--pink);pointer-events:none;animation:peek .22s cubic-bezier(.2,.9,.3,1.3) both;transform-origin:var(--ox,0%) var(--oy,50%)}
+.peek.pin{pointer-events:auto}
+@keyframes peek{from{opacity:0;transform:scale(.35) rotate(-4deg)}}
+.peek .pp{aspect-ratio:4/3}
+.peek .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.peek .num{font:800 12px Rubik;letter-spacing:.08em;color:#c2185b !important}
+.peek h4{font:800 26px/1 cafeteria,Rubik;color:var(--navy) !important}
+.peek p{font-size:14.5px;line-height:1.4;color:var(--navy) !important}
+.peek p b{display:block;font:800 11.5px Rubik;letter-spacing:.1em;text-transform:uppercase;color:#0a7d5a !important}
+.peek .mt{display:flex;flex-wrap:wrap;gap:5px}
+.peek .mt span{padding:3px 9px;border-radius:999px;background:var(--navy);color:var(--sun) !important;font:800 12.5px Rubik}
+.peek .go{display:none;margin-top:4px}.peek.pin .go{display:inline-flex}
+
+/* printables + decks */
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.mats figure{margin:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mats img{width:100%;border-radius:16px;border:2px solid #ffffff88}
+figcaption{color:var(--soft) !important;font-size:15.5px}figcaption b{display:block;font-size:18px;color:#fff !important}
+.hofilter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.hofilter button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:#fff !important;font:700 15px Rubik;cursor:pointer}
+.hofilter button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+.holist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.holist figure{margin:0;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:#fff !important;box-shadow:5px 5px 0 var(--purple)}
+.holist img{border:1.5px solid var(--navy);border-radius:6px}
+.holist figcaption{color:#46507a !important;font-size:14.5px}.holist figcaption b{font-size:16px;color:var(--navy) !important}
+.holist figcaption a{color:#1d5bff !important;text-decoration:underline}
+.slide{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;border-radius:22px;border:2px dashed #ffffff88;background:repeating-linear-gradient(135deg,#0c0c14 0 22px,#14142a 22px 44px)}
+.slide b{font:800 clamp(26px,4.4vw,50px)/1 cafeteria,Rubik;color:#fff !important}
+.slide span,.soon{padding:6px 14px;border-radius:999px;background:var(--sun);color:var(--navy) !important;font:800 13px Rubik;letter-spacing:.12em;text-transform:uppercase}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:28px}
+.dl a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff !important;font:600 15.5px Rubik}
+.dl a:hover{border-color:#fff}.dl small{font:800 11px Rubik;letter-spacing:.08em;text-transform:uppercase;color:var(--dim) !important;white-space:nowrap}
+.h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:800 26px/1 cafeteria,Rubik;color:#fff !important}
+.h3::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--k)}
+footer{margin-top:30px;padding:26px 18px;text-align:center;border-top:1px solid #ffffff22;font:500 14px Rubik;color:var(--dim) !important}
+
+@media (min-width:900px){.sk-stick{position:sticky;top:var(--mh);z-index:5}}
+@media (max-width:899px){
+  .hero,.s-grid{grid-template-columns:minmax(0,1fr)}
+  .mosaic{transform:none;max-width:460px}
+  .s-side{position:static;order:-1}
+  .sk-colh,.sk-c{display:none}
+  .sk-row{grid-template-columns:minmax(0,1fr);padding:6px 0 10px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;padding:2px 4px 0 80px}
+  .pills span{padding:3px 9px;border-radius:999px;border:1.5px solid var(--pink);color:#fff !important;font:700 12.5px Rubik}
+  .pills span.b{border-color:var(--sky)}.pills span.hit{background:var(--sun);border-color:var(--sun);color:var(--navy) !important}
+  .sk-bar input{width:100%;order:3}.sk-status{width:100%}
+  .steps li{grid-template-columns:36px minmax(0,1fr)}.tm{grid-column:2;justify-self:start;margin-top:0}
+  .band{padding:36px 0}
+}
+@media (max-width:700px){.tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tab{flex:none}.sub{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.sub a{flex:none}}
+::view-transition-old(root){animation:.2s ease both vo}::view-transition-new(root){animation:.3s ease both vi}
+@keyframes vo{to{opacity:0;transform:translateY(-12px)}}@keyframes vi{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*,::view-transition-old(*),::view-transition-new(*){animation:none !important;transition:none !important;scroll-behavior:auto !important}}
 </style></head><body>
 <nav class="tabs" aria-label="Main">
   <a class="tab home" href="../" aria-label="BuildBelong home"><img src="../img/buildbelong-logo-sm.webp" alt="BuildBelong"></a>
@@ -51,31 +297,270 @@ footer{margin:50px 0 0;padding:26px 18px;text-align:center;border-top:1px solid 
   <a class="tab t3" href="../#sel"><span class="e"><img src="../img/icons/sel.webp" alt=""></span>Social/Emotional Learning</a>
   <a class="tab t4" href="../#tools"><span class="e"><img src="../img/icons/tools.webp" alt=""></span>Tools &amp; Resources</a>
 </nav>
-<main class="wrap">
-  <header class="hd"><h1>Cooperative Learning</h1><p>251 structures for grades 6–12. Each one has the steps, the words to say and a printable sheet.</p></header>
-  <div class="bar">
-    <input id="q" type="search" placeholder="Search 251 structures, like “jigsaw” or “debate”" aria-label="Search structures">
-    <div class="cats" id="cats"></div>
-    <div class="sel">
-      <select id="f-g" aria-label="Grouping"><option value="">Any grouping</option><option>Pairs</option><option>Teams</option><option>Whole class</option></select>
-      <select id="f-t" aria-label="Time"><option value="">Any length</option><option value="a">10 min or less</option><option value="b">11–20 min</option><option value="c">More than 20 min</option></select>
-      <select id="f-m" aria-label="Movement"><option value="">Any movement</option><option>Seated</option><option>Standing</option><option>Moving</option></select>
-      <select id="f-u" aria-label="Structure function"><option value="">Any function</option><option value="CB">Classbuilding</option><option value="TB">Teambuilding</option><option value="SS">Social Skills</option><option value="CS">Communication Skills</option><option value="KB">Knowledgebuilding</option><option value="PL">Procedure Learning</option><option value="PI">Processing Info</option><option value="TS">Thinking Skills</option><option value="PR">Presenting Info</option></select>
-    </div>
-  </div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <div id="list"></div>
-</main>
-<footer><b>BuildBelong</b> Culture Kit · Where Students Grow, Learn &amp; Thrive</footer>
+<nav class="sub" id="sub" aria-label="Cooperative Learning">
+  <a href="#home" data-nav="home">Overview</a>
+  <a href="#library" data-nav="library">All structures</a>
+  <a href="#collections" data-nav="collections">Collections</a>
+  <a href="#skills" data-nav="skills">Skill finder</a>
+  <a href="#printables" data-nav="printables">Printables</a>
+  <a href="#slide-decks" data-nav="slide-decks">Slide decks</a>
+</nav>
+<main id="app"><div class="wrap"><p style="padding:60px 0;text-align:center;color:#d9dcf0">Loading 251 structures…</p></div></main>
+<footer><b>BuildBelong Culture Kit</b> · Cooperative Learning · 251 structures for grades 6–12</footer>
 <script>
-const K=['','#3cc6ff','#ff4f9a','#ffc83d','#35e0a1','#7b3dff','#3cc6ff','#ff4f9a','#ffc83d','#35e0a1'];
-const $=id=>document.getElementById(id);let D,cat='';
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function draw(){const q=$('q').value.trim().toLowerCase(),g=$('f-g').value,t=$('f-t').value,m=$('f-m').value,u=$('f-u').value;
-  const r=D.items.filter(x=>(!cat||x.c==cat)&&(!g||x.gb.includes(g))&&(!t||x.tb==t)&&(!m||x.mb==m)&&(!u||x.uses.includes(u))&&(!q||(x.name+' '+x.why+' '+D.cats[x.c]).toLowerCase().includes(q)||String(x.n)==q));
-  $('count').textContent=r.length==D.items.length?'Showing all 251 structures':`${r.length} of 251 structures`;
-  $('list').innerHTML=r.length?Object.keys(D.cats).map(c=>{const it=r.filter(x=>x.c==c);return it.length?`<h2 id="c${c}">${esc(D.cats[c])}<small>${it.length}</small></h2><div class="grid">${it.map(x=>`<a class="c" style="--k:${K[c]}" href="sheet.html?n=${x.n}"><b>${x.n}</b><strong>${esc(x.name)}</strong><span>${esc(x.time)} · ${esc(x.group)}${x.h?' · 🖨️ handout':''}</span></a>`).join('')}</div>`:''}).join(''):'<p class="none">No structures match. Try clearing a filter.</p>'}
-fetch('index.json').then(r=>r.json()).then(d=>{D=d;$('cats').innerHTML=`<button class="cat on" data-c="">All</button>`+Object.entries(d.cats).map(([k,v])=>`<button class="cat" data-c="${k}">${esc(v)}</button>`).join('');
-  $('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x==b));draw()};
-  ['q','f-g','f-t','f-m','f-u'].forEach(i=>$(i).addEventListener('input',draw));draw()});
+const KC = ['', '#3cc6ff', '#ff4f9a', '#ffc83d', '#35e0a1', '#9b6bff', '#3cc6ff', '#ff4f9a', '#ffc83d', '#35e0a1'];
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const md = s => esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const plain = s => md(s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1'));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const p3 = n => String(n).padStart(3, '0'), p2 = n => String(n).padStart(2, '0');
+let C, S, BY, COLS, PH, HOBY;
+const cat = c => c.sec[0].replace(/\D/g, '');
+/* photo, or a branded tile until that structure's photo is in */
+const ph = (n, big, alt) => `<span class="ph">${PH.has(n) ? `<img loading="lazy" src="img/s/${p3(n)}${big ? '' : '-t'}.webp" alt="${alt ? esc(alt) : ''}">` : `<span class="noph" style="--k:${KC[cat(BY[n])]}"><b>${n}</b></span>`}</span>`;
+const card = c => `<a class="card" style="--k:${KC[cat(c)]}" href="#s-${c.n}"><div class="pic">${ph(c.n)}</div><div class="body"><span class="num">#${c.n} · ${esc(S.cats[cat(c)])}</span><h3>${esc(c.short)}</h3><p class="meta">${esc(c.group)} · ${esc(c.time)}</p></div></a>`;
+const colCard = k => `<a class="col" style="--k:${KC[k]}" href="#collection-${k}"><div class="stack">${S.stack[k].map(n => ph(n)).join('')}<span class="big">${k}</span></div><div class="txt"><h3>${esc(S.cats[k])}</h3><p>${plain(cap(S.power[k]))}</p><span class="count">${C.filter(c => cat(c) === k).length} structures →</span></div></a>`;
+const F = {q:'', sec:'', grp:'', time:'', prep:'', noise:'', move:'', skill:''};
+
+/* hero shows structures that already have photos first */
+const heroPicks = () => { const have = C.filter(c => PH.has(c.n)).map(c => c.n); return have.length >= 9 ? S.hero.filter(n => PH.has(n)).concat(have.filter(n => !S.hero.includes(n))).slice(0, 9) : have.concat(S.hero.filter(n => !have.includes(n))).slice(0, 9); };
+function home(){
+  return `<div class="wrap"><header class="hd"><div class="hero"><div>
+    <p class="eyebrow">Cooperative Learning</p>
+    <h1>Get every student <em>talking, thinking</em> and moving.</h1>
+    <p class="lede">${C.length} cooperative learning structures for grades 6–12. Each one has step-by-step plans, word-for-word scripts to read to students, and fixes for when it goes sideways.</p>
+    <form class="search" id="hsearch"><input id="hq" type="search" placeholder="Search structures, like jigsaw or review" aria-label="Search structures"><button class="btn" type="submit">Search</button></form>
+    <div class="stats"><div><b>${C.length}</b>structures</div><div><b>9</b>collections</div><div><b>9</b>skills mapped</div><div><b>${S.handouts.length}</b>printables</div></div>
+  </div><div class="mosaic">${heroPicks().map((n, i) => `<a style="--i:${i};--k:${KC[cat(BY[n])]}" href="#s-${n}" aria-label="${esc(BY[n].short)}">${ph(n)}</a>`).join('')}</div></div></header>
+  <section class="band"><div class="head"><div><p class="eyebrow">New to cooperative learning?</p><h2>Start with these six</h2></div><a class="more" href="#library">See all ${C.length} →</a></div><div class="grid">${S.starters.map(n => card(BY[n])).join('')}</div></section>
+  <section class="band"><div class="panel"><div class="head"><div><p class="eyebrow">Find by goal</p><h2>What do you want students to build?</h2></div><a class="more" href="#skills">Open the skill finder →</a></div>
+    <p style="margin-bottom:10px;font-weight:800">Interpersonal</p><div class="chips">${COLS.slice(0, 4).map(([k, n]) => `<a class="chip" href="#skill-${k}"><i></i>${n}</a>`).join('')}</div>
+    <p style="margin:22px 0 10px;font-weight:800">Academic</p><div class="chips">${COLS.slice(4).map(([k, n]) => `<a class="chip ac" href="#skill-${k}"><i></i>${n}</a>`).join('')}</div></div></section>
+  <section class="band"><div class="head"><div><p class="eyebrow">Browse by type</p><h2>Nine collections</h2></div></div><div class="cols">${Object.keys(S.cats).map(colCard).join('')}</div></section>
+  <section class="band"><div class="duo">
+    <div class="cta"><b>Printables</b><p>Team mats that give every student a seat number and a partner, plus ${S.handouts.length} handouts, card sets and teacher tools.</p><a class="btn" href="#printables">Get the printables</a></div>
+    <div class="cta"><b>Classroom slide decks</b><p>A ready-to-project deck for every structure is on the way. Each structure already has its page reserved.</p><a class="btn line" href="#slide-decks">See the deck library</a></div>
+  </div></section></div>`;
+}
+function opts(list, cur){ return list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`).join(''); }
+function matches(c){
+  if (F.sec && cat(c) !== F.sec) return false;
+  if (F.grp && !c.gb.includes(F.grp)) return false;
+  if (F.time && c.tb !== F.time) return false;
+  if (F.prep && c.pb !== F.prep) return false;
+  if (F.noise && c.nb !== F.noise) return false;
+  if (F.move && c.mb !== F.move) return false;
+  if (F.skill && !c.uses.includes(F.skill)) return false;
+  if (F.q){ const q = F.q.toLowerCase(); if (String(c.n) !== q && !(c.name + ' ' + S.cats[cat(c)] + ' ' + c.best + ' ' + c.why + ' ' + c.adds.join(' ')).toLowerCase().includes(q)) return false; }
+  return true;
+}
+function results(){
+  const r = C.filter(matches), active = Object.values(F).some(Boolean);
+  return `<div class="resultbar"><span>${r.length} of ${C.length} structures</span>${active ? '<button class="linkb" id="clear" type="button">Clear filters</button>' : ''}</div>` +
+    (r.length ? `<div class="grid">${r.map(card).join('')}</div>` : `<div class="empty">No structures match those filters. Try removing one, or clear them all.</div>`);
+}
+function library(){
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">The full library</p><h1>All structures</h1></header>
+  <div class="filters">
+    <label class="wide">Search<input class="field" id="f-q" type="search" value="${esc(F.q)}" placeholder="Name, number, topic or use, like vocabulary or debate"></label>
+    <label>Collection<select id="f-sec">${opts([['', 'Any collection']].concat(Object.keys(S.cats).map(k => [k, k + ' · ' + S.cats[k]])), F.sec)}</select></label>
+    <label>Skill it builds<select id="f-skill">${opts([['', 'Any skill']].concat(COLS), F.skill)}</select></label>
+    <label>Grouping<select id="f-grp">${opts([['', 'Any grouping'], ['Pairs', 'Pairs'], ['Teams', 'Teams'], ['Whole class', 'Whole class']], F.grp)}</select></label>
+    <label>Time<select id="f-time">${opts([['', 'Any length'], ['a', '10 minutes or less'], ['b', '11–20 minutes'], ['c', 'More than 20 minutes']], F.time)}</select></label>
+    <label>Prep<select id="f-prep">${opts([['', 'Any prep'], ['None', 'None'], ['Low', 'Low'], ['Medium', 'Medium'], ['High', 'High']], F.prep)}</select></label>
+    <label>Noise<select id="f-noise">${opts([['', 'Any noise level'], ['Quiet', 'Quiet'], ['Medium', 'Medium'], ['High', 'High']], F.noise)}</select></label>
+    <label>Movement<select id="f-move">${opts([['', 'Any movement'], ['Seated', 'Seated'], ['Standing', 'Standing'], ['Moving', 'Moving']], F.move)}</select></label>
+  </div><div id="results">${results()}</div></div>`;
+}
+function collections(){
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">Browse by type</p><h1>Nine collections</h1></header><div class="cols">${Object.keys(S.cats).map(colCard).join('')}</div></div>`;
+}
+function collection(k){
+  if (!S.cats[k]) return home();
+  const items = C.filter(c => cat(c) === k);
+  return `<div class="wrap" style="--k:${KC[k]}"><header class="hd"><div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#collections">Collections</a></div><p class="eyebrow">Collection ${k} · ${items.length} structures</p><h1>${esc(S.cats[k])}</h1><p class="lede">${md(cap(S.power[k]))}</p></header>
+  <div class="grid">${items.map(card).join('')}</div></div>`;
+}
+const STEP = /^\*\*(.+?)\s*\(([^)]*\b(?:min|sec|minutes?|seconds?)\b[^)]*)\)\.?\*\*\s*(.*)$/;
+function stepBody(s){ const m = s.match(STEP); return m ? `<div><strong>${esc(m[1].replace(/\.$/, ''))}.</strong> ${md(m[3])}</div><span class="tm">${esc(m[2])}</span>` : `<div>${md(s)}</div>`; }
+const hoActs = h => `<a class="btn sm" href="../handouts/handout-${p2(h.no)}.pdf" target="_blank" rel="noopener">Open PDF</a>`;
+function structure(n){
+  const c = BY[n]; if (!c) return library();
+  const i = C.indexOf(c), prev = C[i - 1], next = C[i + 1], k = cat(c);
+  const board = S.stepimg[c.n] === c.steps.length && S.steps.includes(c.n);
+  const hs = (c.handouts || []).map(no => HOBY[no]).filter(Boolean);
+  return `<div class="wrap" style="--k:${KC[k]}"><header class="hd" style="padding-bottom:0">
+  <div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#collection-${k}">${esc(S.cats[k])}</a>›<span>#${c.n}</span></div>
+  <h1 class="s-title">${esc(c.short)}</h1>${c.short !== c.name ? `<p class="s-sub">${esc(c.name)}</p>` : ''}</header>
+  <div class="s-grid"><div class="s-main">
+    <div class="block"><h2>Why it works</h2><p>${md(c.why)}</p><div class="fit"><div class="yes"><b>Best for</b>${md(c.best)}</div><div class="no"><b>Skip it for</b>${md(c.skip)}</div></div></div>
+    <div class="block"><h2>Before you start</h2><p>${md(c.before)}</p></div>
+    ${hs.length ? `<div class="block"><h2>Printables</h2><div class="prints">${hs.map(h => `<div class="ho"><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}"><div><b>Handout ${h.no} · ${esc(h.name)}</b><small>${esc(h.type)} · one letter page</small>${hoActs(h)}</div></div>`).join('')}</div></div>` : ''}
+    <div class="script"><div class="row"><h2>Explain it to students</h2><button class="btn sm line" type="button" id="copy">Copy script</button></div><small>Read these lines out loud, word for word.</small><ul id="script">${c.explain.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+    <div class="block"><h2>Step by step</h2>${board ? `<ol class="board">${c.steps.map((x, j) => `<li><div class="pp"><span class="ph"><img loading="lazy" src="img/st/${p3(c.n)}-${j + 1}.webp" alt="Step ${j + 1}"></span></div><div class="tx">${stepBody(x)}</div></li>`).join('')}</ol>` : `<ol class="steps">${c.steps.map(x => `<li>${stepBody(x)}</li>`).join('')}</ol>`}</div>
+    ${c.flow ? `<div class="note"><b class="lab">Movement &amp; flow</b>${md(c.flow)}</div>` : ''}
+    <div class="note"><b class="lab">Teacher moves</b>${/^- /.test(c.moves) ? `<ul class="plain">${c.moves.split(/\n/).map(l => `<li>${md(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : md(c.moves)}</div>
+    ${c.trouble.length ? `<div class="block"><h2>If this happens, try this</h2><ul class="plain">${c.trouble.map(t => `<li>${md(t)}</li>`).join('')}</ul></div>` : ''}
+    ${c.diff ? `<div class="block"><h2>Differentiate</h2><p>${md(c.diff)}</p></div>` : ''}
+    ${c.digital ? `<div class="block"><h2>Go digital</h2><p>${md(c.digital)}</p></div>` : ''}
+    ${c.remix.length ? `<div class="block"><h2>Remix it</h2><ul class="plain">${c.remix.map(t => `<li>${md(t)}</li>`).join('')}</ul></div>` : ''}
+    ${c.from ? `<div class="block"><h2>Where it comes from</h2><p>${md(c.from)}</p>${c.src ? `<p style="margin-top:8px">Learn more: ${md(c.src)}</p>` : ''}</div>` : ''}
+  </div><aside class="s-side">
+    <div class="s-pic">${ph(c.n, true, 'Students doing ' + c.short)}</div>
+    <div class="acts"><a class="btn sun" href="sheet.html?n=${c.n}" target="_blank" rel="noopener">Print the 2-page sheet</a><a class="btn line" href="#deck-${c.n}">Slide deck</a></div>
+    <div class="glance"><div><small>Time</small>${esc(c.time)}</div><div><small>Group</small>${esc(c.group)}</div><div><small>Prep</small>${esc(c.prep)}</div><div><small>Noise</small>${esc(c.noise)}</div><div class="full"><small>Movement</small>${esc(c.move)}</div></div>
+    <div><p class="sideh">What it adds</p><div class="tags">${c.adds.map(a => `<span class="tag">${esc(a)}</span>`).join('')}</div></div>
+    <div><p class="sideh">Skills it builds</p><div class="tags">${COLS.filter(([code]) => c.uses.includes(code)).map(([code, name]) => `<a class="tag" href="#skill-${code}">${name}</a>`).join('')}</div></div>
+  </aside></div>
+  <div class="pager">${prev ? `<a href="#s-${prev.n}"><small>← Previous</small>${esc(prev.short)}</a>` : '<span></span>'}${next ? `<a href="#s-${next.n}" style="text-align:right;margin-left:auto"><small>Next →</small>${esc(next.short)}</a>` : ''}</div></div>`;
+}
+const SKI = {
+  CB:['Class','The whole class mixes, so students know and trust everyone, not only their own table.','<circle cx="12" cy="7" r="3"/><circle cx="4.5" cy="11" r="2.2"/><circle cx="19.5" cy="11" r="2.2"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>'],
+  TB:['Team','Teammates get to know and rely on each other, so a table of four starts working as one unit.','<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="3.5" r="1.8"/><circle cx="12" cy="20.5" r="1.8"/><circle cx="3.5" cy="12" r="1.8"/><circle cx="20.5" cy="12" r="1.8"/>'],
+  SS:['Social','Practice in taking turns, encouraging, disagreeing politely and making sure everyone is included.','<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/>'],
+  CS:['Talk','Clear speaking, careful listening, paraphrasing and asking good questions.','<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'],
+  KB:['Know','Recalling and locking in facts, vocabulary and core content.','<path d="M12 7v12M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>'],
+  PL:['Steps','Mastering step-by-step skills, like solving an equation or editing a sentence.','<path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8M5 20h2"/>'],
+  PI:['Process','Stopping to talk through, sort or summarize new material so it sticks.','<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'],
+  TS:['Think','Analyzing, comparing, judging and creating: the questions without one right answer.','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'],
+  PR:['Present','Sharing ideas, answers or finished work with teammates or the whole class.','<path d="M3 4h18v12H3zM12 16v4M8 21h8M8 12l3-3 2 2 3-4"/>']
+};
+const SK = {sel:new Set(), q:'', view:'az'};
+const skKey = c => c.short.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+const skIcon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${SKI[k][2]}</svg>`;
+const skName = k => COLS.find(([c]) => c === k)[1];
+function skRow(c){
+  return `<div class="sk-row"><div class="who"><button class="th" type="button" data-peek="${c.n}" aria-label="Preview ${esc(c.short)}">${ph(c.n)}</button><div><a href="#s-${c.n}">${esc(c.short)}</a><small>${esc(c.group)} · ${esc(c.time)}</small></div></div>` +
+    COLS.map(([k, n], i) => `<div class="sk-c${SK.sel.has(k) ? ' on' : ''}"${c.uses.includes(k) ? ` title="Builds ${n}"` : ''}><i class="${c.uses.includes(k) ? 'y' + (i > 3 ? ' b' : '') : ''}"></i></div>`).join('') +
+    `<div class="pills">${COLS.map(([k, n], i) => c.uses.includes(k) ? `<span class="${i > 3 ? 'b' : ''}${SK.sel.has(k) ? ' hit' : ''}">${n}</span>` : '').join('')}</div></div>`;
+}
+function skList(){
+  const q = SK.q.toLowerCase();
+  const r = C.filter(c => [...SK.sel].every(k => c.uses.includes(k)) && (!q || c.name.toLowerCase().includes(q)));
+  const names = [...SK.sel].map(skName);
+  const status = SK.sel.size || q ? `<b>${r.length}</b> of ${C.length} structures${names.length ? ' build ' + names.map(esc).join(' + ') : ''}${q ? ` matching “${esc(SK.q)}”` : ''}` : `All <b>${C.length}</b> structures. Pick a skill above to narrow the list.`;
+  let groups = [];
+  const az = r.slice().sort((a, b) => skKey(a).localeCompare(skKey(b)));
+  if (SK.view === 'az' && r.length <= 40) groups.push({id:'all', label:'', items:az});
+  else if (SK.view === 'az') az.forEach(c => { const L = /[a-z]/.test(skKey(c)[0]) ? skKey(c)[0].toUpperCase() : '#'; let g = groups.find(x => x.id === L); if (!g) groups.push(g = {id:L, label:L, items:[]}); g.items.push(c); });
+  else Object.keys(S.cats).forEach(k => { const items = r.filter(c => cat(c) === k); if (items.length) groups.push({id:k, label:k + ' · ' + S.cats[k], items}); });
+  const jump = groups.length > 1 ? `<div class="jump" aria-label="Jump to">${groups.map(g => `<button type="button" data-jump="${g.id}" title="${esc(g.label)}">${g.id}</button>`).join('')}</div>` : '';
+  const body = r.length ? groups.map(g => `${g.label ? `<h3 class="sk-div" id="skg-${g.id}">${esc(g.label)}<small>${g.items.length}</small></h3>` : ''}${g.items.map(skRow).join('')}`).join('') : `<div class="empty" style="margin-top:18px">No structure does all of that at once. Remove a skill or clear the search to widen the list.</div>`;
+  return {status, jump, body};
+}
+function skPaint(){
+  const L = skList(), $ = id => document.getElementById(id);
+  if (!$('sk-body')) return;
+  $('sk-status').innerHTML = L.status; $('sk-jump').innerHTML = L.jump; $('sk-body').innerHTML = L.body;
+  $('sk-clear').hidden = !(SK.sel.size || SK.q);
+  document.querySelectorAll('[data-skill]').forEach(b => b.setAttribute('aria-pressed', SK.sel.has(b.dataset.skill)));
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === SK.view));
+}
+function skills(){
+  const grp = (title, blurb, g, list) => `<div class="sk-group" style="--g:${g}"><div class="sk-gh"><h2>${title}</h2><p>${blurb}</p></div><div class="sk-cards">${list.map(([k, n]) => { const has = C.filter(c => c.uses.includes(k)); const faces = has.filter(c => PH.has(c.n)).filter((c, i, a) => i % Math.max(1, Math.floor(a.length / 3)) === 0).slice(0, 3);
+    return `<button class="sk-card" type="button" data-skill="${k}" aria-pressed="${SK.sel.has(k)}"><span class="ck" aria-hidden="true">✓</span><span class="ic">${skIcon(k)}</span><h3>${n}</h3><p>${SKI[k][1]}</p><span class="ft"><span class="ct">${has.length} structures</span><span class="faces">${faces.map(c => `<span>${ph(c.n)}</span>`).join('')}</span></span></button>`; }).join('')}</div></div>`;
+  const L = skList();
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">Structure functions</p><h1>Skill <em>finder</em></h1>
+  <p class="lede">Every structure builds something. Tell the finder what you want students to get better at, and it shows the structures that do the job.</p>
+  <ol class="how"><li style="--i:0"><div><b>Pick a skill, or stack a few</b>The list keeps only structures that build all of them.</div></li><li style="--i:1"><div><b>Peek at the picture</b>Hover or tap any thumbnail for a quick look before you commit.</div></li><li style="--i:2"><div><b>Open the full plan</b>Select a name for the script, steps and fixes.</div></li></ol></header>
+  <section class="band" style="padding-top:20px">
+  ${grp('Interpersonal', 'How students treat, trust and talk to each other.', 'var(--pink)', COLS.slice(0, 4))}
+  ${grp('Academic', 'What students learn and how they think about it.', 'var(--sky)', COLS.slice(4))}</section>
+  <section style="padding-bottom:40px"><div class="sk-stick"><div class="sk-bar"><span class="sk-status" id="sk-status" role="status">${L.status}</span>
+    <button class="linkb" id="sk-clear" type="button"${SK.sel.size || SK.q ? '' : ' hidden'}>Clear all</button>
+    <input id="sk-q" type="search" value="${esc(SK.q)}" placeholder="Find a structure by name" aria-label="Find a structure by name">
+    <span class="seg" role="group" aria-label="Sort"><button type="button" data-view="az" aria-pressed="${SK.view === 'az'}">A–Z</button><button type="button" data-view="col" aria-pressed="${SK.view === 'col'}">By collection</button></span></div>
+    <div id="sk-jump">${L.jump}</div>
+    <div class="sk-colh"><span></span><span class="gl">Interpersonal</span><span class="gl ac">Academic</span>
+    <span class="lbl">Structure</span>${COLS.map(([k, n]) => `<button type="button" data-skill="${k}" aria-pressed="${SK.sel.has(k)}" title="${n}: ${esc(SKI[k][1])}" aria-label="${n}">${skIcon(k)}<span>${SKI[k][0]}</span></button>`).join('')}</div></div>
+  <div id="sk-body">${L.body}</div></section></div>`;
+}
+let HOT = 'All';
+function printables(){
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">Printables</p><h1>Team mats &amp; handouts</h1><p class="lede">Put one mat in the middle of each team of four. Many structures call students by seat number or partner, and the mat makes that instant.</p></header>
+  <div class="mats"><figure><img src="img/mat_color.jpg" alt="Full-color team mat with seats 1 to 4"><figcaption><b>Full color</b>Best laminated, one per team.</figcaption><a class="btn" href="print/team-mat-color.pdf" target="_blank" rel="noopener">Open print PDF (color)</a></figure>
+  <figure><img src="img/mat_gray.jpg" alt="Grayscale team mat with seats 1 to 4"><figcaption><b>Black and white</b>Same mat in grayscale, for any printer. Use cardstock, then laminate or use a sheet protector.</figcaption><a class="btn line" href="print/team-mat-black-and-white.pdf" target="_blank" rel="noopener">Open print PDF (black and white)</a></figure></div>
+  <p style="margin-top:20px;max-width:70ch;color:var(--soft)"><strong>To print:</strong> each PDF is one landscape letter page with the mat as an 8-inch square. Print at 100% or “Actual size”, landscape.</p>
+  <div class="panel" style="margin-top:30px"><p class="h3" style="--k:var(--sun)">How to read the mat</p><ul class="plain" style="color:var(--soft)"><li><strong>Seats 1–4</strong> set the turn order, going clockwise.</li><li><strong>Shoulder partners</strong> sit side by side: 1 and 2, 3 and 4.</li><li><strong>Face partners</strong> sit across from each other: 1 and 4, 2 and 3.</li><li><strong>A and B</strong> split each shoulder pair, for structures where partners take different roles.</li><li><strong>The star</strong> in the middle is where shared materials go.</li></ul></div>
+  <section class="band" id="handouts"><div class="head"><div><p class="eyebrow">One portrait letter page each · print at 100%</p><h2>Handouts &amp; worksheets (${S.handouts.length})</h2></div></div>
+  <div class="hofilter" role="group" aria-label="Filter handouts">${['All', 'Student sheet', 'Cut-apart cards', 'Teacher tool'].map(t => `<button type="button" data-hot="${t}" aria-pressed="${HOT === t}">${t}</button>`).join('')}</div>
+  <div class="holist">${S.handouts.filter(h => HOT === 'All' || h.type === HOT).map(h => `<figure><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}, ${esc(h.name)}"><figcaption><b>${h.no} · ${esc(h.name)}</b>${esc(h.type)} · for <a href="#s-${h.s}">${esc(BY[h.s] ? BY[h.s].short : h.for)}</a></figcaption>${hoActs(h)}</figure>`).join('')}</div></section></div>`;
+}
+function decks(){
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">For the classroom screen</p><h1>Slide decks</h1><p class="lede">Every structure will get a ready-to-project deck: directions students can read, a slide per step and timers. The decks aren't built yet, so each page below is a reserved placeholder.</p></header>
+  ${Object.keys(S.cats).map(k => `<p class="h3" style="--k:${KC[k]}">${k} · ${esc(S.cats[k])}</p><div class="dl">${C.filter(c => cat(c) === k).map(c => `<a href="#deck-${c.n}"><span>${esc(c.short)}</span><small>Coming soon</small></a>`).join('')}</div>`).join('')}</div>`;
+}
+function deck(n){
+  const c = BY[n]; if (!c) return decks();
+  return `<div class="wrap"><header class="hd"><div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#slide-decks">Slide decks</a>›<a href="#s-${c.n}">${esc(c.short)}</a></div><p class="eyebrow">Slide deck · #${c.n}</p><h1>${esc(c.short)}</h1></header>
+  <div class="slide"><span>Coming soon</span><b>The classroom deck for<br>${esc(c.short)} goes here</b></div>
+  <div class="duo" style="margin-top:26px"><div class="panel"><p class="h3" style="--k:var(--sky)">Planned slides</p><ol class="plain" style="color:var(--soft)"><li>Title and goal</li><li>Directions for students (${c.explain.length} lines from the script)</li>${c.steps.map((s, i) => `<li>Step ${i + 1} with timer</li>`).join('')}<li>Debrief</li></ol></div>
+  <div class="panel"><p class="h3" style="--k:var(--pink)">Until then</p><p style="color:var(--soft);margin-bottom:14px">The full plan, script and steps are on the structure page.</p><a class="btn" href="#s-${c.n}">Open ${esc(c.short)}</a></div></div></div>`;
+}
+function route(){
+  const h = (location.hash || '#home').slice(1); let html, nav = 'home', m, title = 'Cooperative Learning';
+  if ((m = h.match(/^s-(\d+)$/))) { html = structure(+m[1]); nav = 'library'; if (BY[+m[1]]) title = BY[+m[1]].short; }
+  else if ((m = h.match(/^deck-(\d+)$/))) { html = deck(+m[1]); nav = 'slide-decks'; }
+  else if ((m = h.match(/^collection-(\d)$/))) { html = collection(m[1]); nav = 'collections'; }
+  else if ((m = h.match(/^skill-([A-Z]{2})$/))) { Object.keys(F).forEach(k => F[k] = ''); F.skill = m[1]; html = library(); nav = 'library'; }
+  else if (h === 'library') { html = library(); nav = 'library'; }
+  else if (h === 'collections') { html = collections(); nav = 'collections'; }
+  else if (h === 'skills') { html = skills(); nav = 'skills'; }
+  else if (h === 'printables' || h === 'handouts') { html = printables(); nav = 'printables'; }
+  else if (h === 'slide-decks') { html = decks(); nav = 'slide-decks'; }
+  else html = home();
+  const paint = () => { app.innerHTML = html; document.title = title + ' · BuildBelong Culture Kit';
+    document.querySelectorAll('#sub a').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (h === 'handouts') { const t = document.getElementById('handouts'); if (t) t.scrollIntoView(); } else window.scrollTo(0, 0); };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !calm && app.dataset.ready) document.startViewTransition(paint); else paint();
+  app.dataset.ready = 1;
+}
+/* picture peek */
+const peek = document.createElement('div'); peek.className = 'peek'; peek.hidden = true; document.body.appendChild(peek);
+let peekN = 0, peekY = 0;
+function peekShow(btn, pin){
+  const c = BY[+btn.dataset.peek]; if (!c) return;
+  peekN = c.n; peek.className = 'peek' + (pin ? ' pin' : '');
+  peek.innerHTML = `<div class="pp">${ph(c.n, true)}</div><div class="tx"><span class="num">#${c.n} · ${esc(S.cats[cat(c)])}</span><h4>${esc(c.short)}</h4><div class="mt"><span>${esc(c.time)}</span><span>${esc(c.group)}</span><span>${esc(c.prep.split(' ')[0])} prep</span></div><p><b>Best for</b>${plain(c.best)}</p><a class="btn sm go" href="#s-${c.n}">Open the full plan</a></div>`;
+  peek.hidden = false; peekY = scrollY;
+  const r = btn.getBoundingClientRect(), w = peek.offsetWidth, hh = peek.offsetHeight, vw = innerWidth, vh = innerHeight;
+  let x = r.right + 14, y = r.top + r.height / 2 - hh / 2;
+  if (x + w > vw - 12) { x = Math.max(12, Math.min(vw - w - 12, r.left)); y = r.bottom + 10; if (y + hh > vh - 12) y = r.top - hh - 10; }
+  y = Math.max(12, Math.min(vh - hh - 12, y));
+  peek.style.left = x + 'px'; peek.style.top = y + 'px';
+  peek.style.setProperty('--ox', Math.round((r.left + r.width / 2 - x) / w * 100) + '%'); peek.style.setProperty('--oy', Math.round((r.top + r.height / 2 - y) / hh * 100) + '%');
+}
+function peekHide(){ peek.hidden = true; peekN = 0; }
+const canHover = matchMedia('(hover: hover)').matches;
+app.addEventListener('mousemove', e => { if (!canHover) return; const b = e.target.closest('[data-peek]'); if (b) { if (peekN !== +b.dataset.peek) peekShow(b, false); } else if (!peek.classList.contains('pin')) peekHide(); });
+app.addEventListener('mouseleave', () => { if (!peek.classList.contains('pin')) peekHide(); });
+app.addEventListener('focusin', e => { const b = e.target.closest('[data-peek]'); if (b && peekN !== +b.dataset.peek) peekShow(b, false); });
+app.addEventListener('focusout', e => { if (e.target.closest('[data-peek]') && !peek.classList.contains('pin')) peekHide(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') peekHide(); });
+window.addEventListener('scroll', () => { if (!peek.hidden && Math.abs(scrollY - peekY) > 60) peekHide(); }, {passive:true});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-peek]');
+  if (b) { if (canHover) location.hash = 's-' + b.dataset.peek; else if (peek.classList.contains('pin') && peekN === +b.dataset.peek) peekHide(); else peekShow(b, true); return; }
+  if (!e.target.closest('.peek') || e.target.closest('.go')) peekHide();
+  const s = e.target.closest('[data-skill]'); if (s) { const k = s.dataset.skill; SK.sel.has(k) ? SK.sel.delete(k) : SK.sel.add(k); skPaint(); return; }
+  const v = e.target.closest('[data-view]'); if (v) { SK.view = v.dataset.view; skPaint(); return; }
+  const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById('skg-' + j.dataset.jump); if (t) t.scrollIntoView({block:'start'}); return; }
+  const ho = e.target.closest('[data-hot]'); if (ho) { HOT = ho.dataset.hot; const y = scrollY; app.innerHTML = printables(); scrollTo(0, y); return; }
+  if (e.target.id === 'sk-clear') { SK.sel.clear(); SK.q = ''; const i = document.getElementById('sk-q'); if (i) i.value = ''; skPaint(); }
+  if (e.target.id === 'clear') { Object.keys(F).forEach(k => F[k] = ''); route(); }
+  if (e.target.id === 'copy') { const btn = e.target, text = [...document.querySelectorAll('#script li')].map(l => l.textContent).join('\n'); const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy script', 1600); };
+    try { navigator.clipboard.writeText(text).then(done, () => { btn.textContent = 'Select the lines to copy'; }); } catch (err) { btn.textContent = 'Select the lines to copy'; } }
+});
+app.addEventListener('input', e => { const id = e.target.id || '';
+  if (id === 'sk-q') { SK.q = e.target.value.trim(); skPaint(); }
+  else if (id.startsWith('f-')) { F[id.slice(2)] = e.target.value.trim(); const r = document.getElementById('results'); if (r) r.innerHTML = results(); } });
+app.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'hsearch') { Object.keys(F).forEach(k => F[k] = ''); F.q = document.getElementById('hq').value.trim(); if (location.hash === '#library') route(); else location.hash = 'library'; } });
+const setMh = () => document.documentElement.style.setProperty('--mh', document.querySelector('.tabs').offsetHeight + 'px');
+setMh(); addEventListener('resize', setMh); addEventListener('hashchange', () => { peekHide(); route(); });
+Promise.all([fetch('data.json').then(r => r.json()), fetch('site.json').then(r => r.json())]).then(([d, s]) => {
+  C = d; S = s; COLS = s.cols; BY = Object.fromEntries(C.map(c => [c.n, c])); PH = new Set(s.photos); HOBY = Object.fromEntries(s.handouts.map(h => [h.no, h]));
+  route();
+}).catch(() => { app.innerHTML = '<div class="wrap"><p class="empty" style="margin:60px 0">The structure library could not load. Refresh the page to try again.</p></div>'; });
 </script></body></html>
