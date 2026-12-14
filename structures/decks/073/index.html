@@ -81,18 +81,23 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 #s2 h2{font-size:calc(var(--u)*6.4);color:#fff!important}
 #s2 .head .k{font-size:calc(var(--u)*3.2);color:var(--sun)!important;transform:rotate(-4deg)}
 #s2 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*2.6) calc(var(--u)*3)}
-#s2 .card{display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*2.4);min-height:calc(var(--u)*14);animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
+#s2 .card{display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*2.4);min-height:calc(var(--u)*14);visibility:hidden;cursor:pointer}
+#s2 .card.in{visibility:visible;animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
+#s2 .card.in.still{animation:none}
+#s2{cursor:pointer}
+#s2 .head .hint2{margin-left:auto;font-size:calc(var(--u)*1.35);font-weight:600;color:var(--soft)!important;align-self:center;animation:pulse 1.4s ease-in-out infinite alternate}
+#s2.all .hint2{visibility:hidden}
 @keyframes pop{0%{opacity:0;transform:translateY(calc(var(--u)*3)) scale(.85) rotate(-2deg)}60%{opacity:1}100%{opacity:1;transform:none}}
-#s2 .card:nth-child(1){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--sky);animation-delay:.3s}
-#s2 .card:nth-child(2){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--pink);animation-delay:1.2s}
-#s2 .card:nth-child(3){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--sun);animation-delay:2.1s}
-#s2 .card:nth-child(4){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--mint);animation-delay:3s}
+#s2 .card:nth-child(1){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--sky)}
+#s2 .card:nth-child(2){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--pink)}
+#s2 .card:nth-child(3){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--sun)}
+#s2 .card:nth-child(4){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--mint)}
 #s2 .em{font-size:calc(var(--u)*5.4);line-height:1;flex:none}
 #s2 .n{font-family:cafeteria,Anton,Rubik,Impact,sans-serif;font-weight:800;font-size:calc(var(--u)*1.5);color:var(--purple)!important;letter-spacing:.06em}
 #s2 .t{font-size:calc(var(--u)*2.15);font-weight:600;line-height:1.3}
 </style>
 <section class="slide" id="s2" aria-label="Slide 2: Directions">
-<div class="head"><h2 class="d">How it works</h2></div>
+<div class="head"><h2 class="d">How it works</h2><span class="hint2">Click or press → to reveal the next step</span></div>
 <div class="grid">
 <div class="card"><span class="em">🤫</span><div><p class="n">FIRST</p><p class="t">First, think on your own. No talking. Jot your ideas if you like.</p></div></div>
 <div class="card"><span class="em">🤝</span><div><p class="n">THEN</p><p class="t">Then turn to your partner and share. Whoever is tallest goes first.</p></div></div>
@@ -309,8 +314,16 @@ const slides=[...document.querySelectorAll('.slide')],N=slides.length;
 const dots=document.getElementById('dots'),pg=document.getElementById('pg');
 dots.innerHTML=slides.map((s,i)=>`<i data-i="${i}" title="Slide ${i+1}"></i>`).join('');
 let cur=0;
+/* click-to-reveal cards on the How it works slide */
+const B=1,builds=[...slides[B].querySelectorAll('.grid .card')];let shown=0;
+function setB(n,still){shown=Math.max(0,Math.min(builds.length,n));builds.forEach((c,i)=>{c.classList.toggle('in',i<shown);c.classList.toggle('still',!!still)});slides[B].classList.toggle('all',shown===builds.length)}
+function fwd(){if(cur===B&&shown<builds.length)setB(shown+1);else show(cur+1)}
+function back(){if(cur===B&&shown>0)setB(shown-1,true);else show(cur-1)}
+slides[B].addEventListener('click',fwd);
 function show(i){
+  const was=cur;
   cur=Math.max(0,Math.min(N-1,i));
+  if(cur===B&&was!==B)setB(was>B?builds.length:0,was>B);
   slides.forEach((s,j)=>s.classList.toggle('on',j===cur));
   [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
   pg.textContent=`${cur+1} / ${N}`;
@@ -320,8 +333,8 @@ const fromHash=()=>{const m=/^#s(\d)$/.exec(location.hash);return m?+m[1]-1:0};
 show(fromHash());
 addEventListener('hashchange',()=>show(fromHash()));
 dots.addEventListener('click',e=>{if(e.target.dataset.i)show(+e.target.dataset.i)});
-document.getElementById('prev').onclick=()=>show(cur-1);
-document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=back;
+document.getElementById('next').onclick=fwd;
 document.getElementById('fs').onclick=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
 
 /* sound */
@@ -405,10 +418,10 @@ addEventListener('keydown',e=>{
   if(tdlg.classList.contains('on')){if(e.key==='Escape')closeT();else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();tGo.click()}return}
   if(e.target.closest&&e.target.closest('textarea,input'))return;
   const tm=slides[cur].querySelector('.timer');const k=timers.find(t=>t.el===tm);
-  if(['ArrowRight','PageDown','ArrowDown'].includes(e.key)){e.preventDefault();show(cur+1)}
-  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+  if(['ArrowRight','PageDown','ArrowDown'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();back()}
   else if(e.key===' '&&k){e.preventDefault();k.toggle()}
-  else if(e.key===' '){e.preventDefault();show(cur+1)}
+  else if(e.key===' '){e.preventDefault();fwd()}
   else if((e.key==='r'||e.key==='R')&&k)k.reset();
   else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
   else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
