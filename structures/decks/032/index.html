@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>RoundRobin</title>
+<meta name="claude:search" content="A classroom slide deck for the RoundRobin cooperative learning structure. Six bold slides: the goal, click-to-reveal directions, a big editable think prompt with a short think timer, a seat-by-seat turn tracker that times each student's turn around a team of four and chimes as it passes clockwise, a team-pick slide with a timer and random team picker, then a debrief. Black, pink, purple and sky-blue sticker style with photos of teens taking turns at a table. Also known as a turn-taking protocol, round robin discussion slides or a classroom speaking-turn timer.">
+<link rel="stylesheet" href="https://use.typekit.net/tbd2qwc.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Rubik:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light only;--sky:#3cc6ff;--pink:#ff4f9a;--purple:#7b3dff;--sun:#ffd84d;--mint:#35e0a1;--blue:#1d5bff;--navy:#0b1f5c;--soft:#d9dcf0;--panel:#0c0c14;--u:min(1vw,1.7778vh)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#05050a!important;color:#fff!important;overflow:hidden}
+body{font:400 calc(var(--u)*1.6)/1.35 Rubik,system-ui,sans-serif;display:grid;place-items:center}
+h1,h2,h3,p{margin:0}
+.d{font-family:cafeteria,Anton,Rubik,Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.k{font-family:'Kaushan Script',cursive;font-weight:400}
+.g{background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) solid var(--sun);outline-offset:calc(var(--u)*.2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:relative;width:calc(var(--u)*100);height:calc(var(--u)*56.25);background:var(--panel)!important;color:#fff!important;overflow:hidden;border-radius:calc(var(--u)*.6)}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 10%,#7b3dff38,transparent 70%),radial-gradient(50% 60% at 5% 100%,#ff4f9a2e,transparent 70%)}
+.slide{position:absolute;inset:0;padding:calc(var(--u)*3.6) calc(var(--u)*4) calc(var(--u)*5.4);display:none}
+.slide.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(calc(var(--u)*1.2))}}
+.foot{position:absolute;left:calc(var(--u)*4);right:calc(var(--u)*4);bottom:calc(var(--u)*1.6);display:flex;align-items:center;justify-content:space-between;font-size:calc(var(--u)*1.2);color:var(--soft)!important;z-index:5}
+.foot b{color:#fff!important}
+.nav{display:flex;gap:calc(var(--u)*.6);align-items:center}
+.nav button{background:#ffffff14;color:#fff!important;border:1px solid #ffffff30;border-radius:99px;height:calc(var(--u)*2.8);min-width:calc(var(--u)*2.8);padding:0 calc(var(--u)*1);font-size:calc(var(--u)*1.3)}
+.nav button:hover{background:#ffffff26}
+.dots{display:flex;gap:calc(var(--u)*.5)}
+.dots i{width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:#ffffff40;cursor:pointer}
+.dots i.on{background:var(--sun);transform:scale(1.3)}
+.card{background:#fbfbff!important;color:var(--navy)!important;border-radius:calc(var(--u)*1.2);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--sun)}
+.card *{color:var(--navy)}
+.photo{border:calc(var(--u)*.6) solid #fbfbff;border-radius:calc(var(--u)*1.4);box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--c,var(--pink));object-fit:cover;display:block;background:#222}
+.chip{display:inline-flex;align-items:center;gap:calc(var(--u)*.5);padding:calc(var(--u)*.5) calc(var(--u)*1.1);border-radius:99px;background:#ffffff12;border:1px solid #ffffff2e;color:#fff!important;font-weight:600;font-size:calc(var(--u)*1.35)}
+</style>
+<main class="stage" id="stage" aria-roledescription="slide deck">
+
+<!-- 1 · TITLE -->
+<style>
+#s1 .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:calc(var(--u)*3.5);height:100%;align-items:center}
+#s1 .logo{width:calc(var(--u)*14);display:block;margin-bottom:calc(var(--u)*2);transform:rotate(-4deg);filter:drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.6) #0008)}
+#s1 .eyebrow{color:var(--sky)!important;font-weight:800;font-size:calc(var(--u)*1.5);margin-bottom:calc(var(--u)*.6)}
+#s1 h1{font-size:calc(var(--u)*6.6);color:#fff!important}
+#s1 h1 .k{display:block;text-transform:none;font-size:calc(var(--u)*4.6);line-height:1.2;margin-top:calc(var(--u)*.3)}
+#s1 .goal{margin-top:calc(var(--u)*1.6);padding:calc(var(--u)*1.4) calc(var(--u)*1.8);font-size:calc(var(--u)*1.75);line-height:1.35}
+#s1 .goal b{color:var(--purple)!important}
+#s1 .chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);margin-top:calc(var(--u)*1.4)}#s1 .chip{font-size:calc(var(--u)*1.2)}
+#s1 .right{position:relative}
+#s1 .photo{width:100%;aspect-ratio:4/3;transform:rotate(2deg);--c:var(--pink)}
+#s1 .stk{position:absolute;left:calc(var(--u)*-2.5);bottom:calc(var(--u)*-1.8);background:var(--sun)!important;color:var(--navy)!important;padding:calc(var(--u)*.8) calc(var(--u)*1.6);border-radius:calc(var(--u)*1);font-size:calc(var(--u)*2.6);transform:rotate(-6deg);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.2) #0007}
+</style>
+<section class="slide" id="s1" aria-label="Slide 1: Title and goal">
+<div class="wrap">
+<div>
+<img class="logo" src="img/logo.webp" alt="BuildBelong">
+<h1 class="d">RoundRobin<span class="k g">one voice at a time</span></h1>
+<div class="card goal">🎯 <b>The Goal:</b> take turns sharing around your team so every voice is heard, then pick your team’s best answer to share.</div>
+<div class="chips"><span class="chip">⏱ 3–6 min</span><span class="chip">👥 Teams of 4</span><span class="chip">🪑 Seated</span><span class="chip">🔊 Medium noise</span></div>
+</div>
+<div class="right">
+<img class="photo" src="img/overview.webp" alt="Four teens around a classroom table taking turns sharing ideas">
+<div class="stk k">Everyone talks!</div>
+</div>
+</div>
+</section>
+
+<!-- 2 · DIRECTIONS -->
+<style>
+#s2 .head{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);margin-bottom:calc(var(--u)*2.4)}
+#s2 h2{font-size:calc(var(--u)*6.4);color:#fff!important}
+#s2 .head .k{font-size:calc(var(--u)*3.2);color:var(--sun)!important;transform:rotate(-4deg)}
+#s2 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.9) calc(var(--u)*3)}#s2 .head{margin-bottom:calc(var(--u)*1.8)!important}#s2 h2{font-size:calc(var(--u)*5.6)!important}#s2 .t{font-size:calc(var(--u)*2.05)!important}
+#s2 .card{display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*2.4);min-height:calc(var(--u)*9.4);padding-top:calc(var(--u)*1.2);padding-bottom:calc(var(--u)*1.2);visibility:hidden;cursor:pointer}
+#s2 .card.in{visibility:visible;animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
+#s2 .card.in.still{animation:none}
+#s2{cursor:pointer}
+#s2 .head .hint2{margin-left:auto;font-size:calc(var(--u)*1.35);font-weight:600;color:var(--soft)!important;align-self:center;animation:pulse 1.4s ease-in-out infinite alternate}
+#s2.all .hint2{visibility:hidden}
+@keyframes pop{0%{opacity:0;transform:translateY(calc(var(--u)*3)) scale(.85) rotate(-2deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+#s2 .card:nth-child(1){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--sky)}
+#s2 .card:nth-child(2){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--pink)}
+#s2 .card:nth-child(3){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--sun)}
+#s2 .card:nth-child(4){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--mint)}
+#s2 .card:nth-child(5){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--purple);grid-column:1/-1}
+#s2 .em{font-size:calc(var(--u)*4.8);line-height:1;flex:none}
+#s2 .n{font-family:cafeteria,Anton,Rubik,Impact,sans-serif;font-weight:800;font-size:calc(var(--u)*1.5);color:var(--purple)!important;letter-spacing:.06em}
+#s2 .t{font-size:calc(var(--u)*2.15);font-weight:600;line-height:1.3}
+</style>
+<section class="slide" id="s2" aria-label="Slide 2: Directions">
+<div class="head"><h2 class="d">How it works</h2><span class="hint2">Click or press → to reveal the next step</span></div>
+<div class="grid">
+<div class="card"><span class="em">🔄</span><div><p class="n">THE IDEA</p><p class="t">We go around your team, one person at a time.</p></div></div>
+<div class="card"><span class="em">🤫</span><div><p class="n">FIRST</p><p class="t">Think for a few seconds. No talking yet.</p></div></div>
+<div class="card"><span class="em">🌈</span><div><p class="n">WHO STARTS</p><p class="t">Whoever is wearing the most colors starts. Then go clockwise.</p></div></div>
+<div class="card"><span class="em">👂</span><div><p class="n">YOUR JOB</p><p class="t">When it’s not your turn, your job is to listen.</p></div></div>
+<div class="card"><span class="em">🏆</span><div><p class="n">TEAM PICK</p><p class="t">At the end, your team picks one answer to share with the class.</p></div></div>
+</div>
+</section>
+
+<!-- STEP LAYOUT (3–5) -->
+<style>
+.step .top{display:flex;align-items:center;gap:calc(var(--u)*1.4);height:calc(var(--u)*4);margin-bottom:calc(var(--u)*1.8)}
+.step .badge{background:var(--c)!important;color:var(--panel)!important;font-size:calc(var(--u)*2.6);padding:calc(var(--u)*.3) calc(var(--u)*1.6);border-radius:calc(var(--u)*1);transform:rotate(-4deg);flex:none;box-shadow:0 calc(var(--u)*.4) 0 #0006}
+.step .q{flex:1;display:flex;align-items:center;gap:calc(var(--u)*.8);background:#ffffff10;border:1px dashed #ffffff40;border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*1.6);font-size:calc(var(--u)*1.55);font-weight:600;color:#fff!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.step .q span{overflow:hidden;text-overflow:ellipsis}
+.step .q.empty{display:none}
+.step .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*4)}
+.step .photo{width:100%;aspect-ratio:4/3;--c:var(--c)}
+.step .left{display:flex;flex-direction:column;gap:calc(var(--u)*2.4)}
+.step h2{font-size:calc(var(--u)*8);white-space:nowrap;color:var(--c)!important}
+.step .sub{font-size:calc(var(--u)*2);font-weight:600;color:#fff!important;margin:calc(var(--u)*.5) 0 calc(var(--u)*1.3)}#s5 .left .photo{aspect-ratio:16/10}.pick .go{white-space:nowrap}
+.step ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7)}
+.step li{font-size:calc(var(--u)*1.5);font-weight:600;padding:calc(var(--u)*.5) calc(var(--u)*1.1);border-radius:99px;background:#ffffff12;border:1px solid #ffffff2e;color:#fff!important}
+#s3{--c:var(--sky)}#s4{--c:var(--pink)}#s5{--c:var(--sun)}
+/* timer (compact face; settings live in the popup) */
+.timer{display:flex;align-items:center;gap:calc(var(--u)*2.2);padding:calc(var(--u)*1.4) calc(var(--u)*2);box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--c)}
+.tface{position:relative;border:0;background:none!important;padding:0;border-radius:50%;flex:none}
+.ring{display:block;position:relative;width:calc(var(--u)*14.5);height:calc(var(--u)*14.5)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:#e4e6f3}
+.ring .fg{stroke:var(--purple);transition:stroke-dashoffset .25s linear,stroke .3s}
+.timer.low .ring .fg{stroke:var(--pink)}
+.tface .num{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:calc(var(--u)*4.8);color:var(--navy)!important;font-variant-numeric:tabular-nums}
+.timer.low .num{color:var(--pink)!important}
+.tside{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1)}
+.tside .st{font-weight:800;font-size:calc(var(--u)*1.6);color:#5a6390!important}
+.timer.done .st{font-family:'Kaushan Script',cursive;font-weight:400;font-size:calc(var(--u)*2.6);color:var(--pink)!important;animation:pulse 1.2s ease-in-out infinite alternate}
+.tset{border:2px solid var(--soft);background:#fff!important;color:var(--navy)!important;border-radius:99px;padding:calc(var(--u)*.4) calc(var(--u)*1.2);font-weight:800;font-size:calc(var(--u)*1.35)}
+.tset:hover{border-color:var(--purple)}
+/* mini timer: ring + big digits side by side, for the Think header */
+.timer.mini{gap:calc(var(--u)*1.1);padding:calc(var(--u)*.7) calc(var(--u)*1.2) calc(var(--u)*.7) calc(var(--u)*.8);border-radius:99px;box-shadow:calc(var(--u)*.5) calc(var(--u)*.5) 0 var(--c)}
+.timer.mini .tface{display:flex;align-items:center;gap:calc(var(--u)*.9);border-radius:99px}
+.timer.mini .ring{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4)}
+.timer.mini .num{position:static;font-size:calc(var(--u)*5.2);line-height:1}
+.timer.mini .tside{gap:calc(var(--u)*.4)}
+.timer.mini .st{font-size:calc(var(--u)*1.15)}
+.timer.mini.done .st{font-size:calc(var(--u)*1.7)}
+.timer.mini .tset{font-size:calc(var(--u)*1.15);padding:calc(var(--u)*.25) calc(var(--u)*.9)}
+/* timer popup */
+.tdlg .card{width:calc(var(--u)*52);text-align:center}
+.tdlg .big{font-family:Anton,sans-serif;font-size:calc(var(--u)*9);color:var(--navy)!important;line-height:1.1;margin:calc(var(--u)*.6) 0 calc(var(--u)*1.2);font-variant-numeric:tabular-nums}
+.tdlg .row{justify-content:center!important;margin-top:calc(var(--u)*1)}
+.tdlg .hint{display:block;margin-top:calc(var(--u)*1.4);font-size:calc(var(--u)*1.15);color:#5a6390!important}
+.pre{border:2px solid var(--soft);background:#fff!important;color:var(--navy)!important;border-radius:99px;padding:calc(var(--u)*.4) calc(var(--u)*1.3);font-weight:800;font-size:calc(var(--u)*1.6);min-height:calc(var(--u)*3.2)}
+.pre.on{border-color:var(--purple);background:#efe8ff!important}
+.row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6)}
+.go{border:0;border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*2);font-weight:800;font-size:calc(var(--u)*1.7);min-height:calc(var(--u)*3.6);color:#fff!important;background:linear-gradient(90deg,var(--purple),var(--pink))!important;box-shadow:0 calc(var(--u)*.35) 0 #3d1a85}
+.go:active{transform:translateY(2px)}
+.alt{border:2px solid var(--navy);background:#fff!important;color:var(--navy)!important;border-radius:99px;padding:calc(var(--u)*.5) calc(var(--u)*1.4);font-weight:800;font-size:calc(var(--u)*1.5);min-height:calc(var(--u)*3.6)}
+@keyframes pulse{from{opacity:1}to{opacity:.45}}
+/* turn tracker: per-turn timer that passes clockwise seat to seat */
+#s4 h2{font-size:calc(var(--u)*7)}
+#s4 .sub{margin-bottom:calc(var(--u)*1)}
+.timer.turns{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*1.4) calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*1.8)}
+.timer.turns .ring{width:calc(var(--u)*12.5);height:calc(var(--u)*12.5)}
+.timer.turns .tface .num{font-size:calc(var(--u)*4.2)}
+.timer.turns .tside{gap:calc(var(--u)*.8)}
+.seats{display:flex;gap:calc(var(--u)*.8);align-items:center}
+.seats button{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;border:2px solid var(--soft);background:#fff!important;color:#8a91b4!important;font-family:Anton,sans-serif;font-size:calc(var(--u)*2.2);display:grid;place-items:center;padding:0;transition:transform .2s,background .2s}
+.seats button.past{background:#efe8ff!important;border-color:#cdb8ff;color:var(--purple)!important}
+.seats button.now{background:linear-gradient(135deg,var(--purple),var(--pink))!important;border-color:transparent;color:#fff!important;transform:scale(1.25);box-shadow:0 0 calc(var(--u)*1.4) #ff4f9a88}
+.seats .lap{margin-left:calc(var(--u)*.8);font-weight:800;font-size:calc(var(--u)*1.25);color:#5a6390!important;letter-spacing:.04em}
+.timer.turns .st{font-size:calc(var(--u)*2);color:var(--navy)!important}
+.timer.turns.done .st{font-size:calc(var(--u)*2.6)}
+.timer.turns .btns{display:flex;gap:calc(var(--u)*.6);flex-wrap:wrap}
+/* team picker */
+#s5 .ring{width:calc(var(--u)*12.5);height:calc(var(--u)*12.5)}#s5 .tface .num{font-size:calc(var(--u)*4.2)}
+.pick{display:flex;align-items:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.2) calc(var(--u)*1.8);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--mint)}
+.pick .res{font-family:Anton,sans-serif;font-size:calc(var(--u)*3.4);color:var(--purple)!important;min-width:calc(var(--u)*11);text-align:center}
+.pick .cnt{display:flex;align-items:center;gap:calc(var(--u)*.4);font-weight:800;font-size:calc(var(--u)*1.3)}
+.pick .cnt button{width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);border-radius:50%;border:2px solid var(--soft);background:#fff!important;color:var(--navy)!important;font-weight:800}
+</style>
+
+<!-- 3 · THINK -->
+<style>
+#s3 .hd{display:flex;align-items:center;gap:calc(var(--u)*1.8);height:calc(var(--u)*8);margin-bottom:calc(var(--u)*1.6)}
+#s3 .hd h2{font-size:calc(var(--u)*7.4);line-height:.9}
+#s3 .hd .sub{margin:0;font-size:calc(var(--u)*2.1);flex:1}
+#s3 .tb{display:grid;grid-template-columns:calc(var(--u)*28) minmax(0,1fr);gap:calc(var(--u)*2.6);height:calc(var(--u)*37.4)}
+#s3 .lc{display:flex;flex-direction:column;gap:calc(var(--u)*1.6)}
+#s3 .lc .photo{width:100%;aspect-ratio:4/3;border-width:calc(var(--u)*.45);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--c)}
+#s3 .lc ul{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:calc(var(--u)*.8)}
+#s3 .lc li{white-space:nowrap;font-size:calc(var(--u)*1.45)}
+#s3 .prompt{display:flex;flex-direction:column;gap:calc(var(--u)*.8);padding:calc(var(--u)*1.8) calc(var(--u)*2.4);box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--pink);cursor:text;height:100%}
+#s3 .prompt .lbl{font-weight:800;font-size:calc(var(--u)*1.4);letter-spacing:.06em;color:var(--purple)!important}
+#s3 .prompt textarea{flex:1;width:100%;resize:none;border:0;outline:0;background:transparent!important;color:var(--navy)!important;font:800 calc(var(--u)*4.4)/1.18 Rubik,system-ui,sans-serif;padding:0;overflow:hidden}
+#s3 .prompt textarea::placeholder{color:#a3a9c8!important;font-weight:600}
+#s3 .prompt:focus-within{outline:calc(var(--u)*.3) solid var(--sun);outline-offset:calc(var(--u)*.2)}
+</style>
+<section class="slide step" id="s3" aria-label="Slide 3: Step 1, Think">
+<div class="hd">
+<span class="badge k">Step 1</span>
+<h2 class="d">Think</h2>
+<p class="sub">Silent. Think of two answers.</p>
+<div class="card timer mini" data-presets="5,10,15,30" data-def="15"></div>
+</div>
+<div class="tb">
+<div class="lc">
+<img class="photo" src="img/think.webp" alt="Four teens at a table thinking quietly before their turn to share">
+<ul><li>🤫 No talking yet</li><li>✌️ Think of two answers</li><li>🔁 In case someone takes yours</li></ul>
+</div>
+<label class="card prompt"><span class="lbl">💬 THINK ABOUT THIS</span><textarea class="pIn" placeholder="Click here and type the prompt students will think about…"></textarea></label>
+</div>
+</section>
+
+<!-- 4 · SHARE IN ORDER -->
+<section class="slide step" id="s4" aria-label="Slide 4: Step 2, Share in order">
+<div class="top"><span class="badge k">Step 2</span><p class="q"><span>💬</span><span class="qt"></span></p></div>
+<div class="body">
+<div class="left">
+<img class="photo" src="img/share.webp" alt="A teen sharing her idea while three teammates listen, a sand timer on the table">
+</div>
+<div>
+<h2 class="d">Share in order</h2>
+<p class="sub">One at a time, clockwise.</p>
+<ul><li>🌈 Most colors starts</li><li>👂 Not your turn? Listen.</li><li>🙋 Pass is OK, we’ll come back to you</li></ul>
+<div class="card timer turns" data-presets="15,20,30,45" data-def="30" data-turns="4" style="margin-top:calc(var(--u)*1.4)"></div>
+</div>
+</div>
+</section>
+
+<!-- 5 · TEAM PICK -->
+<section class="slide step" id="s5" aria-label="Slide 5: Step 3, Team pick">
+<div class="top"><span class="badge k">Step 3</span><p class="q"><span>💬</span><span class="qt"></span></p></div>
+<div class="body">
+<div class="left">
+<img class="photo" src="img/pick.webp" alt="Teens pointing at the sticky note their team chose, fist-bumping">
+<div class="card pick">
+<button class="go" id="pickBtn">🎲 Pick a team</button>
+<span class="res" id="pickRes" aria-live="polite">—</span>
+<span class="cnt">Teams <button id="pm" aria-label="Fewer teams">−</button><span id="pn">8</span><button id="pp" aria-label="More teams">+</button></span>
+</div>
+</div>
+<div>
+<h2 class="d">Team pick</h2>
+<p class="sub">Choose one answer to share with the class.</p>
+<ul><li>🏆 Pick your strongest answer</li><li>🎤 Choose who says it</li><li>⚡ Done early? Make it better</li></ul>
+<div class="card timer" data-presets="20,30,45,60" data-def="30" style="margin-top:calc(var(--u)*1.6)"></div>
+</div>
+</div>
+</section>
+
+<!-- 6 · DEBRIEF -->
+<style>
+#s6 .head{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);margin-bottom:calc(var(--u)*2.2)}
+#s6 h2{font-size:calc(var(--u)*6.4);color:#fff!important}
+#s6 .head .k{font-size:calc(var(--u)*3.2);color:var(--mint)!important;transform:rotate(-4deg)}
+#s6 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:calc(var(--u)*3.2)}
+#s6 .qs{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+#s6 .qs .card{display:flex;gap:calc(var(--u)*1.6);align-items:center;padding:calc(var(--u)*1.5) calc(var(--u)*2);font-size:calc(var(--u)*1.95);font-weight:600;line-height:1.3}
+#s6 .qs .card:nth-child(1){box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--sky)}
+#s6 .qs .card:nth-child(2){box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--pink)}
+#s6 .qs .card:nth-child(3){box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--sun)}
+#s6 .qs .em{font-size:calc(var(--u)*3.6);flex:none}
+#s6 .side{display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+#s6 .five{background:linear-gradient(135deg,var(--purple),var(--pink))!important;color:#fff!important;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*2) calc(var(--u)*2.2);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--sun)}
+#s6 .five h3{font-family:cafeteria,Anton,Rubik,Impact,sans-serif;font-weight:800;font-size:calc(var(--u)*3);text-transform:uppercase;color:#fff!important}
+#s6 .five p{font-size:calc(var(--u)*1.7);font-weight:600;margin-top:calc(var(--u)*.6);color:#fff!important}
+#s6 .hands{display:flex;justify-content:space-between;margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*3.2)}
+#s6 .remix h3{font-family:'Kaushan Script',cursive;font-weight:400;font-size:calc(var(--u)*2.4);color:var(--sun)!important;margin-bottom:calc(var(--u)*.8)}
+#s6 .remix .chip{margin:0 calc(var(--u)*.5) calc(var(--u)*.6) 0}
+</style>
+<section class="slide" id="s6" aria-label="Slide 6: Debrief">
+<div class="head"><h2 class="d">Debrief</h2><span class="k">how did that go?</span></div>
+<div class="grid">
+<div class="qs">
+<div class="card"><span class="em">🔄</span><p>Whose answer surprised you or made you think about it differently?</p></div>
+<div class="card"><span class="em">👂</span><p>What did you do to show you were listening when it wasn’t your turn?</p></div>
+<div class="card"><span class="em">🏆</span><p>How did your team decide which answer to share?</p></div>
+</div>
+<div class="side">
+<div class="five"><h3>Fist to five ✋</h3><p>How equal was the talking on your team today?</p><div class="hands" aria-hidden="true"><span>✊</span><span>☝️</span><span>✌️</span><span>🤟</span><span>🖖</span><span>🖐️</span></div></div>
+<div class="remix"><h3>Remix it next time</h3><span class="chip">🎭 Yes-And: each answer builds on the last</span><span class="chip">🎟️ Starter Lottery: a fun rule picks who starts</span></div>
+</div>
+</div>
+</section>
+
+<div class="foot">
+<span><b>BuildBelong</b> Culture Kit · Cooperative Learning #32</span>
+<div class="dots" id="dots"></div>
+<div class="nav">
+<button id="qBtn" title="Set today’s question">💬 Question</button>
+<button id="snd" title="Play the end-of-timer sound to check your volume">🔔 Test sound</button>
+<button id="prev" aria-label="Previous slide">◀</button>
+<span id="pg">1 / 6</span>
+<button id="next" aria-label="Next slide">▶</button>
+<button id="fs" aria-label="Full screen">⛶</button>
+</div>
+</div>
+
+<style>
+.dlg{position:absolute;inset:0;background:#05050acc;display:none;place-items:center;z-index:20}
+.dlg.on{display:grid}
+.dlg .card{width:calc(var(--u)*60);padding:calc(var(--u)*2.4) calc(var(--u)*2.8)}
+.dlg h3{font-family:cafeteria,Anton,Rubik,Impact,sans-serif;font-weight:800;font-size:calc(var(--u)*3);text-transform:uppercase}
+.dlg p{font-size:calc(var(--u)*1.4);margin:calc(var(--u)*.4) 0 calc(var(--u)*1.2);color:#5a6390!important}
+.dlg textarea{width:100%;height:calc(var(--u)*10);font:600 calc(var(--u)*1.9)/1.35 Rubik,sans-serif;border:2px solid var(--soft);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1);color:var(--navy)!important;background:#fff!important;resize:none}
+.dlg .row{justify-content:flex-end;margin-top:calc(var(--u)*1.4)}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+<div class="card">
+<h3 id="dlgH">💬 Today’s question</h3>
+<p>Shows big on the Think slide and at the top of the other step slides. Leave blank to hide it.</p>
+<textarea id="qIn" placeholder="What’s something that makes a class feel like a team?"></textarea>
+<div class="row"><button class="alt" id="qClear">Clear</button><button class="go" id="qSave">Save</button></div>
+</div>
+</div>
+<div class="dlg tdlg" id="tdlg" role="dialog" aria-modal="true" aria-labelledby="tdlgH">
+<div class="card">
+<h3 id="tdlgH">⏱ Set the timer</h3>
+<div class="big" id="tBig">1:00</div>
+<div class="row" id="tPre"></div>
+<div class="row"><button class="alt" id="tRs">↺ Reset</button><button class="alt" id="tAdd">+15s</button><button class="go" id="tGo">▶ Start</button></div>
+<span class="hint">Start closes this box so only the countdown shows. Tap the clock (or press Space) to pause.</span>
+</div>
+</div>
+</main>
+
+<script>
+{
+const slides=[...document.querySelectorAll('.slide')],N=slides.length;
+const dots=document.getElementById('dots'),pg=document.getElementById('pg');
+dots.innerHTML=slides.map((s,i)=>`<i data-i="${i}" title="Slide ${i+1}"></i>`).join('');
+let cur=0;
+/* click-to-reveal cards on the How it works slide */
+const B=1,builds=[...slides[B].querySelectorAll('.grid .card')];let shown=0;
+function setB(n,still){shown=Math.max(0,Math.min(builds.length,n));builds.forEach((c,i)=>{c.classList.toggle('in',i<shown);c.classList.toggle('still',!!still)});slides[B].classList.toggle('all',shown===builds.length)}
+function fwd(){if(cur===B&&shown<builds.length)setB(shown+1);else show(cur+1)}
+function back(){if(cur===B&&shown>0)setB(shown-1,true);else show(cur-1)}
+slides[B].addEventListener('click',fwd);
+function show(i){
+  const was=cur;
+  cur=Math.max(0,Math.min(N-1,i));
+  if(cur===B&&was!==B)setB(was>B?builds.length:0,was>B);
+  slides.forEach((s,j)=>s.classList.toggle('on',j===cur));
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=`${cur+1} / ${N}`;
+  if(location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1));
+}
+const fromHash=()=>{const m=/^#s(\d)$/.exec(location.hash);return m?+m[1]-1:0};
+show(fromHash());
+addEventListener('hashchange',()=>show(fromHash()));
+dots.addEventListener('click',e=>{if(e.target.dataset.i)show(+e.target.dataset.i)});
+document.getElementById('prev').onclick=back;
+document.getElementById('next').onclick=fwd;
+document.getElementById('fs').onclick=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
+
+/* sound */
+let ac=null;
+/* singing bowl: inharmonic partials, detuned pairs for shimmer, soft strike, long decay */
+function bowl(t0,base,vol){
+  const out=ac.createGain();out.gain.value=vol;
+  const comp=ac.createDynamicsCompressor();out.connect(comp).connect(ac.destination);
+  [[1,1,9],[2.76,.45,6.5],[5.4,.22,4.2],[8.93,.1,2.8]].forEach(([r,a,d])=>{
+    [-.6,.6].forEach(dt=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=base*r+dt*r;
+      g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(a*.5,t0+.06);g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+      o.connect(g).connect(out);o.start(t0);o.stop(t0+d+.1)})});
+  const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),ch=b.getChannelData(0);
+  for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+  const f=ac.createBiquadFilter(),ng=ac.createGain();f.type='lowpass';f.frequency.value=900;ng.gain.value=.12;
+  n.buffer=b;n.connect(f).connect(ng).connect(out);n.start(t0);
+}
+function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.05;bowl(t,262,.9);bowl(t+3.2,262,.75)}catch(e){}}
+function ding(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();bowl(ac.currentTime+.05,392,.45)}catch(e){}}
+document.getElementById('snd').onclick=chime;
+function wake(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+
+/* timers */
+const C=2*Math.PI*45;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const lab=s=>s<60?s+' sec':(s%60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s/60+' min');
+const tdlg=document.getElementById('tdlg'),tBig=document.getElementById('tBig'),tPre=document.getElementById('tPre'),tGo=document.getElementById('tGo');
+let popT=null;
+const timers=[...document.querySelectorAll('.timer')].map(el=>{
+  const pres=el.dataset.presets.split(',').map(Number);
+  el.innerHTML=`<button class="tface" title="Click to start or pause"><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="45" fill="none" stroke-width="9"/><circle class="fg" cx="50" cy="50" r="45" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg></span><span class="num" role="timer" aria-live="off"></span></button>
+  <div class="tside"><span class="st"></span><button class="tset">⏱ Set timer</button></div>`;
+  const t={el,pres,total:+el.dataset.def,left:+el.dataset.def,run:false,end:0,turns:+el.dataset.turns||0,seat:1,lap:1,
+    num:el.querySelector('.num'),fg:el.querySelector('.fg'),st:el.querySelector('.st')};
+  if(t.turns){
+    const side=el.querySelector('.tside'),tset=el.querySelector('.tset');
+    side.insertAdjacentHTML('afterbegin',`<div class="seats">${Array.from({length:t.turns},(_,i)=>`<button data-seat="${i+1}" aria-label="Seat ${i+1}">${i+1}</button>`).join('')}<span class="lap"></span></div>`);
+    const bw=document.createElement('div');bw.className='btns';side.appendChild(bw);bw.appendChild(tset);
+    bw.insertAdjacentHTML('beforeend','<button class="tset nxt">⏭ Next turn</button>');
+    t.seatBtns=[...el.querySelectorAll('.seats button')];t.lapEl=el.querySelector('.lap');
+    t.goSeat=n=>{t.seat=n;t.left=t.total;if(t.run)t.end=Date.now()+t.total*1000;el.classList.remove('done','low');t.paint()};
+    t.seatBtns.forEach(b=>b.onclick=()=>t.goSeat(+b.dataset.seat));
+    t.nxt=el.querySelector('.nxt');t.nxt.onclick=()=>{if(el.classList.contains('done')){t.toggle();return}if(t.seat<t.turns){t.goSeat(t.seat+1);if(t.run)ding()}else t.finish()};
+    t.finish=()=>{t.left=0;t.run=false;el.classList.add('done');chime();t.paint()};
+  }
+  t.paint=()=>{t.num.textContent=fmt(t.left);t.fg.setAttribute('stroke-dashoffset',C*(1-Math.max(0,t.left)/t.total));
+    el.classList.toggle('low',t.left<=10&&t.left>0);
+    if(t.turns){const d=el.classList.contains('done');
+      t.seatBtns.forEach((b,i)=>{b.classList.toggle('now',!d&&i+1===t.seat);b.classList.toggle('past',d||i+1<t.seat)});
+      t.lapEl.textContent='LAP '+t.lap;
+      t.nxt.textContent=d?'↻ Another lap':'⏭ Next turn';
+      t.st.textContent=d?'🎉 Lap '+t.lap+' done!':t.run?'Seat '+t.seat+' is sharing':(t.left<t.total&&t.left>0?'Paused · Seat '+t.seat:'Seat '+t.seat+' starts · tap the clock')}
+    else t.st.textContent=el.classList.contains('done')?'⏰ Time’s up!':t.run?'Running · tap to pause':(t.left<t.total&&t.left>0?'Paused · tap to resume':'Tap the clock to start');
+    if(popT===t){tBig.textContent=fmt(t.left);tGo.textContent=t.run?'❚❚ Pause':(t.left<t.total&&t.left>0?'▶ Resume':'▶ Start');
+      tPre.querySelectorAll('.pre').forEach(b=>b.classList.toggle('on',+b.dataset.s===t.total))}};
+  t.toggle=()=>{wake();if(t.left<=0){if(t.turns&&el.classList.contains('done')){t.lap++;t.seat=1;t.left=t.total;el.classList.remove('done','low')}else t.reset()}if(t.run){t.left=(t.end-Date.now())/1000;t.run=false}else{t.end=Date.now()+t.left*1000;t.run=true;el.classList.remove('done')}t.paint()};
+  t.reset=()=>{t.run=false;t.left=t.total;if(t.turns){t.seat=1;t.lap=1}el.classList.remove('done','low');t.paint()};
+  t.set=s=>{t.total=s;t.reset()};
+  t.add=()=>{if(t.run)t.end+=15000;else t.left+=15;if(t.left>t.total&&!t.run)t.total=t.left;el.classList.remove('done');t.paint()};
+  el.querySelector('.tface').onclick=t.toggle;
+  el.querySelector('.tset').onclick=()=>openT(t);
+  t.paint();return t});
+function openT(t){popT=t;document.getElementById('tdlgH').textContent=t.turns?'⏱ Time for each turn':'⏱ Set the timer';tPre.innerHTML=t.pres.map(p=>`<button class="pre" data-s="${p}">${lab(p)}</button>`).join('');
+  tPre.querySelectorAll('.pre').forEach(b=>b.onclick=()=>t.set(+b.dataset.s));t.paint();tdlg.classList.add('on');setTimeout(()=>tGo.focus(),30)}
+const closeT=()=>{tdlg.classList.remove('on');popT=null};
+tGo.onclick=()=>{const t=popT;if(!t)return;const was=t.run;t.toggle();if(!was)closeT()};
+document.getElementById('tRs').onclick=()=>popT&&popT.reset();
+document.getElementById('tAdd').onclick=()=>popT&&popT.add();
+tdlg.addEventListener('click',e=>{if(e.target===tdlg)closeT()});
+setInterval(()=>{for(const t of timers){if(!t.run)continue;t.left=(t.end-Date.now())/1000;
+  if(t.left<=0&&t.turns&&t.seat<t.turns){t.seat++;t.left=t.total;t.end=Date.now()+t.total*1000;t.el.classList.remove('low');ding();t.paint();continue}
+  if(t.left<=0){t.left=0;t.run=false;t.el.classList.add('done');t.num.setAttribute('aria-live','assertive');chime()}t.paint()}},200);
+
+/* question */
+const dlg=document.getElementById('dlg'),qIn=document.getElementById('qIn');
+let Q='';try{Q=localStorage.getItem('bb32q')||''}catch(e){}
+function paintQ(){document.querySelectorAll('.qt').forEach(s=>s.textContent=Q);document.querySelectorAll('.pIn').forEach(t=>{if(document.activeElement!==t)t.value=Q});document.querySelectorAll('.q').forEach(p=>p.classList.toggle('empty',!Q.trim()))}
+paintQ();
+const fitP=t=>{if(!t.offsetParent)return;let f=4.4;t.style.fontSize='';while(t.scrollHeight>t.clientHeight+1&&f>1.8){f-=.1;t.style.fontSize='calc(var(--u)*'+f.toFixed(2)+')'}};
+document.querySelectorAll('.pIn').forEach(t=>{t.addEventListener('input',()=>{Q=t.value;try{localStorage.setItem('bb32q',Q.trim())}catch(e){}paintQ();fitP(t)});new ResizeObserver(()=>fitP(t)).observe(t)});
+const openQ=()=>{qIn.value=Q;dlg.classList.add('on');setTimeout(()=>qIn.focus(),30)};
+const closeQ=()=>dlg.classList.remove('on');
+document.getElementById('qBtn').onclick=openQ;
+document.getElementById('qSave').onclick=()=>{Q=qIn.value.trim();try{localStorage.setItem('bb32q',Q)}catch(e){}paintQ();closeQ()};
+document.getElementById('qClear').onclick=()=>{qIn.value=''};
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeQ()});
+
+/* pair picker */
+let pairs=12,last=0;const pn=document.getElementById('pn'),res=document.getElementById('pickRes');
+try{pairs=+localStorage.getItem('bb32t')||8}catch(e){}
+const setP=n=>{pairs=Math.max(2,Math.min(30,n));pn.textContent=pairs;try{localStorage.setItem('bb32t',pairs)}catch(e){}};setP(pairs);
+document.getElementById('pm').onclick=()=>setP(pairs-1);
+document.getElementById('pp').onclick=()=>setP(pairs+1);
+document.getElementById('pickBtn').onclick=()=>{let k=0;const spin=setInterval(()=>{res.textContent='Team '+(1+Math.floor(Math.random()*pairs));if(++k>9){clearInterval(spin);let n;do{n=1+Math.floor(Math.random()*pairs)}while(n===last&&pairs>1);last=n;res.textContent='Team '+n}},90)};
+
+/* keys */
+addEventListener('keydown',e=>{
+  if(dlg.classList.contains('on')){if(e.key==='Escape')closeQ();return}
+  if(tdlg.classList.contains('on')){if(e.key==='Escape')closeT();else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();tGo.click()}return}
+  if(e.target.closest&&e.target.closest('textarea,input'))return;
+  const tm=slides[cur].querySelector('.timer');const k=timers.find(t=>t.el===tm);
+  if(['ArrowRight','PageDown','ArrowDown'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();back()}
+  else if(e.key===' '&&k){e.preventDefault();k.toggle()}
+  else if(e.key===' '){e.preventDefault();fwd()}
+  else if((e.key==='r'||e.key==='R')&&k)k.reset();
+  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+});
+}
+</script>
+</body>
+</html>
