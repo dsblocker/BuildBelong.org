@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Think-Pair-Share & Think-Pair-Square</title>
+<meta name="claude:search" content="A classroom slide deck for the Think-Pair-Share and Think-Pair-Square cooperative learning structure. Six bold slides walk students through the goal, the directions and three timed steps, each with a start, pause and reset countdown timer, then a debrief. Bright black, pink, purple and sky-blue sticker style with photos of students talking in pairs. Also known as a lesson presentation, discussion protocol slides or a classroom timer deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Rubik:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light only;--sky:#3cc6ff;--pink:#ff4f9a;--purple:#7b3dff;--sun:#ffd84d;--mint:#35e0a1;--blue:#1d5bff;--navy:#0b1f5c;--soft:#d9dcf0;--panel:#0c0c14;--u:min(1vw,1.7778vh)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#05050a!important;color:#fff!important;overflow:hidden}
+body{font:400 calc(var(--u)*1.6)/1.35 Rubik,system-ui,sans-serif;display:grid;place-items:center}
+h1,h2,h3,p{margin:0}
+.d{font-family:Anton,Rubik,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.k{font-family:'Kaushan Script',cursive;font-weight:400}
+.g{background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) solid var(--sun);outline-offset:calc(var(--u)*.2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:relative;width:calc(var(--u)*100);height:calc(var(--u)*56.25);background:var(--panel)!important;color:#fff!important;overflow:hidden;border-radius:calc(var(--u)*.6)}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 10%,#7b3dff38,transparent 70%),radial-gradient(50% 60% at 5% 100%,#ff4f9a2e,transparent 70%)}
+.slide{position:absolute;inset:0;padding:calc(var(--u)*3.6) calc(var(--u)*4) calc(var(--u)*5.4);display:none}
+.slide.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(calc(var(--u)*1.2))}}
+.foot{position:absolute;left:calc(var(--u)*4);right:calc(var(--u)*4);bottom:calc(var(--u)*1.6);display:flex;align-items:center;justify-content:space-between;font-size:calc(var(--u)*1.2);color:var(--soft)!important;z-index:5}
+.foot b{color:#fff!important}
+.nav{display:flex;gap:calc(var(--u)*.6);align-items:center}
+.nav button{background:#ffffff14;color:#fff!important;border:1px solid #ffffff30;border-radius:99px;height:calc(var(--u)*2.8);min-width:calc(var(--u)*2.8);padding:0 calc(var(--u)*1);font-size:calc(var(--u)*1.3)}
+.nav button:hover{background:#ffffff26}
+.dots{display:flex;gap:calc(var(--u)*.5)}
+.dots i{width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:#ffffff40;cursor:pointer}
+.dots i.on{background:var(--sun);transform:scale(1.3)}
+.card{background:#fbfbff!important;color:var(--navy)!important;border-radius:calc(var(--u)*1.2);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--sun)}
+.card *{color:var(--navy)}
+.photo{border:calc(var(--u)*.6) solid #fbfbff;border-radius:calc(var(--u)*1.4);box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--c,var(--pink));object-fit:cover;display:block;background:#222}
+.chip{display:inline-flex;align-items:center;gap:calc(var(--u)*.5);padding:calc(var(--u)*.5) calc(var(--u)*1.1);border-radius:99px;background:#ffffff12;border:1px solid #ffffff2e;color:#fff!important;font-weight:600;font-size:calc(var(--u)*1.35)}
+</style>
+<main class="stage" id="stage" aria-roledescription="slide deck">
+
+<!-- 1 · TITLE -->
+<style>
+#s1 .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:calc(var(--u)*3.5);height:100%;align-items:center}
+#s1 .logo{width:calc(var(--u)*14);display:block;margin-bottom:calc(var(--u)*1.2);transform:rotate(-4deg);filter:drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.6) #0008)}
+#s1 .eyebrow{color:var(--sky)!important;font-weight:800;font-size:calc(var(--u)*1.5);margin-bottom:calc(var(--u)*.6)}
+#s1 h1{font-size:calc(var(--u)*6.6);color:#fff!important}
+#s1 h1 .k{display:block;text-transform:none;font-size:calc(var(--u)*4.6);line-height:1.2;margin-top:calc(var(--u)*.3)}
+#s1 .goal{margin-top:calc(var(--u)*1.6);padding:calc(var(--u)*1.4) calc(var(--u)*1.8);font-size:calc(var(--u)*1.75);line-height:1.35}
+#s1 .goal b{color:var(--purple)!important}
+#s1 .chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);margin-top:calc(var(--u)*1.4)}#s1 .chip{font-size:calc(var(--u)*1.2)}
+#s1 .right{position:relative}
+#s1 .photo{width:100%;aspect-ratio:4/3;transform:rotate(2deg);--c:var(--pink)}
+#s1 .stk{position:absolute;left:calc(var(--u)*-2.5);bottom:calc(var(--u)*-1.8);background:var(--sun)!important;color:var(--navy)!important;padding:calc(var(--u)*.8) calc(var(--u)*1.6);border-radius:calc(var(--u)*1);font-size:calc(var(--u)*2.6);transform:rotate(-6deg);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.2) #0007}
+</style>
+<section class="slide" id="s1" aria-label="Slide 1: Title and goal">
+<div class="wrap">
+<div>
+<img class="logo" src="img/logo.webp" alt="BuildBelong">
+<p class="eyebrow">Cooperative Learning · Pairs</p>
+<h1 class="d">Think-Pair-Share<span class="k g">&amp; Think-Pair-Square</span></h1>
+<div class="card goal">🎯 <b>Today’s goal:</b> think on your own, try your ideas out with a partner, then share stronger answers so every voice counts.</div>
+<div class="chips"><span class="chip">⏱ 4–8 min</span><span class="chip">👥 Pairs → team or class</span><span class="chip">🪑 Seated</span><span class="chip">🔊 Medium noise</span></div>
+</div>
+<div class="right">
+<img class="photo" src="img/overview.webp" alt="Students in a bright classroom thinking and talking with partners">
+<div class="stk k">Every voice counts!</div>
+</div>
+</div>
+</section>
+
+<!-- 2 · DIRECTIONS -->
+<style>
+#s2 .head{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);margin-bottom:calc(var(--u)*2.4)}
+#s2 h2{font-size:calc(var(--u)*6.4);color:#fff!important}
+#s2 .head .k{font-size:calc(var(--u)*3.2);color:var(--sun)!important;transform:rotate(-4deg)}
+#s2 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*2.6) calc(var(--u)*3)}
+#s2 .card{display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*2.4);min-height:calc(var(--u)*14);animation:in .5s ease both}
+#s2 .card:nth-child(1){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--sky);animation-delay:.1s}
+#s2 .card:nth-child(2){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--pink);animation-delay:.2s}
+#s2 .card:nth-child(3){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--sun);animation-delay:.3s}
+#s2 .card:nth-child(4){box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--mint);animation-delay:.4s}
+#s2 .em{font-size:calc(var(--u)*5.4);line-height:1;flex:none}
+#s2 .n{font-family:Anton,sans-serif;font-size:calc(var(--u)*1.5);color:var(--purple)!important;letter-spacing:.06em}
+#s2 .t{font-size:calc(var(--u)*2.15);font-weight:600;line-height:1.3}
+</style>
+<section class="slide" id="s2" aria-label="Slide 2: Directions">
+<div class="head"><h2 class="d">How it works</h2><span class="k">say it with me!</span></div>
+<div class="grid">
+<div class="card"><span class="em">🤫</span><div><p class="n">FIRST</p><p class="t">First, think on your own. No talking. Jot your ideas if you like.</p></div></div>
+<div class="card"><span class="em">👯</span><div><p class="n">THEN</p><p class="t">Then turn to your partner and share. Whoever is tallest goes first.</p></div></div>
+<div class="card"><span class="em">🧱</span><div><p class="n">TOGETHER</p><p class="t">Build on each other’s ideas.</p></div></div>
+<div class="card"><span class="em">🎲</span><div><p class="n">BE READY</p><p class="t">Be ready to share with the class, or with the pair next to you. I might pick anyone.</p></div></div>
+</div>
+</section>
+
+<!-- STEP LAYOUT (3–5) -->
+<style>
+.step .top{display:flex;align-items:center;gap:calc(var(--u)*1.4);height:calc(var(--u)*4);margin-bottom:calc(var(--u)*1.8)}
+.step .badge{background:var(--c)!important;color:var(--panel)!important;font-size:calc(var(--u)*2.6);padding:calc(var(--u)*.3) calc(var(--u)*1.6);border-radius:calc(var(--u)*1);transform:rotate(-4deg);flex:none;box-shadow:0 calc(var(--u)*.4) 0 #0006}
+.step .q{flex:1;display:flex;align-items:center;gap:calc(var(--u)*.8);background:#ffffff10;border:1px dashed #ffffff40;border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*1.6);font-size:calc(var(--u)*1.55);font-weight:600;color:#fff!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.step .q span{overflow:hidden;text-overflow:ellipsis}
+.step .q.empty{display:none}
+.step .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*4)}
+.step .photo{width:100%;aspect-ratio:4/3;--c:var(--c)}
+.step .left{display:flex;flex-direction:column;gap:calc(var(--u)*2.4)}
+.step h2{font-size:calc(var(--u)*8);white-space:nowrap;color:var(--c)!important}
+.step .sub{font-size:calc(var(--u)*2);font-weight:600;color:#fff!important;margin:calc(var(--u)*.5) 0 calc(var(--u)*1.3)}#s5 h2{font-size:calc(var(--u)*6.4)}#s5 .left .photo{aspect-ratio:16/10}.pick .go{white-space:nowrap}
+.step ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7)}
+.step li{font-size:calc(var(--u)*1.5);font-weight:600;padding:calc(var(--u)*.5) calc(var(--u)*1.1);border-radius:99px;background:#ffffff12;border:1px solid #ffffff2e;color:#fff!important}
+#s3{--c:var(--sky)}#s4{--c:var(--pink)}#s5{--c:var(--sun)}
+/* timer */
+.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*2);align-items:center;padding:calc(var(--u)*1.4) calc(var(--u)*2);box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--c)}
+.ring{position:relative;width:calc(var(--u)*14.5);height:calc(var(--u)*14.5)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:#e4e6f3}
+.ring .fg{stroke:var(--purple);transition:stroke-dashoffset .25s linear,stroke .3s}
+.timer.low .ring .fg{stroke:var(--pink)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:calc(var(--u)*4.8);color:var(--navy)!important;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.ctrl .lbl{font-weight:800;font-size:calc(var(--u)*1.3);color:#5a6390!important}
+.row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6)}
+.pre{border:2px solid var(--soft);background:#fff!important;color:var(--navy)!important;border-radius:99px;padding:calc(var(--u)*.4) calc(var(--u)*1.1);font-weight:800;font-size:calc(var(--u)*1.4);min-height:calc(var(--u)*2.9)}
+.pre.on{border-color:var(--purple);background:#efe8ff!important}
+.go{border:0;border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*2);font-weight:800;font-size:calc(var(--u)*1.7);min-height:calc(var(--u)*3.6);color:#fff!important;background:linear-gradient(90deg,var(--purple),var(--pink))!important;box-shadow:0 calc(var(--u)*.35) 0 #3d1a85}
+.go:active{transform:translateY(2px)}
+.alt{border:2px solid var(--navy);background:#fff!important;color:var(--navy)!important;border-radius:99px;padding:calc(var(--u)*.5) calc(var(--u)*1.4);font-weight:800;font-size:calc(var(--u)*1.5);min-height:calc(var(--u)*3.6)}
+.timer .up{display:none;font-family:'Kaushan Script',cursive;font-size:calc(var(--u)*2.4);color:var(--pink)!important}
+.timer.done .up{display:block;animation:pulse 1.2s ease-in-out infinite alternate}
+.timer.done .hint{display:none}
+.timer .hint{font-size:calc(var(--u)*1.15);color:#5a6390!important}
+@keyframes pulse{from{opacity:1}to{opacity:.45}}
+/* pair picker */
+.pick{display:flex;align-items:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.2) calc(var(--u)*1.8);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--mint)}
+.pick .res{font-family:Anton,sans-serif;font-size:calc(var(--u)*3.4);color:var(--purple)!important;min-width:calc(var(--u)*11);text-align:center}
+.pick .cnt{display:flex;align-items:center;gap:calc(var(--u)*.4);font-weight:800;font-size:calc(var(--u)*1.3)}
+.pick .cnt button{width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);border-radius:50%;border:2px solid var(--soft);background:#fff!important;color:var(--navy)!important;font-weight:800}
+</style>
+
+<!-- 3 · THINK -->
+<section class="slide step" id="s3" aria-label="Slide 3: Step 1, Think">
+<div class="top"><span class="badge k">Step 1</span><p class="q"><span>💬</span><span class="qt"></span></p></div>
+<div class="body">
+<div class="left">
+<img class="photo" src="img/think.webp" alt="Two students thinking quietly and writing in their notebooks">
+</div>
+<div>
+<h2 class="d">Think</h2>
+<p class="sub">Silent. Jot your ideas.</p>
+<ul><li>🤫 No talking</li><li>✏️ Jot ideas if you like</li><li>🧠 Get your own answer first</li></ul>
+<div class="card timer" data-presets="30,45,60" data-def="60" style="margin-top:calc(var(--u)*1.6)"></div>
+</div>
+</div>
+</section>
+
+<!-- 4 · PAIR -->
+<section class="slide step" id="s4" aria-label="Slide 4: Step 2, Pair">
+<div class="top"><span class="badge k">Step 2</span><p class="q"><span>💬</span><span class="qt"></span></p></div>
+<div class="body">
+<div class="left">
+<img class="photo" src="img/pair.webp" alt="Two students laughing and sharing ideas from their notebooks">
+</div>
+<div>
+<h2 class="d">Pair</h2>
+<p class="sub">Partners swap ideas.</p>
+<ul><li>📏 Tallest goes first</li><li>🧱 Build on each other’s ideas</li><li>⚡ Done early? Find one thing you disagree on.</li></ul>
+<div class="card timer" data-presets="90,120,150" data-def="120" style="margin-top:calc(var(--u)*1.6)"></div>
+</div>
+</div>
+</section>
+
+<!-- 5 · SHARE OR SQUARE -->
+<section class="slide step" id="s5" aria-label="Slide 5: Step 3, Share or Square">
+<div class="top"><span class="badge k">Step 3</span><p class="q"><span>💬</span><span class="qt"></span></p></div>
+<div class="body">
+<div class="left">
+<img class="photo" src="img/share.webp" alt="A group of four students leaning over a shared notebook, laughing and talking">
+<div class="card pick">
+<button class="go" id="pickBtn">🎲 Pick a pair</button>
+<span class="res" id="pickRes" aria-live="polite">—</span>
+<span class="cnt">Pairs <button id="pm" aria-label="Fewer pairs">−</button><span id="pn">12</span><button id="pp" aria-label="More pairs">+</button></span>
+</div>
+</div>
+<div>
+<h2 class="d">Share <span class="k" style="font-size:.42em;text-transform:none;color:#fff">or</span> Square</h2>
+<p class="sub">Share with the class, or square up with the pair next to you.</p>
+<div class="card timer" data-presets="120,150,180" data-def="180" style="margin-top:calc(var(--u)*1)"></div>
+</div>
+</div>
+</section>
+
+<!-- 6 · DEBRIEF -->
+<style>
+#s6 .head{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);margin-bottom:calc(var(--u)*2.2)}
+#s6 h2{font-size:calc(var(--u)*6.4);color:#fff!important}
+#s6 .head .k{font-size:calc(var(--u)*3.2);color:var(--mint)!important;transform:rotate(-4deg)}
+#s6 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:calc(var(--u)*3.2)}
+#s6 .qs{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+#s6 .qs .card{display:flex;gap:calc(var(--u)*1.6);align-items:center;padding:calc(var(--u)*1.5) calc(var(--u)*2);font-size:calc(var(--u)*1.95);font-weight:600;line-height:1.3}
+#s6 .qs .card:nth-child(1){box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--sky)}
+#s6 .qs .card:nth-child(2){box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--pink)}
+#s6 .qs .card:nth-child(3){box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--sun)}
+#s6 .qs .em{font-size:calc(var(--u)*3.6);flex:none}
+#s6 .side{display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+#s6 .five{background:linear-gradient(135deg,var(--purple),var(--pink))!important;color:#fff!important;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*2) calc(var(--u)*2.2);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--sun)}
+#s6 .five h3{font-family:Anton,sans-serif;font-weight:400;font-size:calc(var(--u)*3);text-transform:uppercase;color:#fff!important}
+#s6 .five p{font-size:calc(var(--u)*1.7);font-weight:600;margin-top:calc(var(--u)*.6);color:#fff!important}
+#s6 .hands{display:flex;justify-content:space-between;margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*3.2)}
+#s6 .remix h3{font-family:'Kaushan Script',cursive;font-weight:400;font-size:calc(var(--u)*2.4);color:var(--sun)!important;margin-bottom:calc(var(--u)*.8)}
+#s6 .remix .chip{margin:0 calc(var(--u)*.5) calc(var(--u)*.6) 0}
+</style>
+<section class="slide" id="s6" aria-label="Slide 6: Debrief">
+<div class="head"><h2 class="d">Debrief</h2><span class="k">how did that go?</span></div>
+<div class="grid">
+<div class="qs">
+<div class="card"><span class="em">🔄</span><p>What did your partner say that changed or sharpened your thinking?</p></div>
+<div class="card"><span class="em">🎤</span><p>How was sharing with the group different after you rehearsed with a partner?</p></div>
+<div class="card"><span class="em">🧱</span><p>Where did you build on an idea instead of just waiting for your turn?</p></div>
+</div>
+<div class="side">
+<div class="five"><h3>Fist to five ✋</h3><p>How well did your pair build on each other’s ideas?</p><div class="hands" aria-hidden="true"><span>✊</span><span>☝️</span><span>✌️</span><span>🤟</span><span>🖖</span><span>🖐️</span></div></div>
+<div class="remix"><h3>Remix it next time</h3><span class="chip">🐦 Think-Pair-Tweet: 280 characters</span><span class="chip">⚔️ Think-Pair-Debate: take opposite sides</span></div>
+</div>
+</div>
+</section>
+
+<div class="foot">
+<span><b>BuildBelong</b> Culture Kit · Cooperative Learning #73</span>
+<div class="dots" id="dots"></div>
+<div class="nav">
+<button id="qBtn" title="Set today’s question">💬 Question</button>
+<button id="snd" title="Play the end-of-timer sound to check your volume">🔔 Test sound</button>
+<button id="prev" aria-label="Previous slide">◀</button>
+<span id="pg">1 / 6</span>
+<button id="next" aria-label="Next slide">▶</button>
+<button id="fs" aria-label="Full screen">⛶</button>
+</div>
+</div>
+
+<style>
+.dlg{position:absolute;inset:0;background:#05050acc;display:none;place-items:center;z-index:20}
+.dlg.on{display:grid}
+.dlg .card{width:calc(var(--u)*60);padding:calc(var(--u)*2.4) calc(var(--u)*2.8)}
+.dlg h3{font-family:Anton,sans-serif;font-weight:400;font-size:calc(var(--u)*3);text-transform:uppercase}
+.dlg p{font-size:calc(var(--u)*1.4);margin:calc(var(--u)*.4) 0 calc(var(--u)*1.2);color:#5a6390!important}
+.dlg textarea{width:100%;height:calc(var(--u)*10);font:600 calc(var(--u)*1.9)/1.35 Rubik,sans-serif;border:2px solid var(--soft);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1);color:var(--navy)!important;background:#fff!important;resize:none}
+.dlg .row{justify-content:flex-end;margin-top:calc(var(--u)*1.4)}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+<div class="card">
+<h3 id="dlgH">💬 Today’s question</h3>
+<p>Shows at the top of every step slide. Leave blank to hide it.</p>
+<textarea id="qIn" placeholder="What’s one way we could make our school feel more welcoming?"></textarea>
+<div class="row"><button class="alt" id="qClear">Clear</button><button class="go" id="qSave">Save</button></div>
+</div>
+</div>
+</main>
+
+<script>
+{
+const slides=[...document.querySelectorAll('.slide')],N=slides.length;
+const dots=document.getElementById('dots'),pg=document.getElementById('pg');
+dots.innerHTML=slides.map((s,i)=>`<i data-i="${i}" title="Slide ${i+1}"></i>`).join('');
+let cur=0;
+function show(i){
+  cur=Math.max(0,Math.min(N-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('on',j===cur));
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=`${cur+1} / ${N}`;
+  if(location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1));
+}
+const fromHash=()=>{const m=/^#s(\d)$/.exec(location.hash);return m?+m[1]-1:0};
+show(fromHash());
+addEventListener('hashchange',()=>show(fromHash()));
+dots.addEventListener('click',e=>{if(e.target.dataset.i)show(+e.target.dataset.i)});
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('fs').onclick=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
+
+/* sound */
+let ac=null;
+/* singing bowl: inharmonic partials, detuned pairs for shimmer, soft strike, long decay */
+function bowl(t0,base,vol){
+  const out=ac.createGain();out.gain.value=vol;
+  const comp=ac.createDynamicsCompressor();out.connect(comp).connect(ac.destination);
+  [[1,1,9],[2.76,.45,6.5],[5.4,.22,4.2],[8.93,.1,2.8]].forEach(([r,a,d])=>{
+    [-.6,.6].forEach(dt=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=base*r+dt*r;
+      g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(a*.5,t0+.06);g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+      o.connect(g).connect(out);o.start(t0);o.stop(t0+d+.1)})});
+  const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),ch=b.getChannelData(0);
+  for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+  const f=ac.createBiquadFilter(),ng=ac.createGain();f.type='lowpass';f.frequency.value=900;ng.gain.value=.12;
+  n.buffer=b;n.connect(f).connect(ng).connect(out);n.start(t0);
+}
+function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.05;bowl(t,262,.9);bowl(t+3.2,262,.75)}catch(e){}}
+document.getElementById('snd').onclick=chime;
+function wake(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+
+/* timers */
+const C=2*Math.PI*45;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const lab=s=>s<60?s+' sec':(s%60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s/60+' min');
+const timers=[...document.querySelectorAll('.timer')].map(el=>{
+  const pres=el.dataset.presets.split(',').map(Number);
+  el.innerHTML=`<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="45" fill="none" stroke-width="9"/><circle class="fg" cx="50" cy="50" r="45" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="num" role="timer" aria-live="off"></div></div>
+  <div class="ctrl"><span class="lbl">SET THE TIMER</span><div class="row">${pres.map(p=>`<button class="pre" data-s="${p}">${lab(p)}</button>`).join('')}</div>
+  <div class="row"><button class="go">▶ Start</button><button class="alt rs">↺ Reset</button><button class="alt add">+15s</button></div>
+  <span class="up">⏰ Time’s up!</span><span class="hint">Space = start / pause · R = reset</span></div>`;
+  const t={el,total:+el.dataset.def,left:+el.dataset.def,run:false,end:0,
+    num:el.querySelector('.num'),fg:el.querySelector('.fg'),go:el.querySelector('.go'),pre:[...el.querySelectorAll('.pre')]};
+  t.paint=()=>{t.num.textContent=fmt(t.left);t.fg.setAttribute('stroke-dashoffset',C*(1-Math.max(0,t.left)/t.total));
+    el.classList.toggle('low',t.left<=10&&t.left>0);t.go.textContent=t.run?'❚❚ Pause':(t.left<t.total&&t.left>0?'▶ Resume':'▶ Start');
+    t.pre.forEach(b=>b.classList.toggle('on',+b.dataset.s===t.total))};
+  t.toggle=()=>{wake();if(t.left<=0)t.reset();if(t.run){t.left=(t.end-Date.now())/1000;t.run=false}else{t.end=Date.now()+t.left*1000;t.run=true;el.classList.remove('done')}t.paint()};
+  t.reset=()=>{t.run=false;t.left=t.total;el.classList.remove('done','low');t.paint()};
+  t.set=s=>{t.total=s;t.reset()};
+  t.add=()=>{if(t.run)t.end+=15000;else t.left+=15000/1000;if(t.left>t.total&&!t.run)t.total=t.left;el.classList.remove('done');t.paint()};
+  t.go.onclick=t.toggle;el.querySelector('.rs').onclick=t.reset;el.querySelector('.add').onclick=t.add;
+  t.pre.forEach(b=>b.onclick=()=>t.set(+b.dataset.s));
+  t.paint();return t});
+setInterval(()=>{for(const t of timers){if(!t.run)continue;t.left=(t.end-Date.now())/1000;
+  if(t.left<=0){t.left=0;t.run=false;t.el.classList.add('done');t.num.setAttribute('aria-live','assertive');chime()}t.paint()}},200);
+
+/* question */
+const dlg=document.getElementById('dlg'),qIn=document.getElementById('qIn');
+let Q='';try{Q=localStorage.getItem('bb73q')||''}catch(e){}
+function paintQ(){document.querySelectorAll('.qt').forEach(s=>s.textContent=Q);document.querySelectorAll('.q').forEach(p=>p.classList.toggle('empty',!Q.trim()))}
+paintQ();
+const openQ=()=>{qIn.value=Q;dlg.classList.add('on');setTimeout(()=>qIn.focus(),30)};
+const closeQ=()=>dlg.classList.remove('on');
+document.getElementById('qBtn').onclick=openQ;
+document.getElementById('qSave').onclick=()=>{Q=qIn.value.trim();try{localStorage.setItem('bb73q',Q)}catch(e){}paintQ();closeQ()};
+document.getElementById('qClear').onclick=()=>{qIn.value=''};
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeQ()});
+
+/* pair picker */
+let pairs=12,last=0;const pn=document.getElementById('pn'),res=document.getElementById('pickRes');
+try{pairs=+localStorage.getItem('bb73p')||12}catch(e){}
+const setP=n=>{pairs=Math.max(2,Math.min(30,n));pn.textContent=pairs;try{localStorage.setItem('bb73p',pairs)}catch(e){}};setP(pairs);
+document.getElementById('pm').onclick=()=>setP(pairs-1);
+document.getElementById('pp').onclick=()=>setP(pairs+1);
+document.getElementById('pickBtn').onclick=()=>{let k=0;const spin=setInterval(()=>{res.textContent='Pair '+(1+Math.floor(Math.random()*pairs));if(++k>9){clearInterval(spin);let n;do{n=1+Math.floor(Math.random()*pairs)}while(n===last&&pairs>1);last=n;res.textContent='Pair '+n}},90)};
+
+/* keys */
+addEventListener('keydown',e=>{
+  if(dlg.classList.contains('on')){if(e.key==='Escape')closeQ();return}
+  if(e.target.closest&&e.target.closest('textarea,input'))return;
+  const tm=slides[cur].querySelector('.timer');const k=timers.find(t=>t.el===tm);
+  if(['ArrowRight','PageDown','ArrowDown'].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key===' '&&k){e.preventDefault();k.toggle()}
+  else if(e.key===' '){e.preventDefault();show(cur+1)}
+  else if((e.key==='r'||e.key==='R')&&k)k.reset();
+  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+});
+}
+</script>
+</body>
+</html>

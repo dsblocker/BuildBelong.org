@@ -266,6 +266,10 @@ figcaption{color:var(--soft) !important;font-size:15.5px}figcaption b{display:bl
 .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:28px}
 .dl a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff !important;font:600 15.5px Rubik}
 .dl a:hover{border-color:#fff}.dl small{font:800 11px Rubik;letter-spacing:.08em;text-transform:uppercase;color:var(--dim) !important;white-space:nowrap}
+.dl small.ok{color:#35e0a1 !important}
+.deckframe{aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:2px solid #ffffff55;background:#0c0c14;box-shadow:0 24px 60px -24px var(--purple)}
+.deckframe iframe{display:block;width:100%;height:100%;border:0}
+.deckacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:800 26px/1 cafeteria,Rubik;color:#fff !important}
 .h3::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--k)}
 footer{margin-top:30px;padding:26px 18px;text-align:center;border-top:1px solid #ffffff22;font:500 14px Rubik;color:var(--dim) !important}
@@ -488,11 +492,18 @@ function printables(){
   <div class="holist">${S.handouts.filter(h => HOT === 'All' || h.type === HOT).map(h => `<figure><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}, ${esc(h.name)}"><figcaption><b>${h.no} · ${esc(h.name)}</b>${esc(h.type)} · for <a href="#s-${h.s}">${esc(BY[h.s] ? BY[h.s].short : h.for)}</a></figcaption>${hoActs(h)}</figure>`).join('')}</div></section></div>`;
 }
 function decks(){
-  return `<div class="wrap"><header class="hd"><p class="eyebrow">For the classroom screen</p><h1>Slide decks</h1><p class="lede">Every structure will get a ready-to-project deck: directions students can read, a slide per step and timers. The decks aren't built yet, so each page below is a reserved placeholder.</p></header>
-  ${Object.keys(S.cats).map(k => `<p class="h3" style="--k:${KC[k]}">${k} · ${esc(S.cats[k])}</p><div class="dl">${C.filter(c => cat(c) === k).map(c => `<a href="#deck-${c.n}"><span>${esc(c.short)}</span><small>Coming soon</small></a>`).join('')}</div>`).join('')}</div>`;
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">For the classroom screen</p><h1>Slide decks</h1><p class="lede">Every structure will get a ready-to-project deck: directions students can read, a slide per step and timers. Decks marked Ready can go on your screen today; the rest are reserved placeholders.</p></header>
+  ${Object.keys(S.cats).map(k => `<p class="h3" style="--k:${KC[k]}">${k} · ${esc(S.cats[k])}</p><div class="dl">${C.filter(c => cat(c) === k).map(c => `<a href="#deck-${c.n}"><span>${esc(c.short)}</span>${DK(c.n) ? '<small class="ok">Ready</small>' : '<small>Coming soon</small>'}</a>`).join('')}</div>`).join('')}</div>`;
 }
+const DK = n => (S.decks || {})[n];
 function deck(n){
   const c = BY[n]; if (!c) return decks();
+  const d = DK(n);
+  if (d) return `<div class="wrap"><header class="hd"><div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#slide-decks">Slide decks</a>›<a href="#s-${c.n}">${esc(c.short)}</a></div><p class="eyebrow">Slide deck · #${c.n}</p><h1>${esc(c.short)}</h1></header>
+  <div class="deckframe"><iframe src="${d}" title="${esc(c.short)} classroom slide deck" allow="fullscreen; autoplay" allowfullscreen></iframe></div>
+  <div class="deckacts"><a class="btn" href="${d}" target="_blank" rel="noopener">Open full screen</a><a class="btn line" href="#s-${c.n}">Open ${esc(c.short)}</a></div>
+  <div class="duo" style="margin-top:26px"><div class="panel"><p class="h3" style="--k:var(--sky)">In this deck</p><ol class="plain" style="color:var(--soft)"><li>Title and goal</li><li>Directions for students (${c.explain.length} lines from the script)</li>${c.steps.map((s, i) => `<li>Step ${i + 1} with timer</li>`).join('')}<li>Debrief</li></ol></div>
+  <div class="panel"><p class="h3" style="--k:var(--pink)">Running it</p><ul class="plain" style="color:var(--soft)"><li>Arrow keys or a clicker move between slides</li><li>Space starts or pauses a timer; R resets it</li><li>A singing bowl sounds when time runs out. Test it with the bell button first</li><li>The Question button puts today's prompt on every step slide</li></ul></div></div></div>`;
   return `<div class="wrap"><header class="hd"><div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#slide-decks">Slide decks</a>›<a href="#s-${c.n}">${esc(c.short)}</a></div><p class="eyebrow">Slide deck · #${c.n}</p><h1>${esc(c.short)}</h1></header>
   <div class="slide"><span>Coming soon</span><b>The classroom deck for<br>${esc(c.short)} goes here</b></div>
   <div class="duo" style="margin-top:26px"><div class="panel"><p class="h3" style="--k:var(--sky)">Planned slides</p><ol class="plain" style="color:var(--soft)"><li>Title and goal</li><li>Directions for students (${c.explain.length} lines from the script)</li>${c.steps.map((s, i) => `<li>Step ${i + 1} with timer</li>`).join('')}<li>Debrief</li></ol></div>
