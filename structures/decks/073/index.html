@@ -144,17 +144,35 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 </style>
 
 <!-- 3 · THINK -->
+<style>
+#s3 .body{height:100%;align-items:start}
+#s3 .left .badge{align-self:flex-start;margin-top:calc(var(--u)*.4)}
+#s3 .left{gap:calc(var(--u)*2)}
+#s3 h2{line-height:.9}
+#s3 .sub{margin:calc(var(--u)*.6) 0 calc(var(--u)*1.4)}
+#s3 .tp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*1.6);align-items:stretch}
+#s3 .tp ul{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:calc(var(--u)*.8)}
+#s3 .tp li{white-space:nowrap;font-size:calc(var(--u)*1.4)}
+#s3 .prompt{display:flex;flex-direction:column;gap:calc(var(--u)*.4);padding:calc(var(--u)*1) calc(var(--u)*1.3);box-shadow:calc(var(--u)*.5) calc(var(--u)*.5) 0 var(--pink);cursor:text}
+#s3 .prompt .lbl{font-weight:800;font-size:calc(var(--u)*1.2);letter-spacing:.04em;color:#5a6390!important}
+#s3 .prompt textarea{flex:1;min-height:calc(var(--u)*6.5);width:100%;resize:none;border:0;outline:0;background:transparent!important;color:var(--navy)!important;font:600 calc(var(--u)*1.7)/1.25 Rubik;overflow:hidden,system-ui,sans-serif;padding:0}
+#s3 .prompt textarea::placeholder{color:#8a91b4!important;font-weight:400}
+#s3 .prompt:focus-within{outline:calc(var(--u)*.3) solid var(--sun);outline-offset:calc(var(--u)*.2)}
+</style>
 <section class="slide step" id="s3" aria-label="Slide 3: Step 1, Think">
-<div class="top"><span class="badge k">Step 1</span><p class="q"><span>💬</span><span class="qt"></span></p></div>
 <div class="body">
 <div class="left">
+<span class="badge k">Step 1</span>
 <img class="photo" src="img/think.webp" alt="Two students thinking quietly and writing in their notebooks">
 </div>
 <div>
 <h2 class="d">Think</h2>
 <p class="sub">Silent. Jot your ideas.</p>
+<div class="tp">
 <ul><li>🤫 No talking</li><li>✏️ Jot ideas if you like</li><li>🧠 Get your own answer first</li></ul>
-<div class="card timer" data-presets="30,45,60" data-def="60" style="margin-top:calc(var(--u)*1.6)"></div>
+<label class="card prompt"><span class="lbl">💬 TODAY’S PROMPT</span><textarea class="pIn" rows="3" placeholder="Click and type the prompt students will discuss…"></textarea></label>
+</div>
+<div class="card timer" data-presets="30,45,60" data-def="60" style="margin-top:calc(var(--u)*1.8)"></div>
 </div>
 </div>
 </section>
@@ -330,8 +348,10 @@ setInterval(()=>{for(const t of timers){if(!t.run)continue;t.left=(t.end-Date.no
 /* question */
 const dlg=document.getElementById('dlg'),qIn=document.getElementById('qIn');
 let Q='';try{Q=localStorage.getItem('bb73q')||''}catch(e){}
-function paintQ(){document.querySelectorAll('.qt').forEach(s=>s.textContent=Q);document.querySelectorAll('.q').forEach(p=>p.classList.toggle('empty',!Q.trim()))}
+function paintQ(){document.querySelectorAll('.qt').forEach(s=>s.textContent=Q);document.querySelectorAll('.pIn').forEach(t=>{if(document.activeElement!==t)t.value=Q});document.querySelectorAll('.q').forEach(p=>p.classList.toggle('empty',!Q.trim()))}
 paintQ();
+const fitP=t=>{if(!t.offsetParent)return;let f=1.7;t.style.fontSize='';while(t.scrollHeight>t.clientHeight+1&&f>1.05){f-=.1;t.style.fontSize='calc(var(--u)*'+f.toFixed(2)+')'}};
+document.querySelectorAll('.pIn').forEach(t=>{t.addEventListener('input',()=>{Q=t.value;try{localStorage.setItem('bb73q',Q.trim())}catch(e){}paintQ();fitP(t)});new ResizeObserver(()=>fitP(t)).observe(t)});
 const openQ=()=>{qIn.value=Q;dlg.classList.add('on');setTimeout(()=>qIn.focus(),30)};
 const closeQ=()=>dlg.classList.remove('on');
 document.getElementById('qBtn').onclick=openQ;
