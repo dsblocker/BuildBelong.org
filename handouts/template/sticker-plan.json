@@ -1,0 +1,1264 @@
+{
+ "note": "Shared graffiti sticker library for BuildBelong worksheets. Each worksheet uses 3-4 stickers, one per section that benefits most. Files: handouts/template/img/stickers/<id>.png. Prompt: see WORKSHEET-STYLE.md; 'objects' replaces [OBJECTS FOR THIS STRUCTURE].",
+ "library": {
+  "pencil": "a chunky pencil writing a squiggle line with sparkles",
+  "speech": "a cluster of three chunky overlapping speech bubbles",
+  "stopwatch": "a classic stopwatch with motion lines",
+  "lightbulb": "a glowing lightbulb with rays",
+  "magnifier": "a magnifying glass with a sparkle in the lens",
+  "question": "a big bold 3D question mark",
+  "star": "a bold five-point star badge with a ribbon",
+  "trophy": "a trophy cup with sparkles",
+  "target": "a bullseye target with an arrow hitting the center",
+  "puzzle": "two interlocking puzzle pieces, one slightly lifted",
+  "loop": "two curved arrows forming a circle, a revise-and-repeat loop",
+  "chart": "a bar chart rising with an upward arrow",
+  "padlock": "a closed padlock with a key beside it",
+  "warning": "a warning triangle sign with an exclamation point",
+  "clipboard": "a clipboard with a checklist and check marks",
+  "headphones": "a pair of over-ear headphones with sound waves",
+  "mic": "a retro handheld microphone with sound waves",
+  "camera": "a retro instant camera with a flash burst",
+  "marker": "a fat whiteboard marker with the cap off drawing a line",
+  "flag": "a checkered finish flag waving",
+  "rocket": "a rocket blasting off with a smoke trail",
+  "book": "an open hardcover book with fanned pages and a bookmark ribbon",
+  "quote": "a speech balloon with bold opening and closing quotation marks",
+  "megaphone": "a handheld megaphone with bold sound waves",
+  "thumbs": "a thumbs-up hand with a starburst behind it",
+  "scale": "a balance scale with two pans, one tipped lower",
+  "sticky": "a stack of sticky notes with a pushpin",
+  "scissors": "open scissors cutting along a dashed line",
+  "mappin": "a map pin dropping onto a dashed route line",
+  "sneakers": "high-top sneakers mid-stride with motion lines",
+  "crystal": "a crystal ball on a stand with swirls inside",
+  "envelope": "an envelope with a letter sticking out",
+  "brain": "a stylized brain with lightning bolts",
+  "key": "a large old-school key",
+  "chess": "a single chess knight piece",
+  "dice": "two rolling dice",
+  "microscope": "a microscope with a sparkle",
+  "flask": "a science flask bubbling",
+  "boxing": "a pair of boxing gloves hanging by laces",
+  "hexagon": "three hexagon tiles fitted like a honeycomb",
+  "ladder": "a ladder leaning up with rungs and stars at the top",
+  "compass": "a compass with four bold arrow points, no letters",
+  "rope": "a thick knotted tug-of-war rope pulled tight",
+  "sailboat": "a sailboat on waves with a small island and anchor",
+  "rose": "a rose stem showing a full rose, a bud and a thorn",
+  "diamond": "a cut diamond gem with sparkles",
+  "coffee": "coffee cup with speech bubbles",
+  "stone": "a round talking stone beside a stopwatch with two empty speech bubbles",
+  "sandwich": "a stacked deli sandwich with a toothpick",
+  "chefhat": "a chef hat with a crossed spoon and whisk",
+  "nacho": "a single tortilla chip dripping cheese",
+  "web": "a spider web without the spider",
+  "pinwheel": "a spinning pinwheel toy with motion lines",
+  "shapes": "a circle, rectangle, triangle, spiral and star shapes grouped together",
+  "clapper": "a film clapperboard snapping shut",
+  "folder": "a case file folder stamped with a question mark",
+  "hourglass": "an hourglass with sand falling",
+  "eye": "a bold stylized eye icon with lashes, sticker-icon style",
+  "seed": "a sprouting seedling in soil",
+  "wrench": "a wrench and screwdriver crossed",
+  "calendar": "a tear-off calendar page",
+  "bolt": "a lightning bolt",
+  "talkback": "two chunky speech bubbles facing each other with curved back-and-forth arrows",
+  "thought": "a puffy cloud thought bubble with three trailing circles",
+  "typing": "a rounded chat bubble with three big dots, someone is typing",
+  "handraise": "a single raised open hand, palm forward, asking to speak",
+  "highfive": "two arms high-fiving on a diagonal with an impact burst; dark-skinned hand solid black, light-skinned hand outlined white with hoodie sleeve",
+  "medal": "a round award medal with a star on a striped ribbon",
+  "popper": "a party popper cone bursting with confetti and streamers",
+  "crown": "a bold spiky crown with sparkles",
+  "steering": "a car steering wheel with motion lines",
+  "cards": "four fanned playing cards showing a heart, diamond, star and circle",
+  "spotlight": "a stage spotlight on a stand lighting a round spot",
+  "binoculars": "binoculars with sparkles in the lenses",
+  "chain": "three heavy chain links locked together",
+  "plane": "a paper airplane with a looping dashed trail",
+  "heart": "a bold glossy heart with sparks",
+  "handshake": "a handshake; dark-skinned hand solid black, light-skinned hand outlined white with hoodie cuff"
+ },
+ "worksheets": {
+  "1": [
+   [
+    "marker",
+    "One marker card"
+   ],
+   [
+    "eye",
+    "Look around card"
+   ],
+   [
+    "question",
+    "Stuck? card"
+   ],
+   [
+    "flag",
+    "Finished? card"
+   ]
+  ],
+  "2": [
+   [
+    "pencil",
+    "First draft"
+   ],
+   [
+    "loop",
+    "After partner 1-3 row"
+   ],
+   [
+    "trophy",
+    "Final draft"
+   ]
+  ],
+  "3": [
+   [
+    "question",
+    "Problem card: how to play"
+   ],
+   [
+    "chart",
+    "Data card: how to play"
+   ],
+   [
+    "padlock",
+    "Instructions strip (keep cards hidden)"
+   ]
+  ],
+  "4": [
+   [
+    "magnifier",
+    "What we notice"
+   ],
+   [
+    "question",
+    "Questions someone could ask"
+   ],
+   [
+    "star",
+    "The question our group starred"
+   ],
+   [
+    "lightbulb",
+    "The real question was"
+   ]
+  ],
+  "5": [
+   [
+    "magnifier",
+    "Clarify"
+   ],
+   [
+    "warning",
+    "Critique"
+   ],
+   [
+    "pencil",
+    "Correct"
+   ]
+  ],
+  "6": [
+   [
+    "puzzle",
+    "A B C D grid"
+   ],
+   [
+    "question",
+    "...doesn't belong because"
+   ],
+   [
+    "lightbulb",
+    "Reasons list"
+   ]
+  ],
+  "7": [
+   [
+    "magnifier",
+    "I notice"
+   ],
+   [
+    "question",
+    "I wonder"
+   ],
+   [
+    "target",
+    "The wonder our class will work on"
+   ]
+  ],
+  "8": [
+   [
+    "headphones",
+    "Today I am listening for"
+   ],
+   [
+    "clipboard",
+    "Team boxes"
+   ],
+   [
+    "stopwatch",
+    "Halfway check strip"
+   ]
+  ],
+  "9": [
+   [
+    "sandwich",
+    "Header area / comparison"
+   ],
+   [
+    "pencil",
+    "My notes"
+   ],
+   [
+    "speech",
+    "Only in mine / both / partner"
+   ],
+   [
+    "stopwatch",
+    "Instructions timing strip"
+   ]
+  ],
+  "10": [
+   [
+    "chefhat",
+    "My sub-topic / secret ingredient"
+   ],
+   [
+    "camera",
+    "Image I will use"
+   ],
+   [
+    "stopwatch",
+    "Instructions (ten minutes)"
+   ],
+   [
+    "mic",
+    "My 30-second script"
+   ]
+  ],
+  "11": [
+   [
+    "pencil",
+    "Sketch"
+   ],
+   [
+    "speech",
+    "Tell"
+   ],
+   [
+    "lightbulb",
+    "Instructions"
+   ]
+  ],
+  "12": [
+   [
+    "chart",
+    "Number table"
+   ],
+   [
+    "magnifier",
+    "The claim"
+   ],
+   [
+    "pencil",
+    "Infographic sketch"
+   ]
+  ],
+  "13": [
+   [
+    "quote",
+    "Prompt / quote table"
+   ],
+   [
+    "book",
+    "My book"
+   ],
+   [
+    "trophy",
+    "Table winner column"
+   ]
+  ],
+  "14": [
+   [
+    "nacho",
+    "Nacho round"
+   ],
+   [
+    "pencil",
+    "Emoji / sentence table"
+   ],
+   [
+    "speech",
+    "What my partner changed"
+   ]
+  ],
+  "15": [
+   [
+    "web",
+    "Seat map"
+   ],
+   [
+    "clipboard",
+    "We earn our grade together if"
+   ],
+   [
+    "target",
+    "Our goal for next time"
+   ]
+  ],
+  "16": [
+   [
+    "lightbulb",
+    "Epiphanies"
+   ],
+   [
+    "question",
+    "Questions"
+   ],
+   [
+    "speech",
+    "Thoughts"
+   ],
+   [
+    "star",
+    "Our group's top two"
+   ]
+  ],
+  "17": [
+   [
+    "pinwheel",
+    "Our viewpoint or role"
+   ],
+   [
+    "scale",
+    "Main claims with evidence"
+   ],
+   [
+    "boxing",
+    "Challenges we expect"
+   ],
+   [
+    "question",
+    "Questions we will ask"
+   ]
+  ],
+  "18": [
+   [
+    "mappin",
+    "Travel log table"
+   ],
+   [
+    "sneakers",
+    "Instructions (travel)"
+   ],
+   [
+    "lightbulb",
+    "The idea that changed most"
+   ]
+  ],
+  "19": [
+   [
+    "hexagon",
+    "Header strip"
+   ],
+   [
+    "scissors",
+    "Cut instructions"
+   ],
+   [
+    "pencil",
+    "Instructions"
+   ]
+  ],
+  "20": [
+   [
+    "hexagon",
+    "Header area"
+   ],
+   [
+    "puzzle",
+    "They connect because"
+   ],
+   [
+    "pencil",
+    "Arrow table"
+   ]
+  ],
+  "21": [
+   [
+    "boxing",
+    "Discussant / round"
+   ],
+   [
+    "trophy",
+    "Total"
+   ],
+   [
+    "clipboard",
+    "Move / points table"
+   ],
+   [
+    "megaphone",
+    "Coach's feedback"
+   ]
+  ],
+  "23": [
+   [
+    "target",
+    "Our goal"
+   ],
+   [
+    "clipboard",
+    "Max specs"
+   ],
+   [
+    "warning",
+    "The test"
+   ],
+   [
+    "star",
+    "Min specs"
+   ]
+  ],
+  "24": [
+   [
+    "wrench",
+    "My 15 percent"
+   ],
+   [
+    "puzzle",
+    "The challenge"
+   ],
+   [
+    "speech",
+    "What my partners asked"
+   ],
+   [
+    "rocket",
+    "My first step"
+   ]
+  ],
+  "25": [
+   [
+    "ladder",
+    "Why ladder 1-9"
+   ],
+   [
+    "question",
+    "Why is that important"
+   ],
+   [
+    "target",
+    "Purpose statement"
+   ]
+  ],
+  "26": [
+   [
+    "mic",
+    "Prompt"
+   ],
+   [
+    "speech",
+    "My partner's story"
+   ],
+   [
+    "key",
+    "What made it possible"
+   ],
+   [
+    "quote",
+    "A line worth quoting"
+   ]
+  ],
+  "27": [
+   [
+    "mic",
+    "What it was like to tell"
+   ],
+   [
+    "headphones",
+    "What it was like to listen"
+   ],
+   [
+    "puzzle",
+    "Patterns our four noticed"
+   ],
+   [
+    "eye",
+    "What this asks of me"
+   ]
+  ],
+  "28": [
+   [
+    "envelope",
+    "Request table"
+   ],
+   [
+    "thumbs",
+    "The only four answers"
+   ],
+   [
+    "clipboard",
+    "Our group or role"
+   ]
+  ],
+  "29": [
+   [
+    "shapes",
+    "Five symbols"
+   ],
+   [
+    "pencil",
+    "My drawing"
+   ],
+   [
+    "eye",
+    "What my team saw"
+   ]
+  ],
+  "30": [
+   [
+    "question",
+    "Frame"
+   ],
+   [
+    "bolt",
+    "Most uncomfortable question"
+   ],
+   [
+    "scale",
+    "Why both halves are true"
+   ],
+   [
+    "pencil",
+    "My draft"
+   ]
+  ],
+  "31": [
+   [
+    "crystal",
+    "Futures grid"
+   ],
+   [
+    "chess",
+    "Three strategies"
+   ],
+   [
+    "compass",
+    "Axis labels"
+   ]
+  ],
+  "32": [
+   [
+    "clapper",
+    "The scenario"
+   ],
+   [
+    "thumbs",
+    "What worked / didn't"
+   ],
+   [
+    "star",
+    "Moves worth adopting"
+   ],
+   [
+    "loop",
+    "Our improved version"
+   ]
+  ],
+  "33": [
+   [
+    "target",
+    "1. Purpose"
+   ],
+   [
+    "clipboard",
+    "2. Principles"
+   ],
+   [
+    "puzzle",
+    "4. Structure"
+   ],
+   [
+    "rocket",
+    "5. Practices"
+   ]
+  ],
+  "34": [
+   [
+    "compass",
+    "Compass layout"
+   ],
+   [
+    "question",
+    "N need to know"
+   ],
+   [
+    "warning",
+    "W worrisome"
+   ],
+   [
+    "rocket",
+    "E excites"
+   ]
+  ],
+  "35": [
+   [
+    "rope",
+    "Rope line"
+   ],
+   [
+    "scale",
+    "Reasons for each side"
+   ],
+   [
+    "question",
+    "What if questions"
+   ],
+   [
+    "loop",
+    "The reason we moved most"
+   ]
+  ],
+  "36": [
+   [
+    "eye",
+    "I am thinking of"
+   ],
+   [
+    "speech",
+    "I think"
+   ],
+   [
+    "question",
+    "A question I have"
+   ],
+   [
+    "magnifier",
+    "The viewpoint usually left out"
+   ]
+  ],
+  "37": [
+   [
+    "stopwatch",
+    "Step / time table"
+   ],
+   [
+    "mic",
+    "What I plan to say"
+   ],
+   [
+    "headphones",
+    "What I heard"
+   ],
+   [
+    "hourglass",
+    "Silence rows"
+   ]
+  ],
+  "38": [
+   [
+    "puzzle",
+    "Connect"
+   ],
+   [
+    "rocket",
+    "Extend"
+   ],
+   [
+    "warning",
+    "Challenge"
+   ]
+  ],
+  "39": [
+   [
+    "flag",
+    "Claim"
+   ],
+   [
+    "book",
+    "Support"
+   ],
+   [
+    "question",
+    "Question"
+   ]
+  ],
+  "40": [
+   [
+    "eye",
+    "I see"
+   ],
+   [
+    "brain",
+    "I think"
+   ],
+   [
+    "question",
+    "I wonder"
+   ]
+  ],
+  "41": [
+   [
+    "key",
+    "Assumptions"
+   ],
+   [
+    "thumbs",
+    "Agree"
+   ],
+   [
+    "boxing",
+    "Argue"
+   ],
+   [
+    "rocket",
+    "Aspire"
+   ]
+  ],
+  "42": [
+   [
+    "quote",
+    "My sentence / phrase / word"
+   ],
+   [
+    "headphones",
+    "Words I heard from the group"
+   ],
+   [
+    "lightbulb",
+    "What this text is really about"
+   ]
+  ],
+  "43": [
+   [
+    "stopwatch",
+    "Protocol table"
+   ],
+   [
+    "question",
+    "My focus question"
+   ],
+   [
+    "speech",
+    "Warm / cool feedback"
+   ],
+   [
+    "wrench",
+    "What I will use"
+   ]
+  ],
+  "44": [
+   [
+    "ladder",
+    "Ladder rungs"
+   ],
+   [
+    "rocket",
+    "4. Suggest"
+   ],
+   [
+    "star",
+    "2. Value"
+   ],
+   [
+    "question",
+    "1. Clarify"
+   ]
+  ],
+  "45": [
+   [
+    "star",
+    "Praise"
+   ],
+   [
+    "question",
+    "Question"
+   ],
+   [
+    "lightbulb",
+    "Suggestion"
+   ]
+  ],
+  "46": [
+   [
+    "quote",
+    "Quote cards"
+   ],
+   [
+    "scissors",
+    "Instructions"
+   ],
+   [
+    "book",
+    "Header strip"
+   ]
+  ],
+  "47": [
+   [
+    "mic",
+    "My persona"
+   ],
+   [
+    "brain",
+    "Believes / wants / fears"
+   ],
+   [
+    "coffee",
+    "After the caf\u00e9"
+   ],
+   [
+    "lightbulb",
+    "What surprised me"
+   ]
+  ],
+  "48": [
+   [
+    "boxing",
+    "The statement / my side"
+   ],
+   [
+    "stopwatch",
+    "Instructions (one minute)"
+   ],
+   [
+    "mic",
+    "My opening"
+   ],
+   [
+    "flag",
+    "My closing line"
+   ]
+  ],
+  "49": [
+   [
+    "headphones",
+    "What we heard while listening"
+   ],
+   [
+    "warning",
+    "Where we are stuck"
+   ],
+   [
+    "wrench",
+    "What we will take"
+   ]
+  ],
+  "50": [
+   [
+    "stopwatch",
+    "Instructions (eight minutes)"
+   ],
+   [
+    "lightbulb",
+    "Idea grid"
+   ],
+   [
+    "bolt",
+    "Idea grid corner"
+   ]
+  ],
+  "51": [
+   [
+    "coffee",
+    "Header strip"
+   ],
+   [
+    "sticky",
+    "To discuss"
+   ],
+   [
+    "thumbs",
+    "Rules strip"
+   ],
+   [
+    "flag",
+    "Done"
+   ]
+  ],
+  "52": [
+   [
+    "bolt",
+    "How might we"
+   ],
+   [
+    "target",
+    "Do it now quadrant"
+   ],
+   [
+    "calendar",
+    "Step / who / by when"
+   ]
+  ],
+  "53": [
+   [
+    "lightbulb",
+    "Our question"
+   ],
+   [
+    "loop",
+    "Pass right rounds"
+   ],
+   [
+    "pencil",
+    "Idea grid"
+   ]
+  ],
+  "54": [
+   [
+    "rose",
+    "Rose / bud / thorn row"
+   ],
+   [
+    "seed",
+    "Bud"
+   ],
+   [
+    "warning",
+    "Thorn"
+   ],
+   [
+    "rocket",
+    "Our one action"
+   ]
+  ],
+  "55": [
+   [
+    "star",
+    "I like"
+   ],
+   [
+    "lightbulb",
+    "I wish"
+   ],
+   [
+    "question",
+    "What if"
+   ]
+  ],
+  "56": [
+   [
+    "sailboat",
+    "Boat diagram"
+   ],
+   [
+    "flag",
+    "Island"
+   ],
+   [
+    "warning",
+    "Rocks"
+   ],
+   [
+    "wrench",
+    "The one anchor we will cut"
+   ]
+  ],
+  "57": [
+   [
+    "pencil",
+    "Driver"
+   ],
+   [
+    "compass",
+    "Navigator"
+   ],
+   [
+    "lightbulb",
+    "Advisor"
+   ],
+   [
+    "loop",
+    "Rotate instructions"
+   ]
+  ],
+  "58": [
+   [
+    "clipboard",
+    "Answer table"
+   ],
+   [
+    "trophy",
+    "Score strip"
+   ],
+   [
+    "puzzle",
+    "What the team got that I missed"
+   ]
+  ],
+  "59": [
+   [
+    "scale",
+    "The answer we believe"
+   ],
+   [
+    "book",
+    "Evidence from the reading"
+   ],
+   [
+    "pencil",
+    "How we would rewrite it"
+   ]
+  ],
+  "60": [
+   [
+    "dice",
+    "Header strip"
+   ],
+   [
+    "thumbs",
+    "Instructions (hold up)"
+   ],
+   [
+    "star",
+    "Choice cards"
+   ]
+  ],
+  "61": [
+   [
+    "puzzle",
+    "Team members"
+   ],
+   [
+    "clipboard",
+    "Answer table"
+   ],
+   [
+    "mic",
+    "Explained by column"
+   ]
+  ],
+  "62": [
+   [
+    "folder",
+    "The question"
+   ],
+   [
+    "magnifier",
+    "Background causes / triggers"
+   ],
+   [
+    "key",
+    "Our causal chain"
+   ],
+   [
+    "pencil",
+    "Our answer"
+   ]
+  ],
+  "63": [
+   [
+    "diamond",
+    "Diamond layout"
+   ],
+   [
+    "trophy",
+    "Why our top card"
+   ],
+   [
+    "question",
+    "Why our bottom card"
+   ]
+  ],
+  "64": [
+   [
+    "question",
+    "Question notes"
+   ],
+   [
+    "sticky",
+    "Instructions"
+   ],
+   [
+    "scissors",
+    "Cut line"
+   ]
+  ],
+  "65": [
+   [
+    "microscope",
+    "Model comparison"
+   ],
+   [
+    "puzzle",
+    "Our team model"
+   ],
+   [
+    "question",
+    "What we still disagree about"
+   ]
+  ],
+  "66": [
+   [
+    "flask",
+    "Our evidence"
+   ],
+   [
+    "flag",
+    "Our claim"
+   ],
+   [
+    "magnifier",
+    "Traveler stems"
+   ],
+   [
+    "loop",
+    "What we will change"
+   ]
+  ],
+  "67": [
+   [
+    "padlock",
+    "Hint cards"
+   ],
+   [
+    "key",
+    "Hint cards second"
+   ],
+   [
+    "lightbulb",
+    "Reflect cards"
+   ],
+   [
+    "trophy",
+    "Reflect cards second"
+   ]
+  ],
+  "68": [
+   [
+    "book",
+    "Preview"
+   ],
+   [
+    "wrench",
+    "Clunks"
+   ],
+   [
+    "target",
+    "Gist"
+   ],
+   [
+    "question",
+    "Wrap up"
+   ]
+  ],
+  "69": [
+   [
+    "compass",
+    "Leader"
+   ],
+   [
+    "wrench",
+    "Clunk Expert"
+   ],
+   [
+    "target",
+    "Gist Expert"
+   ],
+   [
+    "megaphone",
+    "Announcer"
+   ]
+  ],
+  "70": [
+   [
+    "sneakers",
+    "The one rule"
+   ],
+   [
+    "mappin",
+    "Session grid"
+   ],
+   [
+    "sticky",
+    "Session notes"
+   ],
+   [
+    "calendar",
+    "Rounds"
+   ]
+  ]
+ },
+ "made": [
+  "binoculars",
+  "bolt",
+  "book",
+  "boxing",
+  "brain",
+  "calendar",
+  "camera",
+  "cards",
+  "chain",
+  "chart",
+  "chefhat",
+  "chess",
+  "clapper",
+  "clipboard",
+  "coffee",
+  "compass",
+  "crown",
+  "crystal",
+  "diamond",
+  "dice",
+  "envelope",
+  "eye",
+  "flag",
+  "flask",
+  "folder",
+  "handraise",
+  "handshake",
+  "headphones",
+  "heart",
+  "hexagon",
+  "highfive",
+  "hourglass",
+  "key",
+  "ladder",
+  "lightbulb",
+  "loop",
+  "magnifier",
+  "mappin",
+  "marker",
+  "medal",
+  "megaphone",
+  "mic",
+  "microscope",
+  "nacho",
+  "padlock",
+  "pencil",
+  "pinwheel",
+  "plane",
+  "popper",
+  "puzzle",
+  "question",
+  "quote",
+  "rocket",
+  "rope",
+  "rose",
+  "sailboat",
+  "sandwich",
+  "scale",
+  "scissors",
+  "seed",
+  "shapes",
+  "sneakers",
+  "speech",
+  "spotlight",
+  "star",
+  "steering",
+  "sticky",
+  "stone",
+  "stopwatch",
+  "talkback",
+  "target",
+  "thought",
+  "thumbs",
+  "trophy",
+  "typing",
+  "warning",
+  "web",
+  "wrench"
+ ],
+ "rules": "No text, letters or numbers on any sticker. Get full size via Canva media page 'Open in editor' (never create-design, which redraws the art), then export PNG 1000w and run sticker_cleanup.py. Skin tones in black and white: dark-skinned hands solid black with white detail lines, light-skinned hands white with black outlines."
+}
