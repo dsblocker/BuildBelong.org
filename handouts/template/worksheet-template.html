@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<title>Conversation Café Table Card</title>
+<link rel="stylesheet" href="https://use.typekit.net/tbd2qwc.css">
+<link href="https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700;900&family=Rubik:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+@page { size: 8.5in 11in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff !important; color: #000 !important; color-scheme: light only; }
+body { width: 8.5in; height: 11in; font-family: "Rubik", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 8.5in; height: 11in; padding: 0.42in 0.5in 0.36in; display: flex; flex-direction: column; gap: 16px; }
+
+/* HEADER */
+.hdr { position: relative; background: #000; color: #fff; border-radius: 20px; padding: 18px 26px 18px 22px; display: flex; align-items: center; gap: 20px; }
+.logo { background: #fff; border: 3px solid #000; border-radius: 14px; padding: 6px 10px; box-shadow: 0 0 0 3px #fff; transform: rotate(-4deg); flex: none; }
+.logo img { height: 40px; display: block; filter: grayscale(1) contrast(1.35); }
+.ttl { flex: 1; min-width: 0; line-height: .86; }
+.ttl h1 { font-family: "cafeteria", sans-serif; font-weight: 800; font-size: 64px; letter-spacing: .3px; color: #fff; white-space: nowrap; text-shadow: 4px 4px 0 #7a7a7a; }
+.ttl .sub { font-family: "cafeteria", sans-serif; font-weight: 800; font-size: 21px; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 8px; color: #fff; }
+.tag { position: absolute; right: -12px; top: -16px; z-index: 6; flex: none; background: #fff; color: #000; border: 3px solid #000; box-shadow: 0 0 0 3px #fff; border-radius: 12px; padding: 6px 12px; text-align: center; transform: rotate(7deg); }
+.tag b { display: block; font-family: "cafeteria", sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 2px; }
+.tag span { display: block; font-family: "Passion One", sans-serif; font-weight: 900; font-size: 40px; line-height: .9; }
+
+/* RULE STRIP */
+.who { display: grid; grid-template-columns: 2.2fr 1fr 1fr; gap: 18px; padding: 2px 4px 0; }
+.who label { display: flex; align-items: flex-end; gap: 8px; font-family: "cafeteria", sans-serif; font-weight: 800; font-size: 17px; text-transform: uppercase; letter-spacing: .5px; }
+.who label span { flex: 1; border-bottom: 2.5px solid #000; height: 22px; }
+.rule { border: 3px solid #000; border-radius: 999px; padding: 9px 20px 9px 12px; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.rule .ic { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font-family: "Passion One", sans-serif; font-weight: 900; font-size: 24px; }
+.rule strong { font-weight: 900; }
+
+/* CARDS */
+.row { display: grid; grid-template-columns: 1.08fr 1fr; gap: 18px; }
+.card { position: relative; border: 4px solid #000; border-radius: 20px; box-shadow: 7px 7px 0 #000; padding: 16px 18px 18px; background: #fff; }
+.card h2 { display: inline-block; font-family: "cafeteria", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; background: #000; color: #fff; padding: 5px 14px 4px; border-radius: 10px; transform: rotate(-2deg); margin: -2px 0 14px -4px; }
+.rounds { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+.rounds li { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start; }
+.num { width: 42px; height: 42px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font-family: "Passion One", sans-serif; font-weight: 900; font-size: 28px; line-height: 1; padding-top: 2px; }
+.num.open { background: #fff; color: #000; border: 3px solid #000; }
+.rounds h3 { font-family: "cafeteria", sans-serif; font-weight: 800; font-size: 18.5px; line-height: 1.1; text-transform: uppercase; letter-spacing: .3px; }
+.rounds p { font-size: 15px; line-height: 1.3; margin-top: 3px; }
+.pill { display: inline-block; font-family: "cafeteria", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; border: 2px solid #000; border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+
+.card { display: flex; flex-direction: column; }
+.card h2 { align-self: flex-start; }
+.agree { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 10px; }
+.agree div { border: 3px solid #000; border-radius: 14px; padding: 10px 10px 10px 8px; display: flex; align-items: center; gap: 8px; font-family: "cafeteria", sans-serif; font-weight: 800; font-size: 16.5px; line-height: 1.05; text-transform: uppercase; min-height: 62px; }
+.agree i { flex: none; width: 26px; height: 26px; border-radius: 7px; background: #000; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 16px; }
+
+.stk { position: absolute; pointer-events: none; z-index: 5; }
+.stk img { display: block; width: 100%; }
+.s1 { width: 62px; right: 14px; top: 10px; transform: rotate(8deg); }
+.s2 { width: 40px; right: 20px; top: 8px; transform: rotate(-7deg); }
+
+/* TAKEAWAY */
+.take { position: relative; flex: 1; border: 4px solid #000; border-radius: 20px; box-shadow: 7px 7px 0 #000; padding: 16px 22px 18px; display: flex; flex-direction: column; }
+.take h2 { align-self: flex-start; font-family: "cafeteria", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; background: #000; color: #fff; padding: 5px 14px 4px; border-radius: 10px; transform: rotate(-1.5deg); margin: -2px 0 6px -6px; }
+.take .hint { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.lines { flex: 1; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 37px, #8a8a8a 37px, #8a8a8a 38.5px); }
+
+.foot { display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; color: #222; border-top: 2.5px solid #000; padding-top: 7px; }
+.foot b { font-family: "cafeteria", sans-serif; font-weight: 800; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="who"><label>Name<span></span></label><label>Date<span></span></label><label>Class<span></span></label></div>
+
+  <header class="hdr">
+    <div class="logo"><img src="../../img/buildbelong-logo.webp" alt="BuildBelong"></div>
+    <div class="ttl">
+      <h1>Conversation Café</h1>
+      <div class="sub">Table Card · One Per Circle</div>
+    </div>
+  </header>
+
+  <div class="rule"><span class="ic">!</span><span>The person holding the <strong>talking object</strong> is the only one who speaks in rounds <strong>1, 2 and 4</strong>.</span></div>
+
+  <div class="row">
+    <section class="card">
+      <h2>The Four Rounds</h2>
+      <ol class="rounds">
+        <li><span class="num">1</span><div><h3>Pass The Object</h3><p>Each person speaks for up to one minute.</p></div></li>
+        <li><span class="num">2</span><div><h3>Pass Again</h3><p>Each shares what they think now, having heard the others.</p></div></li>
+        <li><span class="num open">3</span><div><h3>Open Conversation <span class="pill">Anyone</span></h3><p>Put the object in the middle.</p></div></li>
+        <li><span class="num">4</span><div><h3>Pass Once More</h3><p>Each names one takeaway.</p></div></li>
+      </ol>
+      <div class="stk s1"><img src="img/sticker-stone.png" alt=""></div>
+    </section>
+
+    <section class="card">
+      <h2>The Six Agreements</h2>
+      <div class="agree">
+        <div><i>✓</i>Listen</div>
+        <div><i>✓</i>Be Curious</div>
+        <div><i>✓</i>Suspend Judgment</div>
+        <div><i>✓</i>Speak For Yourself</div>
+        <div><i>✓</i>Be Brief</div>
+        <div><i>✓</i>Seek Understanding</div>
+      </div>
+      <div class="stk s2"><img src="img/sticker-cup.png" alt=""></div>
+    </section>
+  </div>
+
+  <section class="take">
+    <h2>Our Circle's Takeaway For The Class</h2>
+    <div class="lines"></div>
+  </section>
+
+  <footer class="foot"><span><b>BuildBelong</b> Culture Kit · Cooperative Learning</span><span>Goes with #53 Conversation Café · steps at buildbelong.org · Handout 22</span></footer>
+</div>
+</body>
+</html>

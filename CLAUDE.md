@@ -50,3 +50,14 @@ Dan wants every structure's slide deck built from `structures/decks/073/index.ht
 - **Number caller + Show me flash (from #120):** `.caller` card with a giant number, fair rotation (shuffled bag, no repeats until all numbers are called, never the same number twice in a row), tally and reset; Space calls a number on that slide. A timer with `data-flash="1"` ends in a full-screen "SHOW ME!" overlay (`showMe()`), also on a "🪧 Show me now!" button. Reuse it for any structure that calls a student number or uses a simultaneous reveal.
 - **Round Runner (from #125):** `.timer.runner` is a phase sequencer for repeating rounds (Pair up 10s → A quizzes B → B quizzes A → Trade 5s). It auto-advances with a ding, swaps the slide title, instruction and step photo per phase, lights the matching chip in `#rnStrip`, counts "Round X of N", has ⏭ Skip, and ends with "Game over!" + bell. The shared timer popup gains a Rounds stepper (`#tRndRow`) for it; presets set quiz time per partner. Adapt the `PH` array for any structure built on repeating timed rounds (e.g. Inside-Outside Circle, Mix-Pair-Share). Structures with no shared prompt use the prompt card as "📚 TODAY’S TOPIC" and the footer button reads "📚 Topic".
 - **Pieces (from #233 Jigsaw):** the teacher names 4 or 5 color-coded pieces on one slide (`#pzGrid`, saved in `localStorage` `bb233p`); `paintPieces()` feeds them into table signs (`.signs`), tap-to-check tiles (`#checks`) and a turn tracker with `data-pieces="1"` (seats colored per piece, status says "<piece> expert is teaching", 4/5 seats follow the piece count). Reuse it for any structure split into named segments, roles or stations.
+
+## Worksheet / handout style (Dan, 2026-12-14)
+Every new or redesigned student worksheet follows `handouts/template/WORKSHEET-STYLE.md`. Build it from `handouts/template/worksheet-template.html` (model: Handout 22 Conversation Café, `example-handout-22.jpg`). Summary of the rules:
+- Built as HTML and rendered to PDF with Chrome or Playwright from localhost. Never patch imported PDFs in Canva.
+- Pure black and white for laser printers.
+- Name / Date / Class row above a black header band.
+- Title in Cafeteria 800, Title Case, with a gray hard shadow.
+- Cafeteria labels, Rubik body (15px or larger), Passion One only for step numerals. No script fonts in content.
+- 4px black cards with 7px hard shadows. Ruled gray lines in every writing area.
+- Small street-art sticker accents, objects only, inside the card corners.
+- Handout number in the footer only.
