@@ -64,6 +64,8 @@ h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#d9ccff,
 a{color:var(--blue)}
 @media print{html,body{background:#fff}.page{margin:0;border-radius:0;box-shadow:none;page-break-after:always}@page{size:letter;margin:0}}
 @media screen and (max-width:840px){.page{margin:10px 0}}
+
+h1,h2,h3{text-transform:capitalize}
 </style></head><body><div class="tool" id="tool"><a href="./">← All</a><span class="sp"></span><a id="prev">‹ Prev</a><a id="next">Next ›</a><button onclick="print()">🖨️ Print</button></div><div id="out"></div>
 <script>
 const md=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
@@ -80,11 +82,11 @@ function sheet(x,total){
   return `<section class="page p1" data-n="${x.n}"><div class="hd"><div class="num">${x.n}</div><div><div class="kick">${x.sec[1]}</div><h1>${x.name}</h1>${x.from?`<div class="from">From ${md(x.from)}${x.src?' · '+md(x.src):''}</div>`:''}</div></div>
   <div class="chips"><span class="chip"><i>⏱️</i>${x.time}</span><span class="chip"><i>👥</i>${x.group}</span><span class="chip"><i>🛠️</i><small>Prep</small>${x.prep}</span><span class="chip"><i>🔊</i><small>Noise</small>${x.noise}</span><span class="chip"><i>🏃</i>${x.move}</span></div>
   <div class="band"><div class="why"><span class="lb">Why it works</span><p>${md(x.why)}</p></div><div class="fit"><div class="y"><span class="lb">Best for</span>${md(x.best)}</div><div class="n"><span class="lb">Skip when</span>${md(x.skip)}</div></div></div>
-  <h2>The steps</h2><div class="steps" style="--w:${w}">${x.steps.map(step).join('')}</div>${foot(1)}</section>
+  <h2>The Steps</h2><div class="steps" style="--w:${w}">${x.steps.map(step).join('')}</div>${foot(1)}</section>
   <section class="page p2" data-n="${x.n}"><div class="h2s"><h1>${x.name}</h1><span class="kick">Run it like a pro</span></div>
-  <div class="cols"><div class="card w"><h3><i>🧰</i>Before class</h3><p>${md(x.before)}</p></div><div class="card"><h3><i>🎤</i>Say it to students</h3><ol class="script">${x.explain.map(e=>`<li>“${md(e)}”</li>`).join('')}</ol></div></div>
-  <div class="cols"><div class="card"><h3><i>🎯</i>Teacher moves</h3><ul>${moves.map(e=>`<li>${md(e)}</li>`).join('')}</ul></div><div class="card"><h3><i>🩹</i>Fix it fast</h3><div class="fix">${x.trouble.map(t=>{const[a,b]=t.split(/\s*→\s*/);return`<div><b>${md(a).replace(/<\/?strong>/g,'')}</b><u>→</u><span>${md(b||'')}</span></div>`}).join('')}</div></div></div>
-  <div class="three"><div class="card w"><h3><i>🪜</i>Differentiate</h3><p>${md(x.diff)}</p></div><div class="card w"><h3><i>💻</i>Go digital</h3><p>${md(x.digital)}</p></div><div class="card w"><h3><i>🔀</i>Remix it</h3><ul>${x.remix.map(e=>`<li>${md(e)}</li>`).join('')}</ul></div></div>
+  <div class="cols"><div class="card w"><h3><i>🧰</i>Before Class</h3><p>${md(x.before)}</p></div><div class="card"><h3><i>🎤</i>Say It To Students</h3><ol class="script">${x.explain.map(e=>`<li>“${md(e)}”</li>`).join('')}</ol></div></div>
+  <div class="cols"><div class="card"><h3><i>🎯</i>Teacher Moves</h3><ul>${moves.map(e=>`<li>${md(e)}</li>`).join('')}</ul></div><div class="card"><h3><i>🩹</i>Fix It Fast</h3><div class="fix">${x.trouble.map(t=>{const[a,b]=t.split(/\s*→\s*/);return`<div><b>${md(a).replace(/<\/?strong>/g,'')}</b><u>→</u><span>${md(b||'')}</span></div>`}).join('')}</div></div></div>
+  <div class="three"><div class="card w"><h3><i>🪜</i>Differentiate</h3><p>${md(x.diff)}</p></div><div class="card w"><h3><i>💻</i>Go Digital</h3><p>${md(x.digital)}</p></div><div class="card w"><h3><i>🔀</i>Remix It</h3><ul>${x.remix.map(e=>`<li>${md(e)}</li>`).join('')}</ul></div></div>
   ${x.handouts&&x.handouts.length?`<div class="ho">🖨️ Printable handout${x.handouts.length>1?'s':''}: ${x.handouts.map(h=>`<a href="../handouts/handout-${String(h).padStart(2,'0')}.pdf">Handout ${h}</a>`).join(' · ')}</div>`:''}${foot(2)}</section>`}
 function fit(){const lim=1056-44;
   document.querySelectorAll('.p1').forEach(p=>{const g=p.querySelector('.steps');g.querySelectorAll('.step').forEach(s=>s.style.width=getComputedStyle(g).getPropertyValue('--w'));

@@ -247,6 +247,8 @@ a.tag:hover{border-color:#fff}
 .peek .mt span{padding:3px 9px;border-radius:999px;background:var(--navy);color:var(--sun) !important;font:800 12.5px Rubik}
 .peek .go{display:none;margin-top:4px}.peek.pin .go{display:inline-flex}
 
+/* every heading and title: each word capitalized (Dan, 2026-12-14) */
+h1,h2,h3,h4,.h3,.sub a,.cta b,.slide b,figcaption b,.ho b,.how b,.peek h4{text-transform:capitalize}
 /* printables + decks */
 .mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
 .mats figure{margin:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
@@ -310,11 +312,11 @@ footer{margin-top:30px;padding:26px 18px;text-align:center;border-top:1px solid 
 </nav>
 <nav class="sub" id="sub" aria-label="Cooperative Learning">
   <a href="#home" data-nav="home">Overview</a>
-  <a href="#library" data-nav="library">All structures</a>
+  <a href="#library" data-nav="library">All Structures</a>
   <a href="#collections" data-nav="collections">Collections</a>
-  <a href="#skills" data-nav="skills">Skill finder</a>
+  <a href="#skills" data-nav="skills">Skill Finder</a>
   <a href="#printables" data-nav="printables">Printables</a>
-  <a href="#slide-decks" data-nav="slide-decks">Slide decks</a>
+  <a href="#slide-decks" data-nav="slide-decks">Slide Decks</a>
 </nav>
 <main id="app"><div class="wrap"><p style="padding:60px 0;text-align:center;color:#d9dcf0">Loading 251 structures…</p></div></main>
 <footer><b>BuildBelong Culture Kit</b> · Cooperative Learning · 251 structures for grades 6–12</footer>
@@ -339,19 +341,19 @@ const heroPicks = () => { const have = C.filter(c => PH.has(c.n)).map(c => c.n);
 function home(){
   return `<div class="wrap"><header class="hd"><div class="hero"><div>
     <p class="eyebrow">Cooperative Learning</p>
-    <h1>Get every student <em>talking, thinking</em> and moving.</h1>
+    <h1>Get Every Student <em>Talking, Thinking</em> And Moving.</h1>
     <p class="lede">${C.length} cooperative learning structures for grades 6–12. Each one has step-by-step plans, word-for-word scripts to read to students, and fixes for when it goes sideways.</p>
     <form class="search" id="hsearch"><input id="hq" type="search" placeholder="Search structures, like jigsaw or review" aria-label="Search structures"><button class="btn" type="submit">Search</button></form>
     <div class="stats"><div><b>${C.length}</b>structures</div><div><b>9</b>collections</div><div><b>9</b>skills mapped</div><div><b>${S.handouts.length}</b>printables</div></div>
   </div><div class="mosaic">${heroPicks().map((n, i) => `<a style="--i:${i};--k:${KC[cat(BY[n])]}" href="#s-${n}" aria-label="${esc(BY[n].short)}">${ph(n)}</a>`).join('')}</div></div></header>
-  <section class="band"><div class="head"><div><p class="eyebrow">New to cooperative learning?</p><h2>Start with these six</h2></div><a class="more" href="#library">See all ${C.length} →</a></div><div class="grid">${S.starters.map(n => card(BY[n])).join('')}</div></section>
-  <section class="band"><div class="panel"><div class="head"><div><p class="eyebrow">Find by goal</p><h2>What do you want students to build?</h2></div><a class="more" href="#skills">Open the skill finder →</a></div>
+  <section class="band"><div class="head"><div><p class="eyebrow">New to cooperative learning?</p><h2>Start With These Six</h2></div><a class="more" href="#library">See all ${C.length} →</a></div><div class="grid">${S.starters.map(n => card(BY[n])).join('')}</div></section>
+  <section class="band"><div class="panel"><div class="head"><div><p class="eyebrow">Find by goal</p><h2>What Do You Want Students To Build?</h2></div><a class="more" href="#skills">Open the skill finder →</a></div>
     <p style="margin-bottom:10px;font-weight:800">Interpersonal</p><div class="chips">${COLS.slice(0, 4).map(([k, n]) => `<a class="chip" href="#skill-${k}"><i></i>${n}</a>`).join('')}</div>
     <p style="margin:22px 0 10px;font-weight:800">Academic</p><div class="chips">${COLS.slice(4).map(([k, n]) => `<a class="chip ac" href="#skill-${k}"><i></i>${n}</a>`).join('')}</div></div></section>
-  <section class="band"><div class="head"><div><p class="eyebrow">Browse by type</p><h2>Nine collections</h2></div></div><div class="cols">${Object.keys(S.cats).map(colCard).join('')}</div></section>
+  <section class="band"><div class="head"><div><p class="eyebrow">Browse by type</p><h2>Nine Collections</h2></div></div><div class="cols">${Object.keys(S.cats).map(colCard).join('')}</div></section>
   <section class="band"><div class="duo">
     <div class="cta"><b>Printables</b><p>Team mats that give every student a seat number and a partner, plus ${S.handouts.length} handouts, card sets and teacher tools.</p><a class="btn" href="#printables">Get the printables</a></div>
-    <div class="cta"><b>Classroom slide decks</b><p>A ready-to-project deck for every structure is on the way. Each structure already has its page reserved.</p><a class="btn line" href="#slide-decks">See the deck library</a></div>
+    <div class="cta"><b>Classroom Slide Decks</b><p>A ready-to-project deck for every structure is on the way. Each structure already has its page reserved.</p><a class="btn line" href="#slide-decks">See the deck library</a></div>
   </div></section></div>`;
 }
 function opts(list, cur){ return list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`).join(''); }
@@ -372,7 +374,7 @@ function results(){
     (r.length ? `<div class="grid">${r.map(card).join('')}</div>` : `<div class="empty">No structures match those filters. Try removing one, or clear them all.</div>`);
 }
 function library(){
-  return `<div class="wrap"><header class="hd"><p class="eyebrow">The full library</p><h1>All structures</h1></header>
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">The full library</p><h1>All Structures</h1></header>
   <div class="filters">
     <label class="wide">Search<input class="field" id="f-q" type="search" value="${esc(F.q)}" placeholder="Name, number, topic or use, like vocabulary or debate"></label>
     <label>Collection<select id="f-sec">${opts([['', 'Any collection']].concat(Object.keys(S.cats).map(k => [k, k + ' · ' + S.cats[k]])), F.sec)}</select></label>
@@ -385,7 +387,7 @@ function library(){
   </div><div id="results">${results()}</div></div>`;
 }
 function collections(){
-  return `<div class="wrap"><header class="hd"><p class="eyebrow">Browse by type</p><h1>Nine collections</h1></header><div class="cols">${Object.keys(S.cats).map(colCard).join('')}</div></div>`;
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">Browse by type</p><h1>Nine Collections</h1></header><div class="cols">${Object.keys(S.cats).map(colCard).join('')}</div></div>`;
 }
 function collection(k){
   if (!S.cats[k]) return home();
@@ -405,18 +407,18 @@ function structure(n){
   <div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#collection-${k}">${esc(S.cats[k])}</a>›<span>#${c.n}</span></div>
   <h1 class="s-title">${esc(c.short)}</h1>${c.short !== c.name ? `<p class="s-sub">${esc(c.name)}</p>` : ''}</header>
   <div class="s-grid"><div class="s-main">
-    <div class="block"><h2>Why it works</h2><p>${md(c.why)}</p><div class="fit"><div class="yes"><b>Best for</b>${md(c.best)}</div><div class="no"><b>Skip it for</b>${md(c.skip)}</div></div></div>
-    <div class="block"><h2>Before you start</h2><p>${md(c.before)}</p></div>
+    <div class="block"><h2>Why It Works</h2><p>${md(c.why)}</p><div class="fit"><div class="yes"><b>Best for</b>${md(c.best)}</div><div class="no"><b>Skip it for</b>${md(c.skip)}</div></div></div>
+    <div class="block"><h2>Before You Start</h2><p>${md(c.before)}</p></div>
     ${hs.length ? `<div class="block"><h2>Printables</h2><div class="prints">${hs.map(h => `<div class="ho"><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}"><div><b>Handout ${h.no} · ${esc(h.name)}</b><small>${esc(h.type)} · one letter page</small>${hoActs(h)}</div></div>`).join('')}</div></div>` : ''}
-    <div class="script"><div class="row"><h2>Explain it to students</h2><button class="btn sm line" type="button" id="copy">Copy script</button></div><small>Read these lines out loud, word for word.</small><ul id="script">${c.explain.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
-    <div class="block"><h2>Step by step</h2>${board ? `<ol class="board">${c.steps.map((x, j) => `<li><div class="pp"><span class="ph"><img loading="lazy" src="img/st/${p3(c.n)}-${j + 1}.webp" alt="Step ${j + 1}"></span></div><div class="tx">${stepBody(x)}</div></li>`).join('')}</ol>` : `<ol class="steps">${c.steps.map(x => `<li>${stepBody(x)}</li>`).join('')}</ol>`}</div>
+    <div class="script"><div class="row"><h2>Explain It To Students</h2><button class="btn sm line" type="button" id="copy">Copy script</button></div><small>Read these lines out loud, word for word.</small><ul id="script">${c.explain.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+    <div class="block"><h2>Step By Step</h2>${board ? `<ol class="board">${c.steps.map((x, j) => `<li><div class="pp"><span class="ph"><img loading="lazy" src="img/st/${p3(c.n)}-${j + 1}.webp" alt="Step ${j + 1}"></span></div><div class="tx">${stepBody(x)}</div></li>`).join('')}</ol>` : `<ol class="steps">${c.steps.map(x => `<li>${stepBody(x)}</li>`).join('')}</ol>`}</div>
     ${c.flow ? `<div class="note"><b class="lab">Movement &amp; flow</b>${md(c.flow)}</div>` : ''}
     <div class="note"><b class="lab">Teacher moves</b>${/^- /.test(c.moves) ? `<ul class="plain">${c.moves.split(/\n/).map(l => `<li>${md(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : md(c.moves)}</div>
-    ${c.trouble.length ? `<div class="block"><h2>If this happens, try this</h2><ul class="plain">${c.trouble.map(t => `<li>${md(t)}</li>`).join('')}</ul></div>` : ''}
+    ${c.trouble.length ? `<div class="block"><h2>If This Happens, Try This</h2><ul class="plain">${c.trouble.map(t => `<li>${md(t)}</li>`).join('')}</ul></div>` : ''}
     ${c.diff ? `<div class="block"><h2>Differentiate</h2><p>${md(c.diff)}</p></div>` : ''}
-    ${c.digital ? `<div class="block"><h2>Go digital</h2><p>${md(c.digital)}</p></div>` : ''}
-    ${c.remix.length ? `<div class="block"><h2>Remix it</h2><ul class="plain">${c.remix.map(t => `<li>${md(t)}</li>`).join('')}</ul></div>` : ''}
-    ${c.from ? `<div class="block"><h2>Where it comes from</h2><p>${md(c.from)}</p>${c.src ? `<p style="margin-top:8px">Learn more: ${md(c.src)}</p>` : ''}</div>` : ''}
+    ${c.digital ? `<div class="block"><h2>Go Digital</h2><p>${md(c.digital)}</p></div>` : ''}
+    ${c.remix.length ? `<div class="block"><h2>Remix It</h2><ul class="plain">${c.remix.map(t => `<li>${md(t)}</li>`).join('')}</ul></div>` : ''}
+    ${c.from ? `<div class="block"><h2>Where It Comes From</h2><p>${md(c.from)}</p>${c.src ? `<p style="margin-top:8px">Learn more: ${md(c.src)}</p>` : ''}</div>` : ''}
   </div><aside class="s-side">
     <div class="s-pic">${ph(c.n, true, 'Students doing ' + c.short)}</div>
     <div class="acts"><a class="btn sun" href="sheet.html?n=${c.n}" target="_blank" rel="noopener">Print the 2-page sheet</a><a class="btn line" href="#deck-${c.n}">Slide deck</a></div>
@@ -472,9 +474,9 @@ function skills(){
   const grp = (title, blurb, g, list) => `<div class="sk-group" style="--g:${g}"><div class="sk-gh"><h2>${title}</h2><p>${blurb}</p></div><div class="sk-cards">${list.map(([k, n]) => { const has = C.filter(c => c.uses.includes(k)); const faces = has.filter(c => PH.has(c.n)).filter((c, i, a) => i % Math.max(1, Math.floor(a.length / 3)) === 0).slice(0, 3);
     return `<button class="sk-card" type="button" data-skill="${k}" aria-pressed="${SK.sel.has(k)}"><span class="ck" aria-hidden="true">✓</span><span class="ic">${skIcon(k)}</span><h3>${n}</h3><p>${SKI[k][1]}</p><span class="ft"><span class="ct">${has.length} structures</span><span class="faces">${faces.map(c => `<span>${ph(c.n)}</span>`).join('')}</span></span></button>`; }).join('')}</div></div>`;
   const L = skList();
-  return `<div class="wrap"><header class="hd"><p class="eyebrow">Structure functions</p><h1>Skill <em>finder</em></h1>
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">Structure functions</p><h1>Skill <em>Finder</em></h1>
   <p class="lede">Every structure builds something. Tell the finder what you want students to get better at, and it shows the structures that do the job.</p>
-  <ol class="how"><li style="--i:0"><div><b>Pick a skill, or stack a few</b>The list keeps only structures that build all of them.</div></li><li style="--i:1"><div><b>Peek at the picture</b>Hover or tap any thumbnail for a quick look before you commit.</div></li><li style="--i:2"><div><b>Open the full plan</b>Select a name for the script, steps and fixes.</div></li></ol></header>
+  <ol class="how"><li style="--i:0"><div><b>Pick A Skill, Or Stack A Few</b>The list keeps only structures that build all of them.</div></li><li style="--i:1"><div><b>Peek At The Picture</b>Hover or tap any thumbnail for a quick look before you commit.</div></li><li style="--i:2"><div><b>Open The Full Plan</b>Select a name for the script, steps and fixes.</div></li></ol></header>
   <section class="band" style="padding-top:20px">
   ${grp('Interpersonal', 'How students treat, trust and talk to each other.', 'var(--pink)', COLS.slice(0, 4))}
   ${grp('Academic', 'What students learn and how they think about it.', 'var(--sky)', COLS.slice(4))}</section>
@@ -495,18 +497,18 @@ function printables(){
   const hs = S.handouts.filter(inCat), shown = hs.filter(h => HOT === 'All' || h.type === HOT), showMats = MATCATS.includes(HCAT);
   const nOf = k => k === 'all' ? S.handouts.length + 2 : S.handouts.filter(h => (h.c || []).includes(k)).length + (MATCATS.includes(k) ? 2 : 0);
   const label = (HCATS().find(([k]) => k === HCAT) || ['', ''])[1];
-  return `<div class="wrap"><header class="hd"><p class="eyebrow">Printables</p><h1>Team mats &amp; handouts</h1><p class="lede">Put one mat in the middle of each team of four. Many structures call students by seat number or partner, and the mat makes that instant.</p></header>
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">Printables</p><h1>Team Mats &amp; Handouts</h1><p class="lede">Put one mat in the middle of each team of four. Many structures call students by seat number or partner, and the mat makes that instant.</p></header>
   <div class="hocat"><label for="hocat">Category</label><select id="hocat">${HCATS().map(([k, l]) => `<option value="${k}"${k === HCAT ? ' selected' : ''}>${esc(l)} (${nOf(k)})</option>`).join('')}</select><small>${nOf(HCAT) ? `Showing ${nOf(HCAT)} printable${nOf(HCAT) === 1 ? '' : 's'}` : 'New printables on the way'}</small></div>
-  ${showMats ? `<div class="mats"><figure><img src="img/mat_color.jpg" alt="Full-color team mat with seats 1 to 4"><figcaption><b>Full color</b>Best laminated, one per team.</figcaption><a class="btn" href="print/team-mat-color.pdf" target="_blank" rel="noopener">Open print PDF (color)</a></figure>
-  <figure><img src="img/mat_gray.jpg" alt="Grayscale team mat with seats 1 to 4"><figcaption><b>Black and white</b>Same mat in grayscale, for any printer. Use cardstock, then laminate or use a sheet protector.</figcaption><a class="btn line" href="print/team-mat-black-and-white.pdf" target="_blank" rel="noopener">Open print PDF (black and white)</a></figure></div>
+  ${showMats ? `<div class="mats"><figure><img src="img/mat_color.jpg" alt="Full-color team mat with seats 1 to 4"><figcaption><b>Full Color</b>Best laminated, one per team.</figcaption><a class="btn" href="print/team-mat-color.pdf" target="_blank" rel="noopener">Open print PDF (color)</a></figure>
+  <figure><img src="img/mat_gray.jpg" alt="Grayscale team mat with seats 1 to 4"><figcaption><b>Black And White</b>Same mat in grayscale, for any printer. Use cardstock, then laminate or use a sheet protector.</figcaption><a class="btn line" href="print/team-mat-black-and-white.pdf" target="_blank" rel="noopener">Open print PDF (black and white)</a></figure></div>
   <p style="margin-top:20px;max-width:70ch;color:var(--soft)"><strong>To print:</strong> each PDF is one landscape letter page with the mat as an 8-inch square. Print at 100% or “Actual size”, landscape.</p>
-  <div class="panel" style="margin-top:30px"><p class="h3" style="--k:var(--sun)">How to read the mat</p><ul class="plain" style="color:var(--soft)"><li><strong>Seats 1–4</strong> set the turn order, going clockwise.</li><li><strong>Shoulder partners</strong> sit side by side: 1 and 2, 3 and 4.</li><li><strong>Face partners</strong> sit across from each other: 1 and 4, 2 and 3.</li><li><strong>A and B</strong> split each shoulder pair, for structures where partners take different roles.</li><li><strong>The star</strong> in the middle is where shared materials go.</li></ul></div>` : ''}
-  ${hs.length ? `<section class="band" id="handouts"${showMats ? '' : ' style="padding-top:0"'}><div class="head"><div><p class="eyebrow">One portrait letter page each · print at 100%</p><h2>${HCAT === 'all' ? 'Handouts &amp; worksheets' : esc(label) + ' handouts'} (${hs.length})</h2></div></div>
+  <div class="panel" style="margin-top:30px"><p class="h3" style="--k:var(--sun)">How To Read The Mat</p><ul class="plain" style="color:var(--soft)"><li><strong>Seats 1–4</strong> set the turn order, going clockwise.</li><li><strong>Shoulder partners</strong> sit side by side: 1 and 2, 3 and 4.</li><li><strong>Face partners</strong> sit across from each other: 1 and 4, 2 and 3.</li><li><strong>A and B</strong> split each shoulder pair, for structures where partners take different roles.</li><li><strong>The star</strong> in the middle is where shared materials go.</li></ul></div>` : ''}
+  ${hs.length ? `<section class="band" id="handouts"${showMats ? '' : ' style="padding-top:0"'}><div class="head"><div><p class="eyebrow">One portrait letter page each · print at 100%</p><h2>${HCAT === 'all' ? 'Handouts &amp; Worksheets' : esc(label) + ' Handouts'} (${hs.length})</h2></div></div>
   <div class="hofilter" role="group" aria-label="Filter handouts">${['All', 'Student sheet', 'Cut-apart cards', 'Teacher tool'].map(t => `<button type="button" data-hot="${t}" aria-pressed="${HOT === t}">${t}</button>`).join('')}</div>
   <div class="holist">${shown.map(h => `<figure><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}, ${esc(h.name)}"><figcaption><b>${h.no} · ${esc(h.name)}</b>${esc(h.type)} · for <a href="#s-${h.s}">${esc(BY[h.s] ? BY[h.s].short : h.for)}</a></figcaption>${hoActs(h)}</figure>`).join('')}</div>${shown.length ? '' : '<p class="hoempty">No handouts of that type in this category yet. Try All.</p>'}</section>` : `<div class="hoempty"><b>${esc(label)} printables are coming soon</b>This shelf is reserved. Pick another category to see what is ready now.</div>`}</div>`;
 }
 function decks(){
-  return `<div class="wrap"><header class="hd"><p class="eyebrow">For the classroom screen</p><h1>Slide decks</h1><p class="lede">Every structure will get a ready-to-project deck: directions students can read, a slide per step and timers. Decks marked Ready can go on your screen today; the rest are reserved placeholders.</p></header>
+  return `<div class="wrap"><header class="hd"><p class="eyebrow">For the classroom screen</p><h1>Slide Decks</h1><p class="lede">Every structure will get a ready-to-project deck: directions students can read, a slide per step and timers. Decks marked Ready can go on your screen today; the rest are reserved placeholders.</p></header>
   ${Object.keys(S.cats).map(k => `<p class="h3" style="--k:${KC[k]}">${k} · ${esc(S.cats[k])}</p><div class="dl">${C.filter(c => cat(c) === k).map(c => `<a href="#deck-${c.n}"><span>${esc(c.short)}</span>${DK(c.n) ? '<small class="ok">Ready</small>' : '<small>Coming soon</small>'}</a>`).join('')}</div>`).join('')}</div>`;
 }
 const DK = n => (S.decks || {})[n];
@@ -516,12 +518,12 @@ function deck(n){
   if (d) return `<div class="wrap"><header class="hd"><div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#slide-decks">Slide decks</a>›<a href="#s-${c.n}">${esc(c.short)}</a></div><p class="eyebrow">Slide deck · #${c.n}</p><h1>${esc(c.short)}</h1></header>
   <div class="deckframe"><iframe src="${d}" title="${esc(c.short)} classroom slide deck" allow="fullscreen; autoplay" allowfullscreen></iframe></div>
   <div class="deckacts"><a class="btn" href="${d}" target="_blank" rel="noopener">Open full screen</a><a class="btn line" href="#s-${c.n}">Open ${esc(c.short)}</a></div>
-  <div class="duo" style="margin-top:26px"><div class="panel"><p class="h3" style="--k:var(--sky)">In this deck</p><ol class="plain" style="color:var(--soft)">${((S.deckSlides || {})[n] || ['Title and goal', `Directions for students (${c.explain.length} lines from the script)`, ...c.steps.map((s, i) => `Step ${i + 1} with timer`), 'Debrief']).map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-  <div class="panel"><p class="h3" style="--k:var(--pink)">Running it</p><ul class="plain" style="color:var(--soft)"><li>Arrow keys or a clicker move between slides</li><li>Space starts or pauses a timer; R resets it</li><li>A singing bowl sounds when time runs out. Test it with the bell button first</li><li>The Question button puts today's prompt on every step slide</li></ul></div></div></div>`;
+  <div class="duo" style="margin-top:26px"><div class="panel"><p class="h3" style="--k:var(--sky)">In This Deck</p><ol class="plain" style="color:var(--soft)">${((S.deckSlides || {})[n] || ['Title and goal', `Directions for students (${c.explain.length} lines from the script)`, ...c.steps.map((s, i) => `Step ${i + 1} with timer`), 'Debrief']).map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+  <div class="panel"><p class="h3" style="--k:var(--pink)">Running It</p><ul class="plain" style="color:var(--soft)"><li>Arrow keys or a clicker move between slides</li><li>Space starts or pauses a timer; R resets it</li><li>A singing bowl sounds when time runs out. Test it with the bell button first</li><li>The Question button puts today's prompt on every step slide</li></ul></div></div></div>`;
   return `<div class="wrap"><header class="hd"><div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#slide-decks">Slide decks</a>›<a href="#s-${c.n}">${esc(c.short)}</a></div><p class="eyebrow">Slide deck · #${c.n}</p><h1>${esc(c.short)}</h1></header>
-  <div class="slide"><span>Coming soon</span><b>The classroom deck for<br>${esc(c.short)} goes here</b></div>
-  <div class="duo" style="margin-top:26px"><div class="panel"><p class="h3" style="--k:var(--sky)">Planned slides</p><ol class="plain" style="color:var(--soft)"><li>Title and goal</li><li>Directions for students (${c.explain.length} lines from the script)</li>${c.steps.map((s, i) => `<li>Step ${i + 1} with timer</li>`).join('')}<li>Debrief</li></ol></div>
-  <div class="panel"><p class="h3" style="--k:var(--pink)">Until then</p><p style="color:var(--soft);margin-bottom:14px">The full plan, script and steps are on the structure page.</p><a class="btn" href="#s-${c.n}">Open ${esc(c.short)}</a></div></div></div>`;
+  <div class="slide"><span>Coming Soon</span><b>The Classroom Deck For<br>${esc(c.short)} Goes Here</b></div>
+  <div class="duo" style="margin-top:26px"><div class="panel"><p class="h3" style="--k:var(--sky)">Planned Slides</p><ol class="plain" style="color:var(--soft)"><li>Title and goal</li><li>Directions for students (${c.explain.length} lines from the script)</li>${c.steps.map((s, i) => `<li>Step ${i + 1} with timer</li>`).join('')}<li>Debrief</li></ol></div>
+  <div class="panel"><p class="h3" style="--k:var(--pink)">Until Then</p><p style="color:var(--soft);margin-bottom:14px">The full plan, script and steps are on the structure page.</p><a class="btn" href="#s-${c.n}">Open ${esc(c.short)}</a></div></div></div>`;
 }
 function route(){
   const h = (location.hash || '#home').slice(1); let html, nav = 'home', m, title = 'Cooperative Learning';

@@ -64,7 +64,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 <div class="wrap">
 <div>
 <img class="logo" src="img/logo.webp" alt="BuildBelong">
-<h1 class="d">Quiz-Quiz-<br>Trade<span class="k g">ask, answer, swap, repeat</span></h1>
+<h1 class="d">Quiz-Quiz-<br>Trade<span class="k g">Ask, Answer, Swap, Repeat</span></h1>
 <div class="card goal">🎯 <b>The Goal:</b> quiz each other, coach each other, trade cards and find a new partner, so everyone practices a whole stack of questions.</div>
 <div class="chips"><span class="chip">⏱ 8–12 min</span><span class="chip">👥 Rotating pairs</span><span class="chip">🚶 Moving</span><span class="chip">🔊 High energy</span></div>
 </div>
@@ -98,7 +98,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 #s2 .t{font-size:calc(var(--u)*2.15);font-weight:600;line-height:1.3}
 </style>
 <section class="slide" id="s2" aria-label="Slide 2: Directions">
-<div class="head"><h2 class="d">How it works</h2><span class="hint2">Click or press → to reveal the next step</span></div>
+<div class="head"><h2 class="d">How It Works</h2><span class="hint2">Click or press → to reveal the next step</span></div>
 <div class="grid" data-build>
 <div class="card"><span class="em">🃏</span><div><p class="n">YOUR CARD</p><p class="t">Question on the front. Answer on the back.</p></div></div>
 <div class="card"><span class="em">✋</span><div><p class="n">PAIR UP</p><p class="t">Stand up, hand up, pair up with the nearest person.</p></div></div>
@@ -201,7 +201,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 <section class="slide step" id="s3" aria-label="Slide 3: Quiz like a coach">
 <div class="hd">
 <span class="badge k">Before we go</span>
-<h2 class="d">Quiz like a coach</h2>
+<h2 class="d">Quiz Like A Coach</h2>
 </div>
 <div class="tb">
 <div class="lc">
@@ -249,7 +249,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 </div>
 </div>
 <div>
-<h2 class="d" id="rnName">Pair up</h2>
+<h2 class="d" id="rnName">Pair Up</h2>
 <p class="sub" id="rnSub">Hand up. Find the nearest new partner and high-five.</p>
 <div class="card timer runner" data-presets="20,30,45,60" data-def="30"></div>
 </div>
@@ -285,8 +285,8 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 <div class="card"><span class="em">🔁</span><p>What do you still need to review before the test?</p></div>
 </div>
 <div class="side">
-<div class="five"><h3>Fist to five ✋</h3><p>How confident are you on today’s topic now?</p><div class="hands" aria-hidden="true"><span>✊</span><span>☝️</span><span>✌️</span><span>🤟</span><span>🖖</span><span>🖐️</span></div></div>
-<div class="remix"><h3>Remix it next time</h3><span class="chip">🏆 Trade-Up Tournament: 3 correct and your card levels up</span><span class="chip">🎵 Music Mix: pair up when the music stops</span></div>
+<div class="five"><h3>Fist To Five ✋</h3><p>How confident are you on today’s topic now?</p><div class="hands" aria-hidden="true"><span>✊</span><span>☝️</span><span>✌️</span><span>🤟</span><span>🖖</span><span>🖐️</span></div></div>
+<div class="remix"><h3>Remix It Next Time</h3><span class="chip">🏆 Trade-Up Tournament: 3 correct and your card levels up</span><span class="chip">🎵 Music Mix: pair up when the music stops</span></div>
 </div>
 </div>
 </section>
@@ -315,7 +315,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 </style>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
 <div class="card">
-<h3 id="dlgH">📚 Today’s topic</h3>
+<h3 id="dlgH">📚 Today’s Topic</h3>
 <p>Shows big on the Quiz like a coach slide and at the top of the Round Runner. Leave blank to hide it.</p>
 <textarea id="qIn" placeholder="Unit 4 vocab"></textarea>
 <div class="row"><button class="alt" id="qClear">Clear</button><button class="go" id="qSave">Save</button></div>
@@ -323,7 +323,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 </div>
 <div class="dlg tdlg" id="tdlg" role="dialog" aria-modal="true" aria-labelledby="tdlgH">
 <div class="card">
-<h3 id="tdlgH">⏱ Set the timer</h3>
+<h3 id="tdlgH">⏱ Set The Timer</h3>
 <div class="big" id="tBig">1:00</div>
 <div class="row" id="tPre"></div>
 <div class="row" id="tRndRow" style="display:none"><span class="rl">Rounds</span><button class="alt" id="rM" aria-label="Fewer rounds">−</button><span id="rN">8</span><button class="alt" id="rP" aria-label="More rounds">+</button></div>
@@ -423,7 +423,7 @@ const timers=[...document.querySelectorAll('.timer:not(.runner)')].map(el=>{
   el.querySelector('.tface').onclick=t.toggle;
   el.querySelector('.tset').onclick=()=>openT(t);
   t.paint();return t});
-function openT(t){popT=t;document.getElementById('tdlgH').textContent=t.runner?'⏱ Quiz time per partner':t.turns?'⏱ Time for each turn':'⏱ Set the timer';document.getElementById('tRndRow').style.display=t.runner?'flex':'none';tPre.innerHTML=t.pres.map(p=>`<button class="pre" data-s="${p}">${lab(p)}</button>`).join('');
+function openT(t){popT=t;document.getElementById('tdlgH').textContent=t.runner?'⏱ Quiz time per partner':t.turns?'⏱ Time For Each Turn':'⏱ Set The Timer';document.getElementById('tRndRow').style.display=t.runner?'flex':'none';tPre.innerHTML=t.pres.map(p=>`<button class="pre" data-s="${p}">${lab(p)}</button>`).join('');
   tPre.querySelectorAll('.pre').forEach(b=>b.onclick=()=>t.set(+b.dataset.s));t.paint();tdlg.classList.add('on');setTimeout(()=>tGo.focus(),30)}
 const closeT=()=>{tdlg.classList.remove('on');popT=null};
 tGo.onclick=()=>{const t=popT;if(!t)return;const was=t.run;t.toggle();if(!was)closeT()};
@@ -440,10 +440,10 @@ const el=document.querySelector('.timer.runner');
 el.innerHTML=`<button class="tface" title="Click to start or pause"><span class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="45" fill="none" stroke-width="9"/><circle class="fg" cx="50" cy="50" r="45" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg></span><span class="num" role="timer" aria-live="off"></span></button>
 <div class="tside"><p class="rnd"></p><span class="st"></span><div class="btns"><button class="tset">⏱ Set timer</button><button class="tset skp">⏭ Skip</button></div></div>`;
 const nameEl=document.getElementById('rnName'),subEl=document.getElementById('rnSub'),photo=document.getElementById('rnPhoto'),strip=[...document.querySelectorAll('#rnStrip span')];
-const PH=[{n:'Pair up',s:'Hand up. Find the nearest new partner and high-five.',img:'step1',c:'var(--sky)'},
-  {n:'A quizzes B',s:'B answers. A praises, or gives a hint and cheers.',img:'step2',c:'var(--pink)'},
-  {n:'B quizzes A',s:'Switch! A answers. B praises or coaches.',img:'step3',c:'var(--sun)'},
-  {n:'Trade cards',s:'Swap cards, high-five, hand up. Go find someone new!',img:'step4',c:'var(--mint)'}];
+const PH=[{n:'Pair Up',s:'Hand up. Find the nearest new partner and high-five.',img:'step1',c:'var(--sky)'},
+  {n:'A Quizzes B',s:'B answers. A praises, or gives a hint and cheers.',img:'step2',c:'var(--pink)'},
+  {n:'B Quizzes A',s:'Switch! A answers. B praises or coaches.',img:'step3',c:'var(--sun)'},
+  {n:'Trade Cards',s:'Swap cards, high-five, hand up. Go find someone new!',img:'step4',c:'var(--mint)'}];
 const R={el,runner:true,pres:[20,30,45,60],quiz:30,rounds:8,round:1,ph:0,total:10,left:10,run:false,end:0,done:false,
   num:el.querySelector('.num'),fg:el.querySelector('.fg'),st:el.querySelector('.st'),rnd:el.querySelector('.rnd')};
 const secOf=i=>i===0?10:i===3?5:R.quiz;

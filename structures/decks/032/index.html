@@ -64,7 +64,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 <div class="wrap">
 <div>
 <img class="logo" src="img/logo.webp" alt="BuildBelong">
-<h1 class="d">RoundRobin<span class="k g">one voice at a time</span></h1>
+<h1 class="d">RoundRobin<span class="k g">One Voice At A Time</span></h1>
 <div class="card goal">🎯 <b>The Goal:</b> take turns sharing around your team so every voice is heard, then pick your team’s best answer to share.</div>
 <div class="chips"><span class="chip">⏱ 3–6 min</span><span class="chip">👥 Teams of 4</span><span class="chip">🪑 Seated</span><span class="chip">🔊 Medium noise</span></div>
 </div>
@@ -98,7 +98,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 #s2 .t{font-size:calc(var(--u)*2.15);font-weight:600;line-height:1.3}
 </style>
 <section class="slide" id="s2" aria-label="Slide 2: Directions">
-<div class="head"><h2 class="d">How it works</h2><span class="hint2">Click or press → to reveal the next step</span></div>
+<div class="head"><h2 class="d">How It Works</h2><span class="hint2">Click or press → to reveal the next step</span></div>
 <div class="grid">
 <div class="card"><span class="em">🔄</span><div><p class="n">THE IDEA</p><p class="t">We go around your team, one person at a time.</p></div></div>
 <div class="card"><span class="em">🤫</span><div><p class="n">FIRST</p><p class="t">Think for a few seconds. No talking yet.</p></div></div>
@@ -222,7 +222,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 <img class="photo" src="img/share.webp" alt="A teen sharing her idea while three teammates listen, a sand timer on the table">
 </div>
 <div>
-<h2 class="d">Share in order</h2>
+<h2 class="d">Share In Order</h2>
 <p class="sub">One at a time, clockwise.</p>
 <ul><li>🌈 Most colors starts</li><li>👂 Not your turn? Listen.</li><li>🙋 Pass is OK, we’ll come back to you</li></ul>
 <div class="card timer turns" data-presets="15,20,30,45" data-def="30" data-turns="4" style="margin-top:calc(var(--u)*1.4)"></div>
@@ -243,7 +243,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 </div>
 </div>
 <div>
-<h2 class="d">Team pick</h2>
+<h2 class="d">Team Pick</h2>
 <p class="sub">Choose one answer to share with the class.</p>
 <ul><li>🏆 Pick your strongest answer</li><li>🎤 Choose who says it</li><li>⚡ Done early? Make it better</li></ul>
 <div class="card timer" data-presets="20,30,45,60" data-def="30" style="margin-top:calc(var(--u)*1.6)"></div>
@@ -280,8 +280,8 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 <div class="card"><span class="em">🏆</span><p>How did your team decide which answer to share?</p></div>
 </div>
 <div class="side">
-<div class="five"><h3>Fist to five ✋</h3><p>How equal was the talking on your team today?</p><div class="hands" aria-hidden="true"><span>✊</span><span>☝️</span><span>✌️</span><span>🤟</span><span>🖖</span><span>🖐️</span></div></div>
-<div class="remix"><h3>Remix it next time</h3><span class="chip">🎭 Yes-And: each answer builds on the last</span><span class="chip">🎟️ Starter Lottery: a fun rule picks who starts</span></div>
+<div class="five"><h3>Fist To Five ✋</h3><p>How equal was the talking on your team today?</p><div class="hands" aria-hidden="true"><span>✊</span><span>☝️</span><span>✌️</span><span>🤟</span><span>🖖</span><span>🖐️</span></div></div>
+<div class="remix"><h3>Remix It Next Time</h3><span class="chip">🎭 Yes-And: each answer builds on the last</span><span class="chip">🎟️ Starter Lottery: a fun rule picks who starts</span></div>
 </div>
 </div>
 </section>
@@ -310,7 +310,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 </style>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
 <div class="card">
-<h3 id="dlgH">💬 Today’s question</h3>
+<h3 id="dlgH">💬 Today’s Question</h3>
 <p>Shows big on the Think slide and at the top of the other step slides. Leave blank to hide it.</p>
 <textarea id="qIn" placeholder="What’s something that makes a class feel like a team?"></textarea>
 <div class="row"><button class="alt" id="qClear">Clear</button><button class="go" id="qSave">Save</button></div>
@@ -318,7 +318,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:calc(var(--u)*.3) s
 </div>
 <div class="dlg tdlg" id="tdlg" role="dialog" aria-modal="true" aria-labelledby="tdlgH">
 <div class="card">
-<h3 id="tdlgH">⏱ Set the timer</h3>
+<h3 id="tdlgH">⏱ Set The Timer</h3>
 <div class="big" id="tBig">1:00</div>
 <div class="row" id="tPre"></div>
 <div class="row"><button class="alt" id="tRs">↺ Reset</button><button class="alt" id="tAdd">+15s</button><button class="go" id="tGo">▶ Start</button></div>
@@ -416,7 +416,7 @@ const timers=[...document.querySelectorAll('.timer')].map(el=>{
   el.querySelector('.tface').onclick=t.toggle;
   el.querySelector('.tset').onclick=()=>openT(t);
   t.paint();return t});
-function openT(t){popT=t;document.getElementById('tdlgH').textContent=t.turns?'⏱ Time for each turn':'⏱ Set the timer';tPre.innerHTML=t.pres.map(p=>`<button class="pre" data-s="${p}">${lab(p)}</button>`).join('');
+function openT(t){popT=t;document.getElementById('tdlgH').textContent=t.turns?'⏱ Time For Each Turn':'⏱ Set The Timer';tPre.innerHTML=t.pres.map(p=>`<button class="pre" data-s="${p}">${lab(p)}</button>`).join('');
   tPre.querySelectorAll('.pre').forEach(b=>b.onclick=()=>t.set(+b.dataset.s));t.paint();tdlg.classList.add('on');setTimeout(()=>tGo.focus(),30)}
 const closeT=()=>{tdlg.classList.remove('on');popT=null};
 tGo.onclick=()=>{const t=popT;if(!t)return;const was=t.run;t.toggle();if(!was)closeT()};
