@@ -52,6 +52,10 @@ a{color:var(--sky);text-decoration:none}img{max-width:100%;display:block}
 .btn.line{background:transparent;border:2px solid #ffffff66;box-shadow:none}
 .btn.sun{background:var(--sun);color:var(--navy) !important;box-shadow:0 10px 28px -12px var(--sun)}
 .btn.sm{min-height:40px;padding:0 16px;font-size:14.5px}
+.btn.blue{background:var(--blue);box-shadow:0 10px 28px -10px var(--blue)}.btn.blue:hover{box-shadow:0 14px 32px -8px var(--blue)}
+.btn.orange{background:#ff8a1f;box-shadow:0 10px 28px -10px #ff8a1f}.btn.orange:hover{box-shadow:0 14px 32px -8px #ff8a1f}
+#s-prints{scroll-margin-top:calc(var(--mh) + 18px)}
+a.holink{color:var(--sky) !important;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:26px}
 .stats div{font:700 13px Rubik;letter-spacing:.1em;text-transform:uppercase;color:var(--dim) !important}
 .stats b{display:block;font:800 46px/1 cafeteria,Rubik;color:#fff !important;letter-spacing:0}
@@ -164,7 +168,7 @@ a{color:var(--sky);text-decoration:none}img{max-width:100%;display:block}
 .tag{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid #ffffff44;background:#ffffff12;color:#fff !important;font:600 13.5px Rubik}
 a.tag:hover{border-color:#fff}
 .sideh{font:800 12.5px Rubik;letter-spacing:.14em;text-transform:uppercase;color:var(--sun) !important;margin-bottom:8px}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts.three .btn{flex:1 1 0}.acts.three .btn.sun{flex-basis:100%}
 .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
 .pager a{max-width:46%;font-weight:800;color:#fff !important}
 .pager small{display:block;font:700 12.5px Rubik;letter-spacing:.1em;text-transform:uppercase;color:var(--dim) !important}
@@ -325,6 +329,10 @@ const KC = ['', '#3cc6ff', '#ff4f9a', '#ffc83d', '#35e0a1', '#9b6bff', '#3cc6ff'
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const md = s => esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const hoId = x => /^K/.test(x) ? x : String(+x);
+const hoA = (id, t) => `<a class="holink" href="../handouts/handout-${p2(id)}.pdf" target="_blank" rel="noopener">${t}</a>`;
+const hoL = h => h.replace(/\b(Handouts?) ((?:K?\d+)(?:(?:, | and | or )K?\d+)*)/g, (m, w, l) => { const ids = l.split(/, | and | or /); if (ids.length === 1) return HOBY[hoId(ids[0])] ? hoA(hoId(ids[0]), m) : m; return w + ' ' + l.replace(/K?\d+/g, x => HOBY[hoId(x)] ? hoA(hoId(x), x) : x); });
+const mdh = s => hoL(md(s));
 const plain = s => md(s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1'));
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const p3 = n => String(n).padStart(3, '0'), p2 = n => String(n).padStart(2, '0');
@@ -396,7 +404,7 @@ function collection(k){
   <div class="grid">${items.map(card).join('')}</div></div>`;
 }
 const STEP = /^\*\*(.+?)\s*\(([^)]*\b(?:min|sec|minutes?|seconds?)\b[^)]*)\)\.?\*\*\s*(.*)$/;
-function stepBody(s){ const m = s.match(STEP); return m ? `<div><strong>${esc(m[1].replace(/\.$/, ''))}.</strong> ${md(m[3])}</div><span class="tm">${esc(m[2])}</span>` : `<div>${md(s)}</div>`; }
+function stepBody(s){ const m = s.match(STEP); return m ? `<div><strong>${esc(m[1].replace(/\.$/, ''))}.</strong> ${mdh(m[3])}</div><span class="tm">${esc(m[2])}</span>` : `<div>${mdh(s)}</div>`; }
 const hoActs = h => `<a class="btn sm" href="../handouts/handout-${p2(h.no)}.pdf" target="_blank" rel="noopener">Open PDF</a>`;
 function structure(n){
   const c = BY[n]; if (!c) return library();
@@ -407,21 +415,21 @@ function structure(n){
   <div class="crumbs"><a href="#home">Cooperative Learning</a>›<a href="#collection-${k}">${esc(S.cats[k])}</a>›<span>#${c.n}</span></div>
   <h1 class="s-title">${esc(c.short)}</h1>${c.short !== c.name ? `<p class="s-sub">${esc(c.name)}</p>` : ''}</header>
   <div class="s-grid"><div class="s-main">
-    <div class="block"><h2>Why It Works</h2><p>${md(c.why)}</p><div class="fit"><div class="yes"><b>Best for</b>${md(c.best)}</div><div class="no"><b>Skip it for</b>${md(c.skip)}</div></div></div>
-    <div class="block"><h2>Before You Start</h2><p>${md(c.before)}</p></div>
-    ${hs.length ? `<div class="block"><h2>Printables</h2><div class="prints">${hs.map(h => `<div class="ho"><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}"><div><b>Handout ${h.no} · ${esc(h.name)}</b><small>${esc(h.type)} · one letter page</small>${hoActs(h)}</div></div>`).join('')}</div></div>` : ''}
+    <div class="block"><h2>Why It Works</h2><p>${mdh(c.why)}</p><div class="fit"><div class="yes"><b>Best for</b>${mdh(c.best)}</div><div class="no"><b>Skip it for</b>${mdh(c.skip)}</div></div></div>
+    <div class="block"><h2>Before You Start</h2><p>${mdh(c.before)}</p></div>
+    ${hs.length ? `<div class="block" id="s-prints"><h2>Printables</h2><div class="prints">${hs.map(h => `<div class="ho"><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}"><div><b>Handout ${h.no} · ${esc(h.name)}</b><small>${esc(h.type)} · one letter page</small>${hoActs(h)}</div></div>`).join('')}</div></div>` : ''}
     <div class="script"><div class="row"><h2>Explain It To Students</h2><button class="btn sm line" type="button" id="copy">Copy script</button></div><small>Read these lines out loud, word for word.</small><ul id="script">${c.explain.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
     <div class="block"><h2>Step By Step</h2>${board ? `<ol class="board">${c.steps.map((x, j) => `<li><div class="pp"><span class="ph"><img loading="lazy" src="img/st/${p3(c.n)}-${j + 1}.webp" alt="Step ${j + 1}"></span></div><div class="tx">${stepBody(x)}</div></li>`).join('')}</ol>` : `<ol class="steps">${c.steps.map(x => `<li>${stepBody(x)}</li>`).join('')}</ol>`}</div>
-    ${c.flow ? `<div class="note"><b class="lab">Movement &amp; flow</b>${md(c.flow)}</div>` : ''}
-    <div class="note"><b class="lab">Teacher moves</b>${/^- /.test(c.moves) ? `<ul class="plain">${c.moves.split(/\n/).map(l => `<li>${md(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : md(c.moves)}</div>
-    ${c.trouble.length ? `<div class="block"><h2>If This Happens, Try This</h2><ul class="plain">${c.trouble.map(t => `<li>${md(t)}</li>`).join('')}</ul></div>` : ''}
-    ${c.diff ? `<div class="block"><h2>Differentiate</h2><p>${md(c.diff)}</p></div>` : ''}
-    ${c.digital ? `<div class="block"><h2>Go Digital</h2><p>${md(c.digital)}</p></div>` : ''}
-    ${c.remix.length ? `<div class="block"><h2>Remix It</h2><ul class="plain">${c.remix.map(t => `<li>${md(t)}</li>`).join('')}</ul></div>` : ''}
-    ${c.from ? `<div class="block"><h2>Where It Comes From</h2><p>${md(c.from)}</p>${c.src ? `<p style="margin-top:8px">Learn more: ${md(c.src)}</p>` : ''}</div>` : ''}
+    ${c.flow ? `<div class="note"><b class="lab">Movement &amp; flow</b>${mdh(c.flow)}</div>` : ''}
+    <div class="note"><b class="lab">Teacher moves</b>${/^- /.test(c.moves) ? `<ul class="plain">${c.moves.split(/\n/).map(l => `<li>${mdh(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : md(c.moves)}</div>
+    ${c.trouble.length ? `<div class="block"><h2>If This Happens, Try This</h2><ul class="plain">${c.trouble.map(t => `<li>${mdh(t)}</li>`).join('')}</ul></div>` : ''}
+    ${c.diff ? `<div class="block"><h2>Differentiate</h2><p>${mdh(c.diff)}</p></div>` : ''}
+    ${c.digital ? `<div class="block"><h2>Go Digital</h2><p>${mdh(c.digital)}</p></div>` : ''}
+    ${c.remix.length ? `<div class="block"><h2>Remix It</h2><ul class="plain">${c.remix.map(t => `<li>${mdh(t)}</li>`).join('')}</ul></div>` : ''}
+    ${c.from ? `<div class="block"><h2>Where It Comes From</h2><p>${mdh(c.from)}</p>${c.src ? `<p style="margin-top:8px">Learn more: ${mdh(c.src)}</p>` : ''}</div>` : ''}
   </div><aside class="s-side">
     <div class="s-pic">${ph(c.n, true, 'Students doing ' + c.short)}</div>
-    <div class="acts"><a class="btn sun" href="sheet.html?n=${c.n}" target="_blank" rel="noopener">Print the 2-page sheet</a><a class="btn line" href="#deck-${c.n}">Slide deck</a></div>
+    <div class="acts${hs.length ? ' three' : ''}"><a class="btn sun" href="sheet.html?n=${c.n}" target="_blank" rel="noopener">Print the 2-page sheet</a><a class="btn blue" href="#deck-${c.n}">Slide Deck</a>${hs.length ? `<button class="btn orange" type="button" data-goto="s-prints">Printables</button>` : ''}</div>
     <div class="glance"><div><small>Time</small>${esc(c.time)}</div><div><small>Group</small>${esc(c.group)}</div><div><small>Prep</small>${esc(c.prep)}</div><div><small>Noise</small>${esc(c.noise)}</div><div class="full"><small>Movement</small>${esc(c.move)}</div></div>
     <div><p class="sideh">What it adds</p><div class="tags">${c.adds.map(a => `<span class="tag">${esc(a)}</span>`).join('')}</div></div>
     <div><p class="sideh">Skills it builds</p><div class="tags">${COLS.filter(([code]) => c.uses.includes(code)).map(([code, name]) => `<a class="tag" href="#skill-${code}">${name}</a>`).join('')}</div></div>
@@ -505,7 +513,7 @@ function printables(){
   <div class="panel" style="margin-top:30px"><p class="h3" style="--k:var(--sun)">How To Read The Mat</p><ul class="plain" style="color:var(--soft)"><li><strong>Seats 1–4</strong> set the turn order, going clockwise.</li><li><strong>Shoulder partners</strong> sit side by side: 1 and 2, 3 and 4.</li><li><strong>Face partners</strong> sit across from each other: 1 and 4, 2 and 3.</li><li><strong>A and B</strong> split each shoulder pair, for structures where partners take different roles.</li><li><strong>The star</strong> in the middle is where shared materials go.</li></ul></div>` : ''}
   ${hs.length ? `<section class="band" id="handouts"${showMats ? '' : ' style="padding-top:0"'}><div class="head"><div><p class="eyebrow">One portrait letter page each · print at 100%</p><h2>${HCAT === 'all' ? 'Handouts &amp; Worksheets' : esc(label) + ' Handouts'} (${hs.length})</h2></div></div>
   <div class="hofilter" role="group" aria-label="Filter handouts">${['All', 'Student sheet', 'Cut-apart cards', 'Teacher tool'].map(t => `<button type="button" data-hot="${t}" aria-pressed="${HOT === t}">${t}</button>`).join('')}</div>
-  <div class="holist">${shown.map(h => `<figure><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}, ${esc(h.name)}"><figcaption><b>${h.no} · ${esc(h.name)}</b>${esc(h.type)} · for <a href="#s-${h.s}">${esc(BY[h.s] ? BY[h.s].short : h.for)}</a></figcaption>${hoActs(h)}</figure>`).join('')}</div>${shown.length ? '' : '<p class="hoempty">No handouts of that type in this category yet. Try All.</p>'}</section>` : `<div class="hoempty"><b>${esc(label)} printables are coming soon</b>This shelf is reserved. Pick another category to see what is ready now.</div>`}</div>`;
+  <div class="holist">${shown.map(h => `<figure><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}, ${esc(h.name)}"><figcaption><b>${h.no} · ${esc(h.name)}</b>${esc(h.type)} · for ${h.s ? `<a href="#s-${h.s}">${esc(BY[h.s] ? BY[h.s].short : h.for)}</a>` : esc(h.for)}</figcaption>${hoActs(h)}</figure>`).join('')}</div>${shown.length ? '' : '<p class="hoempty">No handouts of that type in this category yet. Try All.</p>'}</section>` : `<div class="hoempty"><b>${esc(label)} printables are coming soon</b>This shelf is reserved. Pick another category to see what is ready now.</div>`}</div>`;
 }
 function decks(){
   return `<div class="wrap"><header class="hd"><p class="eyebrow">For the classroom screen</p><h1>Slide Decks</h1><p class="lede">Every structure will get a ready-to-project deck: directions students can read, a slide per step and timers. Decks marked Ready can go on your screen today; the rest are reserved placeholders.</p></header>
@@ -573,6 +581,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.peek') || e.target.closest('.go')) peekHide();
   const s = e.target.closest('[data-skill]'); if (s) { const k = s.dataset.skill; SK.sel.has(k) ? SK.sel.delete(k) : SK.sel.add(k); skPaint(); return; }
   const v = e.target.closest('[data-view]'); if (v) { SK.view = v.dataset.view; skPaint(); return; }
+  const g = e.target.closest('[data-goto]'); if (g) { const t = document.getElementById(g.dataset.goto); if (t) t.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById('skg-' + j.dataset.jump); if (t) t.scrollIntoView({block:'start'}); return; }
   const ho = e.target.closest('[data-hot]'); if (ho) { HOT = ho.dataset.hot; const y = scrollY; app.innerHTML = printables(); scrollTo(0, y); return; }
   if (e.target.id === 'sk-clear') { SK.sel.clear(); SK.q = ''; const i = document.getElementById('sk-q'); if (i) i.value = ''; skPaint(); }
