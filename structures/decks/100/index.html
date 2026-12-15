@@ -524,7 +524,7 @@ el.querySelector('.tset:not(.skp)').onclick=()=>openT(R);
 el.querySelector('.skp').onclick=()=>{if(!R.done){R.next();if(!R.run)R.paint()}};
 document.getElementById('rM').onclick=()=>{R.rounds=Math.max(Math.max(1,R.round),R.rounds-1);R.paint()};
 document.getElementById('rP').onclick=()=>{R.rounds=Math.min(15,R.rounds+1);R.paint()};
-R.load(0);timers.push(R);
+window.RR=R;R.load(0);timers.push(R);
 }
 
 /* box caller (optional) */
