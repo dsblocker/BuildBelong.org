@@ -57,6 +57,11 @@ Dan wants every structure's slide deck built from `structures/decks/073/index.ht
 - **Runner defaults and photos (2026-12-15):** the runner reads its starting talk time from the timer’s `data-def` and presets from `data-presets`. `window.setRP(src)` crossfades the runner photo and wins over the phase’s own image, so `phaseHook` can swap photos per round (#108 new partner each round, #109 throw vs. add-on, #111 a new pair from round 2). The builder calls `phaseHook` once on load so round 1 text is right. **Question list (#111):** five editable questions saved in `bb111qs`; the Think phase shows that round’s question.
 - **Pieces (from #233 Jigsaw):** the teacher names 4 or 5 color-coded pieces on one slide (`#pzGrid`, saved in `localStorage` `bb233p`); `paintPieces()` feeds them into table signs (`.signs`), tap-to-check tiles (`#checks`) and a turn tracker with `data-pieces="1"` (seats colored per piece, status says "<piece> expert is teaching", 4/5 seats follow the piece count). Reuse it for any structure split into named segments, roles or stations.
 
+## Kagan redesign handouts K01–K103 (added 2026-12-15)
+- Files `handouts/handout-KNN.pdf` + previews `structures/img/hKNN.jpg` (420x544). Registered in `site.json` `handouts` with string ids (`"no":"K12"`); `s` = linked structure (omitted for chapter-only sheets: Teams, Classbuilding, Teambuilding, Social Skills, Projects), `c` = Printables shelves.
+- Structures list them in `data.json` `handouts`. Any "Handout N" / "Handouts K12, K15 and K16" text on a structure page auto-links to the PDF (`hoL`/`mdh` in index.html).
+- Structure page side buttons: yellow Print sheet, blue **Slide Deck**, orange **Printables** (only when the structure has handouts; scrolls to `#s-prints`).
+
 ## Worksheet / handout style (Dan, 2026-12-14)
 Every new or redesigned student worksheet follows `handouts/template/WORKSHEET-STYLE.md`. Build it from `handouts/template/worksheet-template.html` (model: Handout 22 Conversation Café, `example-handout-22.jpg`). Summary of the rules:
 - Built as HTML and rendered to PDF with Chrome or Playwright from localhost. Never patch imported PDFs in Canva.
