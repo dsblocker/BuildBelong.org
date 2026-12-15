@@ -517,10 +517,10 @@ el.innerHTML=`<button class="tface" title="Click to start or pause"><span class=
 <div class="tside"><p class="rnd"></p><span class="st"></span><div class="btns"><button class="tset">⏱ Set timer</button><button class="tset skp">⏭ Skip</button></div></div>`;
 const nameEl=document.getElementById('rnName'),subEl=document.getElementById('rnSub'),photo=document.getElementById('rnPhoto'),strip=[...document.querySelectorAll('#rnStrip span')];
 const PH=RUN.ph;
-const R={el,runner:true,pres:[20,30,45,60],quiz:30,rounds:RUN.rounds,round:1,ph:0,total:10,left:10,run:false,end:0,done:false,
+const R={el,runner:true,pres:(el.dataset.presets||'20,30,45,60').split(',').map(Number),quiz:+(el.dataset.def||30),rounds:RUN.rounds,round:1,ph:0,total:10,left:10,run:false,end:0,done:false,
   num:el.querySelector('.num'),fg:el.querySelector('.fg'),st:el.querySelector('.st'),rnd:el.querySelector('.rnd')};
 const secOf=i=>RUN.secs?(RUN.secs[i]==null?R.quiz:RUN.secs[i]):(i===0?10:i===3?5:R.quiz);
-const setPhoto=src=>{if(photo.getAttribute('src')===src)return;photo.classList.add('fade');setTimeout(()=>{photo.src=src;photo.classList.remove('fade')},220)};
+let wantP='';const setPhoto=src=>{if((wantP||photo.getAttribute('src'))===src)return;wantP=src;photo.classList.add('fade');setTimeout(()=>{photo.src=wantP;photo.classList.remove('fade')},220)};window.setRP=setPhoto;
 R.load=i=>{R.ph=i;R.total=R.left=secOf(i);if(R.run)R.end=Date.now()+R.left*1000;nameEl.textContent=PH[i].n;nameEl.style.setProperty('color',PH[i].c,'important');subEl.textContent=PH[i].s;setPhoto('img/'+PH[i].img+'.webp');window.phaseHook&&phaseHook(i,R.run);R.paint()};
 R.finish=()=>{R.run=false;R.done=true;R.left=0;el.classList.add('done');nameEl.textContent=RUN.endN;nameEl.style.setProperty('color','var(--purple)','important');subEl.textContent=RUN.endS;setPhoto('img/'+RUN.endImg+'.webp');chime();R.paint()};
 R.next=()=>{if(R.ph<PH.length-1){R.load(R.ph+1);ding()}else if(R.round<R.rounds){R.round++;R.load(0);ding()}else R.finish()};
