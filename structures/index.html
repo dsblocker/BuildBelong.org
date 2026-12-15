@@ -255,6 +255,13 @@ figcaption{color:var(--soft) !important;font-size:15.5px}figcaption b{display:bl
 .hofilter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .hofilter button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:#fff !important;font:700 15px Rubik;cursor:pointer}
 .hofilter button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+.hocat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 26px;padding:16px 18px;border-radius:16px;border:1.5px solid #ffffff33;background:#0e0e18 !important}
+.hocat label{font:800 13px Rubik;letter-spacing:.12em;text-transform:uppercase;color:var(--sun) !important}
+.hocat select{flex:1 1 260px;max-width:420px;min-height:48px;border-radius:12px;border:2px solid var(--pink);background:#16161f !important;color:#fff !important;font:700 16.5px Rubik;padding:0 12px;cursor:pointer}
+.hocat select option{background:#16161f !important;color:#fff !important}
+.hocat small{color:var(--soft) !important;font:500 14.5px Rubik}
+.hoempty{padding:28px 22px;border-radius:16px;border:2px dashed #ffffff55;text-align:center;color:var(--soft) !important;font:500 16px Rubik}
+.hoempty b{display:block;margin-bottom:6px;font:800 24px/1.1 cafeteria,Rubik;color:#fff !important}
 .holist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
 .holist figure{margin:0;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:#fff !important;box-shadow:5px 5px 0 var(--purple)}
 .holist img{border:1.5px solid var(--navy);border-radius:6px}
@@ -480,16 +487,23 @@ function skills(){
     <span class="lbl">Structure</span>${COLS.map(([k, n]) => `<button type="button" data-skill="${k}" aria-pressed="${SK.sel.has(k)}" title="${n}: ${esc(SKI[k][1])}" aria-label="${n}">${skIcon(k)}<span>${SKI[k][0]}</span></button>`).join('')}</div></div>
   <div id="sk-body">${L.body}</div></section></div>`;
 }
-let HOT = 'All';
+let HOT = 'All', HCAT = 'all';
+const HCATS = () => S.hocats || [['all', 'All printables']];
+const inCat = h => HCAT === 'all' || (h.c || []).includes(HCAT);
+const MATCATS = ['all', 'structures', 'teambuilding', 'management'];
 function printables(){
+  const hs = S.handouts.filter(inCat), shown = hs.filter(h => HOT === 'All' || h.type === HOT), showMats = MATCATS.includes(HCAT);
+  const nOf = k => k === 'all' ? S.handouts.length + 2 : S.handouts.filter(h => (h.c || []).includes(k)).length + (MATCATS.includes(k) ? 2 : 0);
+  const label = (HCATS().find(([k]) => k === HCAT) || ['', ''])[1];
   return `<div class="wrap"><header class="hd"><p class="eyebrow">Printables</p><h1>Team mats &amp; handouts</h1><p class="lede">Put one mat in the middle of each team of four. Many structures call students by seat number or partner, and the mat makes that instant.</p></header>
-  <div class="mats"><figure><img src="img/mat_color.jpg" alt="Full-color team mat with seats 1 to 4"><figcaption><b>Full color</b>Best laminated, one per team.</figcaption><a class="btn" href="print/team-mat-color.pdf" target="_blank" rel="noopener">Open print PDF (color)</a></figure>
+  <div class="hocat"><label for="hocat">Category</label><select id="hocat">${HCATS().map(([k, l]) => `<option value="${k}"${k === HCAT ? ' selected' : ''}>${esc(l)} (${nOf(k)})</option>`).join('')}</select><small>${nOf(HCAT) ? `Showing ${nOf(HCAT)} printable${nOf(HCAT) === 1 ? '' : 's'}` : 'New printables on the way'}</small></div>
+  ${showMats ? `<div class="mats"><figure><img src="img/mat_color.jpg" alt="Full-color team mat with seats 1 to 4"><figcaption><b>Full color</b>Best laminated, one per team.</figcaption><a class="btn" href="print/team-mat-color.pdf" target="_blank" rel="noopener">Open print PDF (color)</a></figure>
   <figure><img src="img/mat_gray.jpg" alt="Grayscale team mat with seats 1 to 4"><figcaption><b>Black and white</b>Same mat in grayscale, for any printer. Use cardstock, then laminate or use a sheet protector.</figcaption><a class="btn line" href="print/team-mat-black-and-white.pdf" target="_blank" rel="noopener">Open print PDF (black and white)</a></figure></div>
   <p style="margin-top:20px;max-width:70ch;color:var(--soft)"><strong>To print:</strong> each PDF is one landscape letter page with the mat as an 8-inch square. Print at 100% or “Actual size”, landscape.</p>
-  <div class="panel" style="margin-top:30px"><p class="h3" style="--k:var(--sun)">How to read the mat</p><ul class="plain" style="color:var(--soft)"><li><strong>Seats 1–4</strong> set the turn order, going clockwise.</li><li><strong>Shoulder partners</strong> sit side by side: 1 and 2, 3 and 4.</li><li><strong>Face partners</strong> sit across from each other: 1 and 4, 2 and 3.</li><li><strong>A and B</strong> split each shoulder pair, for structures where partners take different roles.</li><li><strong>The star</strong> in the middle is where shared materials go.</li></ul></div>
-  <section class="band" id="handouts"><div class="head"><div><p class="eyebrow">One portrait letter page each · print at 100%</p><h2>Handouts &amp; worksheets (${S.handouts.length})</h2></div></div>
+  <div class="panel" style="margin-top:30px"><p class="h3" style="--k:var(--sun)">How to read the mat</p><ul class="plain" style="color:var(--soft)"><li><strong>Seats 1–4</strong> set the turn order, going clockwise.</li><li><strong>Shoulder partners</strong> sit side by side: 1 and 2, 3 and 4.</li><li><strong>Face partners</strong> sit across from each other: 1 and 4, 2 and 3.</li><li><strong>A and B</strong> split each shoulder pair, for structures where partners take different roles.</li><li><strong>The star</strong> in the middle is where shared materials go.</li></ul></div>` : ''}
+  ${hs.length ? `<section class="band" id="handouts"${showMats ? '' : ' style="padding-top:0"'}><div class="head"><div><p class="eyebrow">One portrait letter page each · print at 100%</p><h2>${HCAT === 'all' ? 'Handouts &amp; worksheets' : esc(label) + ' handouts'} (${hs.length})</h2></div></div>
   <div class="hofilter" role="group" aria-label="Filter handouts">${['All', 'Student sheet', 'Cut-apart cards', 'Teacher tool'].map(t => `<button type="button" data-hot="${t}" aria-pressed="${HOT === t}">${t}</button>`).join('')}</div>
-  <div class="holist">${S.handouts.filter(h => HOT === 'All' || h.type === HOT).map(h => `<figure><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}, ${esc(h.name)}"><figcaption><b>${h.no} · ${esc(h.name)}</b>${esc(h.type)} · for <a href="#s-${h.s}">${esc(BY[h.s] ? BY[h.s].short : h.for)}</a></figcaption>${hoActs(h)}</figure>`).join('')}</div></section></div>`;
+  <div class="holist">${shown.map(h => `<figure><img loading="lazy" src="img/h${p2(h.no)}.jpg" alt="Preview of Handout ${h.no}, ${esc(h.name)}"><figcaption><b>${h.no} · ${esc(h.name)}</b>${esc(h.type)} · for <a href="#s-${h.s}">${esc(BY[h.s] ? BY[h.s].short : h.for)}</a></figcaption>${hoActs(h)}</figure>`).join('')}</div>${shown.length ? '' : '<p class="hoempty">No handouts of that type in this category yet. Try All.</p>'}</section>` : `<div class="hoempty"><b>${esc(label)} printables are coming soon</b>This shelf is reserved. Pick another category to see what is ready now.</div>`}</div>`;
 }
 function decks(){
   return `<div class="wrap"><header class="hd"><p class="eyebrow">For the classroom screen</p><h1>Slide decks</h1><p class="lede">Every structure will get a ready-to-project deck: directions students can read, a slide per step and timers. Decks marked Ready can go on your screen today; the rest are reserved placeholders.</p></header>
@@ -566,6 +580,7 @@ document.addEventListener('click', e => {
 });
 app.addEventListener('input', e => { const id = e.target.id || '';
   if (id === 'sk-q') { SK.q = e.target.value.trim(); skPaint(); }
+  else if (id === 'hocat') { HCAT = e.target.value; HOT = 'All'; const y = scrollY; app.innerHTML = printables(); scrollTo(0, y); const sel = document.getElementById('hocat'); if (sel) sel.focus(); }
   else if (id.startsWith('f-')) { F[id.slice(2)] = e.target.value.trim(); const r = document.getElementById('results'); if (r) r.innerHTML = results(); } });
 app.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'hsearch') { Object.keys(F).forEach(k => F[k] = ''); F.q = document.getElementById('hq').value.trim(); if (location.hash === '#library') route(); else location.hash = 'library'; } });
 const setMh = () => document.documentElement.style.setProperty('--mh', document.querySelector('.tabs').offsetHeight + 'px');
