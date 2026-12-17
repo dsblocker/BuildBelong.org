@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#000000">
+<title>Media Library · BuildBelong Culture Kit</title>
+<meta name="description" content="Film clips, TV scenes, YouTube videos and songs for SEL lessons in grades 6–12, tagged by CASEL competency, grade and theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Unbounded:wght@700;900&family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://use.typekit.net/tbd2qwc.css">
+<link rel="icon" href="../../img/favicon.png">
+<style>
+:root{color-scheme:light only;--night:#000;--night2:#08080d;--card:#0d0d16;--line:#ffffff1f;--ink:#fff;--soft:#c9d2ff;--blue:#1d5bff;--sky:#3cc6ff;--pink:#ff4f9a;--purple:#7b3dff;--sun:#ffd84d;--mint:#35e0a1;
+ --SA:#3cc6ff;--SM:#35e0a1;--SOC:#9b6bff;--RS:#ff4f9a;--RDM:#ffc83d}
+html,body{background:var(--night) !important;color:var(--ink) !important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,span,b,small,li,a,label,strong,em,dt,dd,button,input,select,textarea{color:inherit}
+img{display:block;max-width:100%}
+a{text-decoration:none}
+.tabs{position:sticky;top:0;z-index:20;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px 16px;background:#000000cc;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid #ffffff22;box-shadow:0 1px 0 #3cc6ff44,0 12px 30px -10px #000}
+.tab{--c:var(--sky);display:inline-flex;align-items:center;gap:10px;min-height:66px;padding:6px 20px 6px 6px;border-radius:999px;font-weight:700;font-size:15.5px;color:#fff !important;background:linear-gradient(#0b0b12,#0b0b12) padding-box,linear-gradient(120deg,var(--c),#ffffff55 60%,var(--c)) border-box;border:2px solid transparent;box-shadow:0 8px 22px -10px var(--c);transition:transform .2s,box-shadow .2s}
+.tab .e{display:block;flex:none;width:54px;height:54px;border-radius:50%;overflow:hidden;background:#f4f1ea;border:2.5px solid var(--c);box-shadow:0 0 14px -2px var(--c)}
+.tab .e img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)}
+.tab:hover,.tab:focus-visible,.tab.on{transform:translateY(-2px);box-shadow:0 0 18px -2px var(--c),0 10px 26px -8px var(--c);outline:none}
+.t1{--c:#3cc6ff}.t2{--c:#ff4f9a}.t3{--c:#9b6bff}.t4{--c:#ffc83d}.t5{--c:#35e0a1}
+@media (max-width:600px){.tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.tab{flex:none}}
+
+.head{position:relative;overflow:hidden;padding:54px max(5vw,16px) 30px;text-align:center}
+.aur{position:absolute;inset:-30%;background:radial-gradient(30% 34% at 28% 40%,#7b3dff99,transparent 70%),radial-gradient(26% 30% at 72% 34%,#ff4f9a88,transparent 70%),radial-gradient(36% 30% at 50% 90%,#1d5bff88,transparent 70%);filter:blur(44px);pointer-events:none}
+.crumb{position:relative;font:700 14px/1 Rubik;letter-spacing:.14em;text-transform:uppercase;color:var(--sun) !important}
+.crumb a{color:var(--sun) !important;border-bottom:1px solid #ffd84d66}
+h1{position:relative;margin:14px 0 6px;font:400 clamp(54px,8vw,104px)/1 trailmade,'Rubik',sans-serif;color:#fff !important;transform:rotate(-3deg);text-shadow:4px 5px 0 #ff4f9a,8px 10px 0 #7b3dff,0 0 36px #ff4f9a77}
+.lede{position:relative;max-width:760px;margin:18px auto 0;font:500 18px/1.55 Rubik;color:#dfe5ff !important}
+.lede b{color:#fff !important}
+.cta{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;font:800 16px/1 Rubik;color:#fff !important;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 10px 30px #ff4f9a55}
+.btn.alt{background:linear-gradient(#0b0b12,#0b0b12) padding-box,linear-gradient(120deg,var(--sky),#fff6,var(--sky)) border-box;border:2px solid transparent;box-shadow:0 8px 24px -10px var(--sky)}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+.bar{position:sticky;top:91px;z-index:10;padding:14px max(5vw,16px);background:#000000e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1300px;margin:0 auto}
+.search{flex:1 1 280px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid #ffffff33;background:#0b0b12 !important;color:#fff !important;font:500 16px Rubik}
+.search::placeholder{color:#9aa3c7 !important}
+select.f{min-height:48px;padding:0 14px;border-radius:999px;border:2px solid #ffffff33;background:#0b0b12 !important;color:#fff !important;font:600 15px Rubik}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1300px;margin:10px auto 0}
+.chip{--c:#fff;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:999px;border:2px solid var(--c);background:#0b0b12 !important;color:#fff !important;font:700 14px Rubik;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);font-style:normal}
+.chip[aria-pressed="true"]{background:var(--c) !important;color:#000 !important}
+.chip[aria-pressed="true"] i{background:#000}
+.count{max-width:1300px;margin:16px auto 0;padding:0 max(5vw,16px);color:var(--soft) !important;font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;max-width:1300px;margin:14px auto 60px;padding:0 max(5vw,16px)}
+.card{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card) !important;border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;color:#fff !important;font:inherit;transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 2px var(--c),0 16px 40px -14px var(--c);outline:none}
+.pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+.pic img{width:100%;height:100%;object-fit:cover}
+.tile{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;background:
+ radial-gradient(70% 90% at 20% 10%,var(--c),transparent 70%),radial-gradient(60% 80% at 90% 100%,var(--c2),transparent 70%),#07070c}
+.tile{align-items:center;justify-content:center}
+.tile .em{font-size:64px;filter:drop-shadow(0 6px 16px #000c)}
+.tile .ty{margin-top:6px;font:800 14px/1 Rubik;letter-spacing:.18em;text-transform:uppercase;color:#fff !important;text-shadow:0 2px 8px #000}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff22 1px,transparent 1.5px) 0 0/18px 18px;opacity:.5;pointer-events:none}
+.tile .tt{font:800 21px/1.08 cafeteria,'Rubik',sans-serif;color:#fff !important;text-shadow:0 2px 10px #000;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.badge{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:999px;background:#000c !important;color:#fff !important;font:700 12px/1.3 Rubik;letter-spacing:.06em;text-transform:uppercase;border:1px solid #ffffff44}
+.body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.body h3{margin:0;font:700 17px/1.3 Rubik;color:#fff !important}
+.body p{margin:0;font-size:14.5px;line-height:1.5;color:#c9d2ff !important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.dot{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font:700 12px/1.4 Rubik;color:#000 !important;background:var(--c) !important}
+.meta{font-size:13px;color:#9aa3c7 !important}
+.src{font-size:12.5px;color:#ffd84d !important;font-weight:700}
+
+dialog{width:min(820px,94vw);max-height:90vh;padding:0;border:1px solid #ffffff33;border-radius:24px;background:#0b0b12 !important;color:#fff !important;box-shadow:0 30px 80px #000}
+dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.dhead{position:relative}
+.dhead .pic{aspect-ratio:auto;height:170px}
+.x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#000c !important;color:#fff !important;font:700 22px/1 Rubik;cursor:pointer}
+.dbody{padding:20px 26px 28px}
+.dbody h2{margin:0 0 4px;font:400 clamp(28px,4vw,40px)/1.1 'Instrument Serif',serif;color:#fff !important}
+.dbody .meta{margin-bottom:14px}
+.dbody h4{margin:18px 0 6px;font:800 13px/1 Rubik;letter-spacing:.14em;text-transform:uppercase;color:var(--sun) !important}
+.dbody p,.dbody li{margin:0;font-size:16px;line-height:1.6;color:#e3e8ff !important}
+.dbody ul{margin:0;padding-left:20px}
+.warn{margin-top:16px;padding:12px 16px;border-radius:14px;background:#2a1a00 !important;border:1px solid #ffc83d66;color:#ffe9b0 !important;font-size:15px}
+.ok{color:#35e0a1 !important;font-weight:700}
+.go{margin-top:20px}
+
+form .fld{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+form label,form legend{font:700 14px/1.3 Rubik;color:#fff !important}
+form input[type=text],form input[type=url],form input[type=email],form select,form textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:2px solid #ffffff33;background:#000 !important;color:#fff !important;font:500 16px Rubik}
+form textarea{min-height:100px;resize:vertical}
+fieldset{border:0;padding:0;margin:14px 0 0}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.checks label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:2px solid #ffffff33;font-weight:600;cursor:pointer}
+.hint{font-size:13.5px;color:#9aa3c7 !important;font-weight:400}
+.hp{position:absolute;left:-9999px}
+.thanks{padding:30px 26px;text-align:center}
+.thanks h2{font:400 40px/1.1 'Instrument Serif',serif}
+
+footer{padding:26px max(5vw,16px) 34px;background:var(--night2) !important;border-top:1px solid #ffffff1f;color:var(--soft) !important;font-size:14.5px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--sky) !important}
+@media (max-width:700px){.bar{position:static}.search{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Main">
+  <a class="tab t1" href="../../#instruction"><span class="e" aria-hidden="true"><img src="../../img/icons/instruction.webp" alt="" width="160" height="160"></span>Instruction</a>
+  <a class="tab t2" href="../../structures/"><span class="e" aria-hidden="true"><img src="../../img/icons/cooperative-learning.webp" alt="" width="160" height="160"></span>Cooperative Learning</a>
+  <a class="tab t5" href="../../#culture"><span class="e" aria-hidden="true"><img src="../../img/icons/culture.webp" alt="" width="160" height="160"></span>Culture</a>
+  <a class="tab t3" href="../../#sel"><span class="e" aria-hidden="true"><img src="../../img/icons/sel.webp" alt="" width="160" height="160"></span>Social/Emotional Learning</a>
+  <a class="tab t4 on" href="../" aria-current="page"><span class="e" aria-hidden="true"><img src="../../img/icons/tools.webp" alt="" width="160" height="160"></span>Tools &amp; Resources</a>
+</nav>
+
+<main>
+<header class="head">
+  <div class="aur" aria-hidden="true"></div>
+  <div class="crumb"><a href="../">Tools &amp; Resources</a> · Media Library</div>
+  <h1>Media Library</h1>
+  <p class="lede">Film clips, TV scenes, videos, songs and real-life moments that get teens talking. Every pick is tagged by <b>CASEL competency</b>, <b>grade</b> and <b>theme</b>, with spark questions and what to preview first.</p>
+  <div class="cta">
+    <button class="btn" type="button" id="openSuggest">➕ Suggest a Clip, Scene, Link or Song</button>
+    <a class="btn alt" href="#how">🎬 How to Use Media</a>
+  </div>
+</header>
+
+<div class="bar" role="search">
+  <div class="row">
+    <input class="search" id="q" type="search" placeholder="Search titles, themes and keywords (try “friendship” or “anxiety”)" aria-label="Search the media library">
+    <select class="f" id="fType" aria-label="Type"><option value="">All Types</option></select>
+    <select class="f" id="fGrade" aria-label="Grade band"><option value="">All Grades</option><option value="MS">Middle School</option><option value="HS">High School</option></select>
+    <select class="f" id="fSrc" aria-label="Source"><option value="">All Sources</option><option value="bb">BuildBelong Picks</option><option value="wdi">We Do It 4 the Culture</option></select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Competency"></div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+
+<section id="how" style="max-width:900px;margin:0 auto 60px;padding:0 max(5vw,16px)">
+  <h2 style="font:400 clamp(34px,5vw,52px)/1.05 'Instrument Serif',serif;color:#fff !important;margin:0 0 10px">How to Use Media Without Killing the Vibe</h2>
+  <p style="color:#dfe5ff !important">It's easier for teens to talk about a character than about themselves. Try <b>Pause, Predict, Ponder</b>: pause right before the big moment, ask “What happens next? What would you do?”, then ask what the character felt but didn't say.</p>
+  <ul style="color:#dfe5ff !important;line-height:1.7">
+    <li><b>Freeze Frame:</b> pause on a face; everyone writes the emotion on a sticky note.</li>
+    <li><b>Soundtrack Swap:</b> replay a scene with different music. What changes?</li>
+    <li><b>Mute It:</b> play a scene with no sound and read body language only.</li>
+    <li><b>Rewrite the Ending:</b> groups script and act out a different choice.</li>
+  </ul>
+  <p style="color:#dfe5ff !important"><b>Before you press play:</b> preview the exact clip, read the full lyrics and use clean edits. Check ratings against your program's policy. Full-length screenings need a public-performance license. For heavy topics, have a counselor in the room; the crisis line is <a href="https://988lifeline.org/" style="color:#3cc6ff !important">988</a> (call or text).</p>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+
+<dialog id="sug" aria-labelledby="sTitle">
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <div class="dbody" id="sugBody">
+    <h2 id="sTitle">Suggest a Clip, Scene, Link or Song</h2>
+    <p class="meta">A few words is plenty. Suggestions are reviewed before they're added to the library.</p>
+    <form name="media-suggestion" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="sugForm">
+      <input type="hidden" name="form-name" value="media-suggestion">
+      <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+      <div class="fld"><label for="sKind">What is it?</label>
+        <select id="sKind" name="type" required>
+          <option value="">Choose one</option><option>Film clip</option><option>TV scene</option><option>YouTube or online video</option><option>Song</option><option>Short film</option><option>Real-life moment or news</option><option>Other link</option><option>A gap: “We need more media about…”</option>
+        </select></div>
+      <div class="fld"><label for="sTitleIn">Title, or the theme you need</label><input id="sTitleIn" name="title" type="text" required placeholder="e.g. Soul: the 'spark' scene, or “more clips about grief”"></div>
+      <div class="fld"><label for="sLink">Link <span class="hint">(optional)</span></label><input id="sLink" name="link" type="url" placeholder="https://"></div>
+      <div class="fld"><label for="sMoment">The moment, and why it works <span class="hint">(optional)</span></label><textarea id="sMoment" name="moment" placeholder="Which scene, what happens, and what it opens up for students"></textarea></div>
+      <fieldset><legend>Competencies it builds <span class="hint">(pick any)</span></legend>
+        <div class="checks">
+          <label><input type="checkbox" name="competencies" value="Self-Awareness"> Self-Awareness</label>
+          <label><input type="checkbox" name="competencies" value="Self-Management"> Self-Management</label>
+          <label><input type="checkbox" name="competencies" value="Social Awareness"> Social Awareness</label>
+          <label><input type="checkbox" name="competencies" value="Relationship Skills"> Relationship Skills</label>
+          <label><input type="checkbox" name="competencies" value="Responsible Decision-Making"> Responsible Decision-Making</label>
+        </div></fieldset>
+      <div class="fld"><label for="sGrade">Grade band <span class="hint">(optional)</span></label>
+        <select id="sGrade" name="grade"><option value="">Not sure</option><option>Middle School</option><option>High School</option><option>Both</option></select></div>
+      <div class="fld"><label for="sName">Your name and email <span class="hint">(optional, only if you'd like a reply)</span></label><input id="sName" name="contact" type="text"></div>
+      <div class="go"><button class="btn" type="submit">Send Suggestion</button></div>
+      <p class="meta" id="sErr" role="alert" style="color:#ff9ab9 !important"></p>
+    </form>
+  </div>
+</dialog>
+
+<footer>
+  <span><b>BuildBelong Culture Kit</b> · Media Library</span>
+  <span>Titles marked “We Do It 4 the Culture” link to <a href="https://wedoit4theculture.com/videos/">their video library</a>. Preview everything before class.</span>
+</footer>
+
+<script>
+(function(){
+var C={SA:["Self-Awareness","#3cc6ff"],SM:["Self-Management","#35e0a1"],SOC:["Social Awareness","#9b6bff"],RS:["Relationship Skills","#ff4f9a"],RDM:["Responsible Decision-Making","#ffc83d"]};
+var EM={"Film":"🎬","TV":"📺","Short film":"🎞️","YouTube":"▶️","Song":"🎵","Musical":"🎭","Documentary":"🎥","Real life":"📰","Image":"🖼️","Video":"▶️","Talk":"🎤","Spoken word":"🎙️"};
+var D=[],sel={},grid=document.getElementById('grid');
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function col(e){return C[e.main]?C[e.main][1]:"#7b3dff"}
+function col2(e){var c=(e.comps||[])[1];return C[c]?C[c][1]:"#1d5bff"}
+function pic(e,big){
+  var src=e.img||(e.yt?"https://i.ytimg.com/vi/"+e.yt+"/hqdefault.jpg":"");
+  var b='<span class="badge">'+esc(e.type)+'</span>';
+  if(src) return '<div class="pic"><img src="'+esc(src)+'" alt="" loading="lazy">'+b+'</div>';
+  return '<div class="pic"><div class="tile" style="--c:'+col(e)+'dd;--c2:'+col2(e)+'aa"><span class="em" aria-hidden="true">'+(EM[e.type]||"▶️")+'</span></div>'+b+'</div>';
+}
+function dots(e){return (e.comps||[]).map(function(c){return C[c]?'<span class="dot" style="--c:'+C[c][1]+'">'+C[c][0]+'</span>':''}).join('')}
+function grades(e){return (e.grades||[]).map(function(g){return g=="MS"?"Middle School":g=="HS"?"High School":g}).join(" · ")}
+function card(e,i){
+  return '<button class="card" type="button" data-i="'+i+'" style="--c:'+col(e)+'">'+pic(e)+'<div class="body"><h3>'+esc(e.t)+'</h3>'+
+  (e.why?'<p>'+esc(e.why)+'</p>':'<p>Details coming soon. Open the link to see the video and its lesson.</p>')+
+  '<span class="meta">'+esc([grades(e),e.rating].filter(Boolean).join(" · "))+'</span>'+
+  (e.src=="wdi"?'<span class="src">From We Do It 4 the Culture</span>':'')+'<div class="dots">'+dots(e)+'</div></div></button>';
+}
+function render(){
+  var q=document.getElementById('q').value.toLowerCase().trim(),ty=fType.value,gr=fGrade.value,sr=fSrc.value,ks=Object.keys(sel).filter(function(k){return sel[k]});
+  var out=[];D.forEach(function(e,i){
+    if(ty&&e.type!=ty)return; if(gr&&(e.grades||[]).indexOf(gr)<0)return; if(sr&&e.src!=sr)return;
+    if(ks.length&&!ks.every(function(k){return (e.comps||[]).indexOf(k)>=0}))return;
+    if(q){var h=[e.t,e.themes,e.kw,e.why,e.moment,e.by,e.type].join(" ").toLowerCase();if(q.split(/\s+/).some(function(w){return h.indexOf(w)<0}))return}
+    out.push(card(e,i));});
+  grid.innerHTML=out.join('')||'<p class="count">Nothing matches yet. Try fewer filters, or suggest something!</p>';
+  document.getElementById('count').textContent=out.length+" of "+D.length+" titles";
+}
+function open(i){
+  var e=D[i],d=document.getElementById('dlg');
+  var link=e.link?'<a class="btn" href="'+esc(e.link)+'" target="_blank" rel="noopener">'+(e.src=="wdi"?"▶ Watch on We Do It 4 the Culture":"🔗 Open Link")+'</a>':'';
+  d.innerHTML='<div class="dhead"><button class="x" type="button" data-close aria-label="Close">×</button>'+pic(e,1)+'</div><div class="dbody"><h2 id="dTitle">'+esc(e.t)+'</h2>'+
+   '<p class="meta">'+esc([e.type,grades(e),e.rating,e.by,e.year].filter(Boolean).join(" · "))+'</p><div class="dots">'+dots(e)+'</div>'+
+   (e.moment?'<h4>The Moment</h4><p>'+esc(e.moment)+'</p>':'')+
+   (e.why?'<h4>'+(e.src=="wdi"?"About This Video":"Why It Lands")+'</h4><p>'+esc(e.why)+'</p>':'')+
+   (e.themes?'<h4>Themes</h4><p>'+esc(e.themes)+'</p>':'')+
+   (e.spark&&e.spark.length?'<h4>Spark Questions</h4><ul>'+e.spark.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ul>':'')+
+   (e.lesson?'<h4>Their Companion Lesson</h4><p>'+esc(e.lesson)+' (on We Do It 4 the Culture)</p>':'')+
+   (e.where?'<h4>Where to Watch</h4><p>'+esc(e.where)+'</p>':'')+
+   (e.caution?'<div class="warn">⚠️ <b>Preview first:</b> '+esc(e.caution)+'</div>':'')+
+   '<p class="meta" style="margin-top:14px">'+(e.checked?'<span class="ok">✓ Rating and source checked Dec 2026.</span>':'Rating and availability not yet re-checked; preview before use.')+'</p>'+
+   '<div class="go">'+link+'</div></div>';
+  d.showModal();
+}
+document.addEventListener('click',function(ev){
+  var c=ev.target.closest('.card');if(c){open(+c.dataset.i);return}
+  if(ev.target.closest('[data-close]')){ev.target.closest('dialog').close();return}
+  if(ev.target.tagName=='DIALOG')ev.target.close();
+});
+var fType=document.getElementById('fType'),fGrade=document.getElementById('fGrade'),fSrc=document.getElementById('fSrc');
+[fType,fGrade,fSrc].forEach(function(s){s.onchange=render});document.getElementById('q').oninput=render;
+var ch=document.getElementById('chips');Object.keys(C).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--c',C[k][1]);b.setAttribute('aria-pressed','false');b.innerHTML='<i></i>'+C[k][0];
+  b.onclick=function(){sel[k]=!sel[k];b.setAttribute('aria-pressed',sel[k]?'true':'false');render()};ch.appendChild(b)});
+fetch('media.json?v=2').then(function(r){return r.json()}).then(function(j){D=j;
+  var ts={};D.forEach(function(e){ts[e.type]=1});Object.keys(ts).sort().forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;fType.appendChild(o)});render()});
+
+// suggestion form
+var sug=document.getElementById('sug');document.getElementById('openSuggest').onclick=function(){sug.showModal()};
+document.getElementById('sugForm').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,fd=new FormData(f),p=new URLSearchParams();
+  var comps=fd.getAll('competencies').join(', ');fd.delete('competencies');fd.forEach(function(v,k){p.append(k,v)});p.append('competencies',comps);
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).then(function(r){
+    if(!r.ok)throw 0;document.getElementById('sugBody').innerHTML='<div class="thanks"><h2>Thank You! 🎉</h2><p>Your suggestion is in. It will be reviewed and added to the library.</p><div class="go"><button class="btn" type="button" data-close>Close</button></div></div>';
+  }).catch(function(){document.getElementById('sErr').textContent="That didn't send. Please try again in a moment."});});
+})();
+</script>
+</body>
+</html>
