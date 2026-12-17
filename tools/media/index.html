@@ -51,6 +51,12 @@ select.f{min-height:48px;padding:0 14px;border-radius:999px;border:2px solid #ff
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c);font-style:normal}
 .chip[aria-pressed="true"]{background:var(--c) !important;color:#000 !important}
 .chip[aria-pressed="true"] i{background:#000}
+.vlab{max-width:1300px;margin:12px auto 0;font:700 12px Rubik;letter-spacing:1.5px;text-transform:uppercase;color:#aab3d9 !important}
+.chips.v .chip{min-height:32px;padding:4px 12px;font-size:13px;border-width:1.5px}
+.vals{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.val{display:inline-block;padding:2px 9px;border-radius:999px;border:1.5px solid var(--c);color:#fff !important;background:#0b0b12 !important;font:700 11.5px Rubik}
+.dbody .vals .val{font-size:13px;padding:3px 11px}
+.share{background:none !important;border:1.5px solid #ffffff44;color:#fff !important;border-radius:999px;padding:6px 14px;font:700 13px Rubik;cursor:pointer}
 .count{max-width:1300px;margin:16px auto 0;padding:0 max(5vw,16px);color:var(--soft) !important;font-size:15px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;max-width:1300px;margin:14px auto 60px;padding:0 max(5vw,16px)}
@@ -133,7 +139,7 @@ footer a{color:var(--sky) !important}
   <div class="aur" aria-hidden="true"></div>
   <div class="crumb"><a href="../">Tools &amp; Resources</a> · Media Library</div>
   <h1>Media Library</h1>
-  <p class="lede">Film clips, TV scenes, videos, songs and real-life moments that get teens talking. Every pick is tagged by <b>CASEL competency</b>, <b>grade</b> and <b>theme</b>, with spark questions and what to preview first.</p>
+  <p class="lede">Film clips, TV scenes, videos, songs and real-life moments that get teens talking. Every pick is tagged by <b>CASEL competency</b>, <b>Core Value</b>, <b>grade</b> and <b>theme</b>, with spark questions and what to preview first.</p>
   <div class="cta">
     <button class="btn" type="button" id="openSuggest">➕ Suggest a Clip, Scene, Link or Song</button>
     <a class="btn alt" href="#how">🎬 How to Use Media</a>
@@ -148,6 +154,8 @@ footer a{color:var(--sky) !important}
     <select class="f" id="fSrc" aria-label="Source"><option value="">All Sources</option><option value="bb">BuildBelong Picks</option><option value="wdi">We Do It 4 the Culture</option></select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Competency"></div>
+  <p class="vlab">Core Values</p>
+  <div class="chips v" id="vchips" role="group" aria-label="Core values"></div>
 </div>
 <p class="count" id="count" aria-live="polite"></p>
 <div class="grid" id="grid"></div>
@@ -208,7 +216,8 @@ footer a{color:var(--sky) !important}
 (function(){
 var C={SA:["Self-Awareness","#3cc6ff"],SM:["Self-Management","#35e0a1"],SOC:["Social Awareness","#9b6bff"],RS:["Relationship Skills","#ff4f9a"],RDM:["Responsible Decision-Making","#ffc83d"]};
 var EM={"Film":"🎬","TV":"📺","Short film":"🎞️","YouTube":"▶️","Song":"🎵","Musical":"🎭","Documentary":"🎥","Real life":"📰","Image":"🖼️","Video":"▶️","Talk":"🎤","Spoken word":"🎙️"};
-var D=[],sel={},grid=document.getElementById('grid');
+var VC={"Integrity":"#3cc6ff","Caring":"#ff4f9a","Self-Regulation":"#35e0a1","Perseverance":"#ffd84d","Responsibility":"#1d5bff","Respect":"#9b6bff","Courage":"#ff7a3d","Hope":"#ffc83d","Curiosity":"#2ee6d6","Purpose":"#c77dff"};
+var D=[],sel={},vsel={},grid=document.getElementById('grid');
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function col(e){return C[e.main]?C[e.main][1]:"#7b3dff"}
 function col2(e){var c=(e.comps||[])[1];return C[c]?C[c][1]:"#1d5bff"}
@@ -219,19 +228,21 @@ function pic(e,big){
   return '<div class="pic"><div class="tile" style="--c:'+col(e)+'dd;--c2:'+col2(e)+'aa"><span class="em" aria-hidden="true">'+(EM[e.type]||"▶️")+'</span></div>'+b+'</div>';
 }
 function dots(e){return (e.comps||[]).map(function(c){return C[c]?'<span class="dot" style="--c:'+C[c][1]+'">'+C[c][0]+'</span>':''}).join('')}
+function vals(e){return (e.vals||[]).map(function(v){return '<span class="val" style="--c:'+(VC[v]||'#fff')+'">'+esc(v)+'</span>'}).join('')}
 function grades(e){return (e.grades||[]).map(function(g){return g=="MS"?"Middle School":g=="HS"?"High School":g}).join(" · ")}
 function card(e,i){
   return '<button class="card" type="button" data-i="'+i+'" style="--c:'+col(e)+'">'+pic(e)+'<div class="body"><h3>'+esc(e.t)+'</h3>'+
   (e.why?'<p>'+esc(e.why)+'</p>':'<p>Details coming soon. Open the link to see the video and its lesson.</p>')+
   '<span class="meta">'+esc([grades(e),e.rating].filter(Boolean).join(" · "))+'</span>'+
-  (e.src=="wdi"?'<span class="src">From We Do It 4 the Culture</span>':'')+'<div class="dots">'+dots(e)+'</div></div></button>';
+  (e.src=="wdi"?'<span class="src">From We Do It 4 the Culture</span>':'')+'<div class="dots">'+dots(e)+'</div>'+(e.vals&&e.vals.length?'<div class="vals">'+vals(e)+'</div>':'')+'</div></button>';
 }
 function render(){
-  var q=document.getElementById('q').value.toLowerCase().trim(),ty=fType.value,gr=fGrade.value,sr=fSrc.value,ks=Object.keys(sel).filter(function(k){return sel[k]});
+  var q=document.getElementById('q').value.toLowerCase().trim(),ty=fType.value,gr=fGrade.value,sr=fSrc.value,ks=Object.keys(sel).filter(function(k){return sel[k]}),vs=Object.keys(vsel).filter(function(k){return vsel[k]});
   var out=[];D.forEach(function(e,i){
     if(ty&&e.type!=ty)return; if(gr&&(e.grades||[]).indexOf(gr)<0)return; if(sr&&e.src!=sr)return;
     if(ks.length&&!ks.every(function(k){return (e.comps||[]).indexOf(k)>=0}))return;
-    if(q){var h=[e.t,e.themes,e.kw,e.why,e.moment,e.by,e.type,e.ytt,e.ych,e.lesson].join(" ").toLowerCase();if(q.split(/\s+/).some(function(w){return h.indexOf(w)<0}))return}
+    if(vs.length&&!vs.every(function(k){return (e.vals||[]).indexOf(k)>=0}))return;
+    if(q){var h=[(e.vals||[]).join(' '),e.t,e.themes,e.kw,e.why,e.moment,e.by,e.type,e.ytt,e.ych,e.lesson].join(" ").toLowerCase();if(q.split(/\s+/).some(function(w){return h.indexOf(w)<0}))return}
     out.push(card(e,i));});
   grid.innerHTML=out.join('')||'<p class="count">Nothing matches yet. Try fewer filters, or suggest something!</p>';
   document.getElementById('count').textContent=out.length+" of "+D.length+" titles";
@@ -249,7 +260,7 @@ function open(i){
   else if(e.yt) top='<a class="player" href="'+yurl+'" target="_blank" rel="noopener" aria-label="Watch on YouTube"><img src="https://i.ytimg.com/vi/'+e.yt+'/hqdefault.jpg" alt=""><span class="play"></span></a>';
   else top=pic(e,1);
   d.innerHTML='<div class="dhead"><button class="x" type="button" data-close aria-label="Close">×</button>'+top+'</div><div class="dbody"><h2 id="dTitle">'+esc(e.t)+'</h2>'+
-   '<p class="meta">'+esc([e.type,grades(e),e.rating,e.by,e.year].filter(Boolean).join(" · "))+'</p>'+(e.ytt?'<p class="plays">▶ Plays: '+esc(e.ytt)+(e.ych?' · '+esc(e.ych):'')+'</p>':'')+'<div class="dots">'+dots(e)+'</div>'+
+   '<p class="meta">'+esc([e.type,grades(e),e.rating,e.by,e.year].filter(Boolean).join(" · "))+'</p>'+(e.ytt?'<p class="plays">▶ Plays: '+esc(e.ytt)+(e.ych?' · '+esc(e.ych):'')+'</p>':'')+'<div class="dots">'+dots(e)+'</div>'+(e.vals&&e.vals.length?'<h4>Core Values</h4><div class="vals">'+vals(e)+'</div>':'')+
    (e.moment?'<h4>The Moment</h4><p>'+esc(e.moment)+'</p>':'')+
    (e.why?'<h4>'+(e.src=="wdi"?"About This Video":"Why It Lands")+'</h4><p>'+esc(e.why)+'</p>':'')+
    (e.themes?'<h4>Themes</h4><p>'+esc(e.themes)+'</p>':'')+
@@ -258,12 +269,14 @@ function open(i){
    (e.where?'<h4>Where to Watch</h4><p>'+esc(e.where)+'</p>':'')+
    (e.caution?'<div class="warn">⚠️ <b>Preview first:</b> '+esc(e.caution)+'</div>':'')+
    '<p class="meta" style="margin-top:14px">'+([e.yt?'<span class="ok">✓ YouTube link verified Dec 2026.</span>':'',e.src=='bb'?(e.checked?'<span class="ok">✓ Rating checked Dec 2026.</span>':'Rating not yet re-checked; preview before use.'):''].filter(Boolean).join(' '))+'</p>'+
-   '<div class="go">'+btns.join('')+'</div></div>';
+   '<div class="go">'+btns.join('')+'<button class="share" type="button" data-copy="'+esc(e.id)+'">🔗 Copy Link</button></div></div>';
   d.showModal();
+  if(location.hash!='#'+e.id)history.replaceState(null,'','#'+e.id);
 }
 document.addEventListener('click',function(ev){
   var c=ev.target.closest('.card');if(c){open(+c.dataset.i);return}
   var pb=ev.target.closest('[data-play]');if(pb){var pl=document.getElementById('pl');pl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+pb.dataset.play+'?autoplay=1&rel=0" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';return}
+  var cp=ev.target.closest('[data-copy]');if(cp){var u=location.origin+location.pathname+'#'+cp.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){cp.textContent='✓ Link Copied'},function(){prompt('Copy this link:',u)});return}
   if(ev.target.closest('[data-close]')){var dl=ev.target.closest('dialog');dl.close();dl.innerHTML='';return}
   if(ev.target.tagName=='DIALOG')ev.target.close();
 });
@@ -271,11 +284,15 @@ var fType=document.getElementById('fType'),fGrade=document.getElementById('fGrad
 [fType,fGrade,fSrc].forEach(function(s){s.onchange=render});document.getElementById('q').oninput=render;
 var ch=document.getElementById('chips');Object.keys(C).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--c',C[k][1]);b.setAttribute('aria-pressed','false');b.innerHTML='<i></i>'+C[k][0];
   b.onclick=function(){sel[k]=!sel[k];b.setAttribute('aria-pressed',sel[k]?'true':'false');render()};ch.appendChild(b)});
-fetch('media.json?v=3').then(function(r){return r.json()}).then(function(j){D=j;
-  var ts={};D.forEach(function(e){ts[e.type]=1});Object.keys(ts).sort().forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;fType.appendChild(o)});render()});
+var vch=document.getElementById('vchips');Object.keys(VC).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--c',VC[k]);b.setAttribute('aria-pressed','false');b.innerHTML='<i></i>'+k;
+  b.onclick=function(){vsel[k]=!vsel[k];b.setAttribute('aria-pressed',vsel[k]?'true':'false');render()};vch.appendChild(b)});
+function fromHash(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;for(var i=0;i<D.length;i++){if(D[i].id==id){var d=document.getElementById('dlg');if(d.open)d.close();open(i);return}}}
+window.addEventListener('hashchange',fromHash);
+fetch('media.json?v=4').then(function(r){return r.json()}).then(function(j){D=j;
+  var ts={};D.forEach(function(e){ts[e.type]=1});Object.keys(ts).sort().forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;fType.appendChild(o)});render();fromHash()});
 
 // suggestion form
-document.getElementById('dlg').addEventListener('close',function(){this.innerHTML=''});
+document.getElementById('dlg').addEventListener('close',function(){this.innerHTML='';if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
 var sug=document.getElementById('sug');document.getElementById('openSuggest').onclick=function(){sug.showModal()};
 document.getElementById('sugForm').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,fd=new FormData(f),p=new URLSearchParams();
   var comps=fd.getAll('competencies').join(', ');fd.delete('competencies');fd.forEach(function(v,k){p.append(k,v)});p.append('competencies',comps);
