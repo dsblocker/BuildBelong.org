@@ -88,6 +88,18 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 .warn{margin-top:16px;padding:12px 16px;border-radius:14px;background:#2a1a00 !important;border:1px solid #ffc83d66;color:#ffe9b0 !important;font-size:15px}
 .ok{color:#35e0a1 !important;font-weight:700}
 .go{margin-top:20px}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:40px;border-radius:12px;background:#ff0033e6 !important;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #000a;pointer-events:none}
+.play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.player{position:relative;aspect-ratio:16/9;background:#000 !important;border-radius:24px 24px 0 0;overflow:hidden}
+.player img{width:100%;height:100%;object-fit:cover;display:block}
+.player button.pbtn{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent !important;cursor:pointer}
+.player button.pbtn .play{width:84px;height:58px;border-radius:16px}
+.player button.pbtn .play::after{border-left-width:24px;border-top-width:14px;border-bottom-width:14px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.plays{font-size:13.5px;color:#9aa3c7 !important;margin:8px 0 0}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.btn.yt{background:#ff0033 !important;color:#fff !important}
+
 
 form .fld{display:flex;flex-direction:column;gap:6px;margin-top:14px}
 form label,form legend{font:700 14px/1.3 Rubik;color:#fff !important}
@@ -189,7 +201,7 @@ footer a{color:var(--sky) !important}
 
 <footer>
   <span><b>BuildBelong Culture Kit</b> · Media Library</span>
-  <span>Titles marked “We Do It 4 the Culture” link to <a href="https://wedoit4theculture.com/videos/">their video library</a>. Preview everything before class.</span>
+  <span>Videos play from their official or public YouTube uploads. Titles marked “We Do It 4 the Culture” also link to that video’s companion lesson in <a href="https://wedoit4theculture.com/videos/">their library</a>. Lyrics links open Genius. Preview everything before class.</span>
 </footer>
 
 <script>
@@ -203,7 +215,7 @@ function col2(e){var c=(e.comps||[])[1];return C[c]?C[c][1]:"#1d5bff"}
 function pic(e,big){
   var src=e.img||(e.yt?"https://i.ytimg.com/vi/"+e.yt+"/hqdefault.jpg":"");
   var b='<span class="badge">'+esc(e.type)+'</span>';
-  if(src) return '<div class="pic"><img src="'+esc(src)+'" alt="" loading="lazy">'+b+'</div>';
+  if(src) return '<div class="pic"><img src="'+esc(src)+'" alt="" loading="lazy">'+(e.yt?'<span class="play" aria-hidden="true"></span>':'')+b+'</div>';
   return '<div class="pic"><div class="tile" style="--c:'+col(e)+'dd;--c2:'+col2(e)+'aa"><span class="em" aria-hidden="true">'+(EM[e.type]||"▶️")+'</span></div>'+b+'</div>';
 }
 function dots(e){return (e.comps||[]).map(function(c){return C[c]?'<span class="dot" style="--c:'+C[c][1]+'">'+C[c][0]+'</span>':''}).join('')}
@@ -219,16 +231,25 @@ function render(){
   var out=[];D.forEach(function(e,i){
     if(ty&&e.type!=ty)return; if(gr&&(e.grades||[]).indexOf(gr)<0)return; if(sr&&e.src!=sr)return;
     if(ks.length&&!ks.every(function(k){return (e.comps||[]).indexOf(k)>=0}))return;
-    if(q){var h=[e.t,e.themes,e.kw,e.why,e.moment,e.by,e.type].join(" ").toLowerCase();if(q.split(/\s+/).some(function(w){return h.indexOf(w)<0}))return}
+    if(q){var h=[e.t,e.themes,e.kw,e.why,e.moment,e.by,e.type,e.ytt,e.ych,e.lesson].join(" ").toLowerCase();if(q.split(/\s+/).some(function(w){return h.indexOf(w)<0}))return}
     out.push(card(e,i));});
   grid.innerHTML=out.join('')||'<p class="count">Nothing matches yet. Try fewer filters, or suggest something!</p>';
   document.getElementById('count').textContent=out.length+" of "+D.length+" titles";
 }
 function open(i){
   var e=D[i],d=document.getElementById('dlg');
-  var link=e.link?'<a class="btn" href="'+esc(e.link)+'" target="_blank" rel="noopener">'+(e.src=="wdi"?"▶ Watch on We Do It 4 the Culture":"🔗 Open Link")+'</a>':'';
-  d.innerHTML='<div class="dhead"><button class="x" type="button" data-close aria-label="Close">×</button>'+pic(e,1)+'</div><div class="dbody"><h2 id="dTitle">'+esc(e.t)+'</h2>'+
-   '<p class="meta">'+esc([e.type,grades(e),e.rating,e.by,e.year].filter(Boolean).join(" · "))+'</p><div class="dots">'+dots(e)+'</div>'+
+  var yurl=e.yt?"https://www.youtube.com/watch?v="+e.yt:"";
+  var btns=[];
+  if(yurl) btns.push('<a class="btn yt" href="'+yurl+'" target="_blank" rel="noopener">▶ Watch on YouTube</a>');
+  if(e.link&&e.link!=yurl) btns.push('<a class="btn alt" href="'+esc(e.link)+'" target="_blank" rel="noopener">'+(e.src=="wdi"?"📘 Companion Lesson (We Do It 4 the Culture)":"🔗 More Info")+'</a>');
+  if(e.type=="Song"){var lq=(e.t.replace(/[“”"()]/g," ").replace(/\s+by\s+/i," ")+" "+(e.src=="bb"?(e.by||""):"")).replace(/\s+/g," ").trim();
+    btns.push('<a class="btn alt" href="https://genius.com/search?q='+encodeURIComponent(lq)+'" target="_blank" rel="noopener">🎤 Read the Lyrics</a>');}
+  var top;
+  if(e.yt&&!e.noembed) top='<div class="player" id="pl"><img src="https://i.ytimg.com/vi/'+e.yt+'/hqdefault.jpg" alt=""><button class="pbtn" type="button" data-play="'+e.yt+'" aria-label="Play video"><span class="play"></span></button></div>';
+  else if(e.yt) top='<a class="player" href="'+yurl+'" target="_blank" rel="noopener" aria-label="Watch on YouTube"><img src="https://i.ytimg.com/vi/'+e.yt+'/hqdefault.jpg" alt=""><span class="play"></span></a>';
+  else top=pic(e,1);
+  d.innerHTML='<div class="dhead"><button class="x" type="button" data-close aria-label="Close">×</button>'+top+'</div><div class="dbody"><h2 id="dTitle">'+esc(e.t)+'</h2>'+
+   '<p class="meta">'+esc([e.type,grades(e),e.rating,e.by,e.year].filter(Boolean).join(" · "))+'</p>'+(e.ytt?'<p class="plays">▶ Plays: '+esc(e.ytt)+(e.ych?' · '+esc(e.ych):'')+'</p>':'')+'<div class="dots">'+dots(e)+'</div>'+
    (e.moment?'<h4>The Moment</h4><p>'+esc(e.moment)+'</p>':'')+
    (e.why?'<h4>'+(e.src=="wdi"?"About This Video":"Why It Lands")+'</h4><p>'+esc(e.why)+'</p>':'')+
    (e.themes?'<h4>Themes</h4><p>'+esc(e.themes)+'</p>':'')+
@@ -236,23 +257,25 @@ function open(i){
    (e.lesson?'<h4>Their Companion Lesson</h4><p>'+esc(e.lesson)+' (on We Do It 4 the Culture)</p>':'')+
    (e.where?'<h4>Where to Watch</h4><p>'+esc(e.where)+'</p>':'')+
    (e.caution?'<div class="warn">⚠️ <b>Preview first:</b> '+esc(e.caution)+'</div>':'')+
-   '<p class="meta" style="margin-top:14px">'+(e.checked?'<span class="ok">✓ Rating and source checked Dec 2026.</span>':'Rating and availability not yet re-checked; preview before use.')+'</p>'+
-   '<div class="go">'+link+'</div></div>';
+   '<p class="meta" style="margin-top:14px">'+([e.yt?'<span class="ok">✓ YouTube link verified Dec 2026.</span>':'',e.src=='bb'?(e.checked?'<span class="ok">✓ Rating checked Dec 2026.</span>':'Rating not yet re-checked; preview before use.'):''].filter(Boolean).join(' '))+'</p>'+
+   '<div class="go">'+btns.join('')+'</div></div>';
   d.showModal();
 }
 document.addEventListener('click',function(ev){
   var c=ev.target.closest('.card');if(c){open(+c.dataset.i);return}
-  if(ev.target.closest('[data-close]')){ev.target.closest('dialog').close();return}
+  var pb=ev.target.closest('[data-play]');if(pb){var pl=document.getElementById('pl');pl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+pb.dataset.play+'?autoplay=1&rel=0" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';return}
+  if(ev.target.closest('[data-close]')){var dl=ev.target.closest('dialog');dl.close();dl.innerHTML='';return}
   if(ev.target.tagName=='DIALOG')ev.target.close();
 });
 var fType=document.getElementById('fType'),fGrade=document.getElementById('fGrade'),fSrc=document.getElementById('fSrc');
 [fType,fGrade,fSrc].forEach(function(s){s.onchange=render});document.getElementById('q').oninput=render;
 var ch=document.getElementById('chips');Object.keys(C).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--c',C[k][1]);b.setAttribute('aria-pressed','false');b.innerHTML='<i></i>'+C[k][0];
   b.onclick=function(){sel[k]=!sel[k];b.setAttribute('aria-pressed',sel[k]?'true':'false');render()};ch.appendChild(b)});
-fetch('media.json?v=2').then(function(r){return r.json()}).then(function(j){D=j;
+fetch('media.json?v=3').then(function(r){return r.json()}).then(function(j){D=j;
   var ts={};D.forEach(function(e){ts[e.type]=1});Object.keys(ts).sort().forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;fType.appendChild(o)});render()});
 
 // suggestion form
+document.getElementById('dlg').addEventListener('close',function(){this.innerHTML=''});
 var sug=document.getElementById('sug');document.getElementById('openSuggest').onclick=function(){sug.showModal()};
 document.getElementById('sugForm').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,fd=new FormData(f),p=new URLSearchParams();
   var comps=fd.getAll('competencies').join(', ');fd.delete('competencies');fd.forEach(function(v,k){p.append(k,v)});p.append('competencies',comps);
