@@ -73,3 +73,11 @@ Every new or redesigned student worksheet follows `handouts/template/WORKSHEET-S
 - 4px black cards with 7px hard shadows. Ruled gray lines in every writing area.
 - Small street-art sticker accents, objects only, inside the card corners.
 - Handout number in the footer only.
+
+## Tools & Resources tab (built 2026-12-17)
+- `tools/index.html` is the Tools & Resources hub (nav tab on every page links to `tools/`): cards for Media Library, Printables, Slide Decks.
+- `tools/media/index.html` is the Media Library: search + competency chips (all-of match on `comps`), type, grade and source filters over `tools/media/media.json`. Cards open a detail dialog. Image priority per card: `img` (generated art path) → `yt` (YouTube ID → i.ytimg.com thumbnail) → branded gradient tile with type emoji. Never host film/TV stills.
+- `media.json` fields: id, t, type, src (`bb` = BuildBelong picks from Dan's Claude Sheet "BuildBelong SEL Media Library"; `wdi` = We Do It 4 the Culture video library, credited and linked to their pages), main, comps (SA/SM/SOC/RS/RDM), grades (MS/HS/Staff), themes, moment, why, kw, spark[], rating, caution, where, link, by, year, checked, lesson (wdi companion lesson).
+- Build input: `/home/claude/wdi/build_json.py` (seed rows in `/home/claude/media_data.py`, WDI list `list.tsv`, details `data.txt`). 22 of 162 WDI entries have details; the rest need one-at-a-time reads of their pages (their site rate-limits parallel fetches).
+- "Suggest a Clip" dialog posts a Netlify Form named `media-suggestion` (honeypot `bot-field`). Form detection must be enabled on the Netlify project for submissions to be captured.
+- DNS (2026-12-17): Porkbun had a URL forward on the apex to gmail; it was deleted and an apex ALIAS → apex-loadbalancer.netlify.com added. Keep the Zoho MX/TXT records.
