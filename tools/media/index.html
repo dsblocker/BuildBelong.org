@@ -292,7 +292,7 @@ fetch('media.json?v=4').then(function(r){return r.json()}).then(function(j){D=j;
   var ts={};D.forEach(function(e){ts[e.type]=1});Object.keys(ts).sort().forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;fType.appendChild(o)});render();fromHash()});
 
 // suggestion form
-document.getElementById('dlg').addEventListener('close',function(){this.innerHTML='';if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+document.getElementById('dlg').addEventListener('close',function(){if(this.open)return;this.innerHTML='';if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
 var sug=document.getElementById('sug');document.getElementById('openSuggest').onclick=function(){sug.showModal()};
 document.getElementById('sugForm').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,fd=new FormData(f),p=new URLSearchParams();
   var comps=fd.getAll('competencies').join(', ');fd.delete('competencies');fd.forEach(function(v,k){p.append(k,v)});p.append('competencies',comps);
