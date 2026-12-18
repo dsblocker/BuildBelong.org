@@ -102,6 +102,9 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 .player button.pbtn .play{width:84px;height:58px;border-radius:16px}
 .player button.pbtn .play::after{border-left-width:24px;border-top-width:14px;border-bottom-width:14px}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{margin:10px 0 4px !important;padding:10px 14px;border-radius:12px;background:#16102a !important;border:1px solid #7b3dff66;font-size:14.5px !important;color:#e3e8ff !important}
+.src.pp{color:#ff8fc4 !important}
+.also li{margin-bottom:6px}
 .plays{font-size:13.5px;color:#9aa3c7 !important;margin:8px 0 0}
 .go{display:flex;flex-wrap:wrap;gap:10px}
 .btn.yt{background:#ff0033 !important;color:#fff !important}
@@ -151,7 +154,7 @@ footer a{color:var(--sky) !important}
     <input class="search" id="q" type="search" placeholder="Search titles, themes and keywords (try “friendship” or “anxiety”)" aria-label="Search the media library">
     <select class="f" id="fType" aria-label="Type"><option value="">All Types</option></select>
     <select class="f" id="fGrade" aria-label="Grade band"><option value="">All Grades</option><option value="MS">Middle School</option><option value="HS">High School</option></select>
-    <select class="f" id="fSrc" aria-label="Source"><option value="">All Sources</option><option value="bb">BuildBelong Picks</option><option value="wdi">We Do It 4 the Culture</option></select>
+    <select class="f" id="fSrc" aria-label="Source"><option value="">All Sources</option><option value="bb">BuildBelong Picks</option><option value="wdi">We Do It 4 the Culture</option><option value="pp">Pause &amp; Play Scenes</option></select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Competency"></div>
   <p class="vlab">Core Values</p>
@@ -209,7 +212,7 @@ footer a{color:var(--sky) !important}
 
 <footer>
   <span><b>BuildBelong Culture Kit</b> · Media Library</span>
-  <span>Videos play from their official or public YouTube uploads. Titles marked “We Do It 4 the Culture” also link to that video’s companion lesson in <a href="https://wedoit4theculture.com/videos/">their library</a>. Lyrics links open Genius. Preview everything before class.</span>
+  <span>Videos play from their official or public YouTube uploads. Titles marked “We Do It 4 the Culture” also link to that video’s companion lesson in <a href="https://wedoit4theculture.com/videos/">their library</a>. “Pause &amp; Play” scenes add where to pause, what to cut and ideas for other SEL lessons. Lyrics links open Genius. Preview everything before class.</span>
 </footer>
 
 <script>
@@ -222,7 +225,7 @@ function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&
 function col(e){return C[e.main]?C[e.main][1]:"#7b3dff"}
 function col2(e){var c=(e.comps||[])[1];return C[c]?C[c][1]:"#1d5bff"}
 function pic(e,big){
-  var src=e.img||(e.yt?"https://i.ytimg.com/vi/"+e.yt+"/hqdefault.jpg":"");
+  var src=e.img||(e.yt||e.thumb?"https://i.ytimg.com/vi/"+(e.yt||e.thumb)+"/hqdefault.jpg":"");
   var b='<span class="badge">'+esc(e.type)+'</span>';
   if(src) return '<div class="pic"><img src="'+esc(src)+'" alt="" loading="lazy">'+(e.yt?'<span class="play" aria-hidden="true"></span>':'')+b+'</div>';
   return '<div class="pic"><div class="tile" style="--c:'+col(e)+'dd;--c2:'+col2(e)+'aa"><span class="em" aria-hidden="true">'+(EM[e.type]||"▶️")+'</span></div>'+b+'</div>';
@@ -234,7 +237,7 @@ function card(e,i){
   return '<button class="card" type="button" data-i="'+i+'" style="--c:'+col(e)+'">'+pic(e)+'<div class="body"><h3>'+esc(e.t)+'</h3>'+
   (e.why?'<p>'+esc(e.why)+'</p>':'<p>Details coming soon. Open the link to see the video and its lesson.</p>')+
   '<span class="meta">'+esc([grades(e),e.rating].filter(Boolean).join(" · "))+'</span>'+
-  (e.src=="wdi"?'<span class="src">From We Do It 4 the Culture</span>':'')+'<div class="dots">'+dots(e)+'</div>'+(e.vals&&e.vals.length?'<div class="vals">'+vals(e)+'</div>':'')+'</div></button>';
+  (e.src=="wdi"?'<span class="src">From We Do It 4 the Culture</span>':e.src=="pp"?'<span class="src pp">🎬 Pause &amp; Play · Scene '+e.scene+'</span>':'')+'<div class="dots">'+dots(e)+'</div>'+(e.vals&&e.vals.length?'<div class="vals">'+vals(e)+'</div>':'')+'</div></button>';
 }
 function render(){
   var q=document.getElementById('q').value.toLowerCase().trim(),ty=fType.value,gr=fGrade.value,sr=fSrc.value,ks=Object.keys(sel).filter(function(k){return sel[k]}),vs=Object.keys(vsel).filter(function(k){return vsel[k]});
@@ -242,7 +245,7 @@ function render(){
     if(ty&&e.type!=ty)return; if(gr&&(e.grades||[]).indexOf(gr)<0)return; if(sr&&e.src!=sr)return;
     if(ks.length&&!ks.every(function(k){return (e.comps||[]).indexOf(k)>=0}))return;
     if(vs.length&&!vs.every(function(k){return (e.vals||[]).indexOf(k)>=0}))return;
-    if(q){var h=[(e.vals||[]).join(' '),e.t,e.themes,e.kw,e.why,e.moment,e.by,e.type,e.ytt,e.ych,e.lesson].join(" ").toLowerCase();if(q.split(/\s+/).some(function(w){return h.indexOf(w)<0}))return}
+    if(q){var h=[(e.vals||[]).join(' '),e.t,e.themes,e.kw,e.why,e.moment,e.by,e.type,e.ytt,e.ych,e.lesson,e.school,e.focus,e.frame,(e.also||[]).map(function(a){return a.l+" "+a.h}).join(" ")].join(" ").toLowerCase();if(q.split(/\s+/).some(function(w){return h.indexOf(w)<0}))return}
     out.push(card(e,i));});
   grid.innerHTML=out.join('')||'<p class="count">Nothing matches yet. Try fewer filters, or suggest something!</p>';
   document.getElementById('count').textContent=out.length+" of "+D.length+" titles";
@@ -251,8 +254,10 @@ function open(i){
   var e=D[i],d=document.getElementById('dlg');
   var yurl=e.yt?"https://www.youtube.com/watch?v="+e.yt:"";
   var btns=[];
-  if(yurl) btns.push('<a class="btn yt" href="'+yurl+'" target="_blank" rel="noopener">▶ Watch on YouTube</a>');
-  if(e.link&&e.link!=yurl) btns.push('<a class="btn alt" href="'+esc(e.link)+'" target="_blank" rel="noopener">'+(e.src=="wdi"?"📘 Companion Lesson (We Do It 4 the Culture)":"🔗 More Info")+'</a>');
+  if(yurl) btns.push('<a class="btn '+(e.src=="pp"&&e.link&&e.link!=yurl?'alt':'yt')+'" href="'+yurl+'" target="_blank" rel="noopener">▶ Watch on YouTube</a>');
+  if(e.link2) btns.push('<a class="btn alt" href="'+esc(e.link2)+'" target="_blank" rel="noopener">🎞️ Setup Clip</a>');
+  if(e.src=="pp"&&e.link&&e.link!=yurl) btns.push('<a class="btn yt" href="'+esc(e.link)+'" target="_blank" rel="noopener">▶ Open the Scene Clip</a>');
+  else if(e.link&&e.link!=yurl) btns.push('<a class="btn alt" href="'+esc(e.link)+'" target="_blank" rel="noopener">'+(e.src=="wdi"?"📘 Companion Lesson (We Do It 4 the Culture)":"🔗 More Info")+'</a>');
   if(e.type=="Song"){var lq=(e.t.replace(/[“”"()]/g," ").replace(/\s+by\s+/i," ")+" "+(e.src=="bb"?(e.by||""):"")).replace(/\s+/g," ").trim();
     btns.push('<a class="btn alt" href="https://genius.com/search?q='+encodeURIComponent(lq)+'" target="_blank" rel="noopener">🎤 Read the Lyrics</a>');}
   var top;
@@ -261,13 +266,17 @@ function open(i){
   else top=pic(e,1);
   d.innerHTML='<div class="dhead"><button class="x" type="button" data-close aria-label="Close">×</button>'+top+'</div><div class="dbody"><h2 id="dTitle">'+esc(e.t)+'</h2>'+
    '<p class="meta">'+esc([e.type,grades(e),e.rating,e.by,e.year].filter(Boolean).join(" · "))+'</p>'+(e.ytt?'<p class="plays">▶ Plays: '+esc(e.ytt)+(e.ych?' · '+esc(e.ych):'')+'</p>':'')+'<div class="dots">'+dots(e)+'</div>'+(e.vals&&e.vals.length?'<h4>Core Values</h4><div class="vals">'+vals(e)+'</div>':'')+
-   (e.moment?'<h4>The Moment</h4><p>'+esc(e.moment)+'</p>':'')+
-   (e.why?'<h4>'+(e.src=="wdi"?"About This Video":"Why It Lands")+'</h4><p>'+esc(e.why)+'</p>':'')+
+   (e.src=="pp"?'<p class="frame">🎬 <b>Pause &amp; Play, Scene '+e.scene+'</b> · '+esc(e.show)+'<br>Original focus: '+esc(e.focus)+' · '+esc(e.frame)+'</p>':'')+
+   (e.moment?'<h4>'+(e.src=="pp"?"The Scene (Where to Pause)":"The Moment")+'</h4><p>'+esc(e.moment)+'</p>':'')+
+   (e.why?'<h4>'+(e.src=="wdi"?"About This Video":e.src=="pp"?"The Skill to Watch For":"Why It Lands")+'</h4><p>'+esc(e.why)+'</p>':'')+
+   (e.school?'<h4>At School</h4><p>'+esc(e.school)+'</p>':'')+
+   (e.also&&e.also.length?'<h4>Use It for Other SEL Lessons</h4><ul class="also">'+e.also.map(function(a){return'<li><b>'+esc(a.l)+':</b> '+esc(a.h)+'</li>'}).join('')+'</ul>':'')+
    (e.themes?'<h4>Themes</h4><p>'+esc(e.themes)+'</p>':'')+
    (e.spark&&e.spark.length?'<h4>Spark Questions</h4><ul>'+e.spark.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ul>':'')+
    (e.lesson?'<h4>Their Companion Lesson</h4><p>'+esc(e.lesson)+' (on We Do It 4 the Culture)</p>':'')+
    (e.where?'<h4>Where to Watch</h4><p>'+esc(e.where)+'</p>':'')+
    (e.caution?'<div class="warn">⚠️ <b>Preview first:</b> '+esc(e.caution)+'</div>':'')+
+   (e.cut?'<div class="warn">✂️ <b>The Cut (where to start, stop or mute):</b> '+esc(e.cut)+'</div>':'')+
    '<p class="meta" style="margin-top:14px">'+([e.yt?'<span class="ok">✓ YouTube link verified Dec 2026.</span>':'',e.src=='bb'?(e.checked?'<span class="ok">✓ Rating checked Dec 2026.</span>':'Rating not yet re-checked; preview before use.'):''].filter(Boolean).join(' '))+'</p>'+
    '<div class="go">'+btns.join('')+'<button class="share" type="button" data-copy="'+esc(e.id)+'">🔗 Copy Link</button></div></div>';
   d.showModal();
@@ -288,7 +297,7 @@ var vch=document.getElementById('vchips');Object.keys(VC).forEach(function(k){va
   b.onclick=function(){vsel[k]=!vsel[k];b.setAttribute('aria-pressed',vsel[k]?'true':'false');render()};vch.appendChild(b)});
 function fromHash(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;for(var i=0;i<D.length;i++){if(D[i].id==id){var d=document.getElementById('dlg');if(d.open)d.close();open(i);return}}}
 window.addEventListener('hashchange',fromHash);
-fetch('media.json?v=4').then(function(r){return r.json()}).then(function(j){D=j;
+fetch('media.json?v=5').then(function(r){return r.json()}).then(function(j){D=j;
   var ts={};D.forEach(function(e){ts[e.type]=1});Object.keys(ts).sort().forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;fType.appendChild(o)});render();fromHash()});
 
 // suggestion form
